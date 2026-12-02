@@ -204,7 +204,7 @@ META={
   'evidence':'On November 10 he said the review and homework questions go up to right before LLMs, and that the LLM part is kept for the final. That part is Lectures 17 and 18. Lecture 19 repeats seven Lecture 18 slides and then adds eleven new slides on training an LLM with words, sounds and images. Lecture 20 is the same deck with a new last line on its title slide, LLMs to Multimodal Systems. Lecture 21 has sixteen new slides on Moshi, a voice assistant that listens and speaks at the same time. His Final Review sheet asks two questions on Lecture 21, which are what a duplex conversation system is and what makes one difficult to build. Every other question on the new slides is marked Predicted. They are predictions, not confirmed exam questions.'},
  'flags':[
   'Lecture 20 has the same slides as Lecture 19. Only its title slide differs, and that slide still says Lecture 19. The notes for those slides are shown once and name both lectures. Lecture 20 has its own quiz of 50 questions, which are different from the Lecture 19 questions.',
-  'The notes for Lecture 21 are written from the slides and their speaker notes. There is no class transcript for it. His Final Review gives no answers, so the answers to his two questions here are written from the slides.',
+  'The notes for Lecture 21 are written from the slides and their speaker notes. His Final Review gives no answers, so the answers to his two questions here are written from the slides and from what he said in class on December 1.',
   'The Lecture 21 slides name the fourth part of Moshi in two ways, Two LLMs and Two transformers, and name the Temporal Transformer and the Depth Transformer. No slide explains what they do, so these notes do not explain it either.',
   'One Lecture 21 slide says the conversation is 17 tokens every 80 milliseconds and does not break that number down. These notes repeat it as given.',
   'The last Lecture 21 slide holds only a web link to a voice demo. It is kept in the lecture and has no notes.',
@@ -212,14 +212,17 @@ META={
   'On November 17 he said the final exam is cumulative, with material from all three exams, and that at least half of it will be the new LLM material. He called the basic structure of an LLM, which is heads and layers, exam questions.',
   'He also said that agentic systems are not being covered in this course, although he described how they work. They are kept here because the slides teach them.',
   'Class and lab are unofficially canceled the week of November 24. There will be a TA review in lab on the Monday after Thanksgiving and a recorded review from him, and the Tuesday and Thursday after Thanksgiving are new lectures.',
-  'The first two Study this first versions are written from the slides and their speaker notes. The version marked v2 adds what he said in class on November 17 to each topic, and keeps everything else the same.',
+  'The first two Study this first versions are written from the slides and their speaker notes. The version marked v2 adds what he said in class to each topic, from the classes of November 17, November 19 and December 1, and keeps everything else the same.',
+  'On December 1 he said what he can and cannot ask about Moshi. He can ask about the idea of compression, which is a lot of information turned into far fewer tokens and then decoded, and about the speech being cut into many small pieces per second. He said he will not ask whether a slice is 80 or 70 milliseconds, or 24,000 against another number. He said the name Helium and its number of weights do not need to be remembered. What needs to be remembered about training is that the system is trained on language by itself, on speech by itself, and then on speech and language together.',
+  'On November 19 the class was about why an LLM needs so many weights, phonotactics, and training a very small LLM on letters. He said the seed in that program does not need to be known for the exam. He said the voiced and voiceless pairs from the first week, such as b and p, still have to be known for the final.',
+  'On December 1 he said the exam questions will not be exactly the review questions. They are related to the review and depend on understanding it. The full review is in class on Thursday, December 3.',
   'The speech in the three cute puppies example was made with a speech synthesizer (an MBROLA diphone voice). It is not a recording of a person.',
   'The slides call the visual input the picture. These notes say image and image patch.',
   'The last slide lists a schedule that protects what was already learned, and it does not explain the schedule. These notes repeat the item and add nothing from outside the slides.'],
  'versions':[
   {'key':'module3-v1','label':'Module III · Study this first (Lectures 17–21, notes with the slides beside them)','overlay':False,'notes':True},
   {'key':'module3-v2','label':'Module III · Study this first (Lectures 17–21, with a My notes box under each block)','overlay':True,'notes':True},
-  {'key':'module3-v3','label':'Module III · Study this first · v2 (Lectures 17–21, with the Nov 17 class added)','overlay':True,'notes':True,'add':'class_nov17.json'}],
+  {'key':'module3-v3','label':'Module III · Study this first · v2 (Lectures 17–21, with what he said in class added)','overlay':True,'notes':True,'add':'class_nov17.json'}],
  'bytopic':{'title':'Notes by topic · Lectures 17–21','lead':'Each topic brings together every slide that teaches it, from Lectures 17 to 21, said once. Read the notes with their slide beside them, then answer the questions.'},
 }
 
@@ -227,6 +230,48 @@ CLASS_BLOCKS={  # topic -> [(Lecture 19 page, block number in lecture19_transcri
  'm3-lead-up':[(2,0)],'m3-llm-sequences':[(5,0),(5,1),(5,2),(2,2)],'m3-heads-layers':[(3,0)],'m3-recurrent-dynamical':[(4,0)],'m3-agentic':[(2,1)],
  'm3-hidden-word':[(9,0)],'m3-conversion':[(10,0)],'m3-one-row':[(13,0),(14,0)],'m3-training':[(15,0),(16,0),(17,0)],'m3-clues':[(18,0)],'m3-talking-back':[(19,0)]}
 C='From class, Nov 17'
+# The classes of November 19 (Lecture 20) and December 1 (Lecture 21): every NOTES block of the page is added to the topic.
+CLASS_PAGES={  # topic -> [(lecture, page)]
+ 'm3-phonotactics':[(20,6),(20,7),(20,8)],'m3-one-row':[(20,13)],
+ 'm3-duplex':[(21,2),(21,3),(21,4)],'m3-relay':[(21,5),(21,6)],'m3-moshi':[(21,7),(21,8)],'m3-mimi':[(21,9),(21,10),(21,11)],
+ 'm3-two-streams':[(21,12),(21,13)],'m3-inner-monologue':[(21,14),(21,15)],'m3-moshi-training':[(21,16),(21,17),(21,18)]}
+CLASS_DATE={20:'Nov 19',21:'Dec 1'}
+C19='From class, Nov 19';C21='From class, Dec 1'
+def cq(source,question,answer):return dict(source=source,q=question,a=answer)
+CLASS_QUESTIONS_MORE={
+ 'm3-one-row':[
+  cq(C19,"Why does an LLM need so many W's?","An LLM needs so many W's because there is so much correlation between the different parts of a signal. A correlation is a relationship in which one part goes with another part. In a sentence, \"bark\" goes with \"dogs,\" and \"barks\" goes with \"dog,\" even when many words come between them. In an image, the yellow pixels in the middle go with the white pixels around them, and that relationship is what makes it an egg. The LLM has to learn all of these relationships, so it needs a very large number of W's."),
+  cq(C19,'What is the difference between a correlation within one sense and a correlation across senses? Use the egg example.','A correlation within one sense is a relationship between parts of the same kind of signal. In the image of an egg, the yellow pixels go with the white pixels around them.\n\nA correlation across senses is a relationship between parts of different kinds of signal. The sounds of the spoken word \"egg\" go with the yellow and white pixels in the image, and with the written word. A multimodal LLM has to learn both kinds, so it needs even more W\'s.')],
+ 'm3-phonotactics':[
+  cq(C19,'Give an actual word of English, a possible word that is not a word, and an impossible word.','An actual word is \"flat.\" A possible word that is not a word is \"flam.\" It sounds like English, but it happens not to be a word. An impossible word is \"lfat,\" because l followed by f cannot start an English word.'),
+  cq(C19,'Why is \"desb\" impossible in English but \"desp\" possible?','\"Desb\" is impossible because s followed by b is not a possible sequence in English. \"Desp\" is possible because s followed by p is a possible sequence. The sound p is the voiceless partner of b. Both are stops made at the lips, and b has voicing while p does not. So changing b to p turns an impossible word into a possible one.'),
+  cq(C19,'Why was a small LLM trained on letters, and not on words, speech or images?','It was trained on letters because letters make a small enough problem. English has only about 26 letters, compared with about 30,000 words, and the possible sequences are well known. Training an LLM on language, speech or images takes weeks and a great deal of money, energy and water. A small LLM can learn the letter sequences of English within a few minutes.'),
+  cq(C19,'The small LLM first produces words that do not look like English. Why, and what changes?','At first it produces un-English words because it starts with random W\'s, so it knows nothing about which letters can follow which. After each wrong guess, the W\'s are changed so that the true next letter becomes more likely. After many rounds of learning, its words become English-like. Consonants and vowels alternate, and the consonants that sit together are in a legal order.'),
+  cq(C19,'The small LLM produces \"m\" and then predicts \"x,\" but the training word is \"mammal.\" What happens to the W\'s?','The W\'s are changed so that \"a\" becomes more likely after \"m.\" This is because the true next letter in \"mammal\" is \"a,\" and the model predicted \"x.\" The next time the model sees \"m,\" it is more likely to produce \"a\" than \"x.\"'),
+  cq(C19,'The small LLM has 3 layers and 4 heads in each layer. How many heads does it have, and which work at the same time?','It has 12 heads, because 3 layers with 4 heads in each layer makes 12. The 4 heads inside one layer work at the same time. The 3 layers work one after another.')],
+ 'm3-duplex':[
+  cq(C21,'Why is Moshi called a duplex conversation system?','Moshi is called a duplex conversation system because it is full-duplex. Both directions are open all the time, so both speakers can speak over each other. The speaking and the hearing can happen at the same time.'),
+  cq(C21,'What is the difference between language and speech in a conversation?','Language is which words are used. Speech is how the words are pronounced. A conversation is a sequence of both at the same time, so a conversation system has to learn both.'),
+  cq(C21,'Why does the very short gap between turns make a conversation system hard to build?','The gap makes it hard because the system has very little time. When there is a gap between two speakers, it is only about one fifth of a second. In that time the system has to hear, work out a reply and start to speak, and an LLM has to do a very large number of inner products to do that. It would be much easier to hear the person out, process what was said, and then respond.'),
+  cq(C21,'How can a person tell that a caller is an AI system and not a human?','A person can tell from the lag. The speech and the language of AI systems are now very good. But if the time between the end of one turn and the start of the reply is too long, the caller does not sound like a person, because people answer within about one fifth of a second.')],
+ 'm3-relay':[
+  cq(C21,'Why can the relay not answer within one fifth of a second?','The relay cannot answer that fast because its four systems work one after another. It listens, then it thinks, and then it produces speech, and each system waits for the one before it. So the gap ends up being a second or more.')],
+ 'm3-mimi':[
+  cq(C21,'What is a token?','A token is a possible input to an LLM. Each X vector at the bottom of an LLM is a token. For text, a token stands for something like a word. For sound, Mimi makes the tokens from the speech signal.'),
+  cq(C21,'What does Mimi do, in terms of compression?','Mimi compresses speech. Compression means that a lot of information is turned into far fewer pieces of information, which can then be used to get the original back. The encoder turns 24,000 numbers per second into 100 tokens per second. The decoder turns the tokens back into the speech. So the tokens are a code for the speech signal that keeps what matters and leaves out what does not.'),
+  cq(C21,'Why must the encoder and the decoder work for any speaker saying anything?','They must work for any speaker because that is what forces them to learn the regularity of speech. Handing one signal straight back would be easy. To compress and rebuild the speech of many speakers saying many things, the two networks have to learn what matters in speech, such as who is speaking and which words are said.'),
+  cq(C21,'What is the similarity between a cell phone and Mimi, and what is the difference?','The similarity is that both use an encoder and a decoder. A cell phone does not send the whole sound. It codes the speech into very few numbers, sends them, and the other phone decodes them.\n\nThe difference is meaning. The coding in a phone has nothing to do with meaning, so it cannot hold a conversation. Moshi uses the tokens from Mimi together with meaningful text.'),
+  cq(C21,'Why does Mimi cut speech into many small pieces per second?','Mimi cuts speech into many small pieces because speech changes very fast. A speaker produces many speech sounds in one second. So the system has to work at a small timescale to capture how the speech changes in time.')],
+ 'm3-two-streams':[
+  cq(C21,'When is it natural to say \"mm-hm\" while another person is talking?','It is natural toward the middle of what the other person is saying. At the very beginning it sounds like rushing the speaker. At the very end it is also odd. Moshi learns this timing from real conversations.'),
+  cq(C21,'When is silence appropriate in a conversation?','Silence is appropriate while letting a person finish what they are saying, apart from a short \"mm-hm.\" Silence between one person\'s turn and the next is also fine, but it has to be very short, about one fifth of a second. So silence is a part of natural conversation that the system has to learn.')],
+ 'm3-inner-monologue':[
+  cq(C21,'What three kinds of regularity does a voice assistant have to learn?','It has to learn the regularities in speech, the regularities in language, and the regularities of the correspondence between speech and language. The correspondence is how a few text tokens line up with many sound tokens. For example, \"how are you\" is 3 or 4 text tokens and about 100 sound tokens.'),
+  cq(C21,'Does one word always last for the same number of sound tokens?','No. A longer word lasts for more sound tokens, and a very brief word such as \"are\" can last for one. It also depends on the person, because one person may say \"hello\" in a second and another in half a second. The system learns these correspondences.')],
+ 'm3-moshi-training':[
+  cq(C21,'What kinds of data is Moshi trained on, and in what order?','Moshi is trained on language by itself, then on speech by itself, and then on speech and language together. It needs all three because it has to learn the regularities in language, in speech, and in how the two line up. At every step the job is the same, which is to predict the next tokens.'),
+  cq(C21,'Is the timing of a conversation programmed into Moshi?','No. Nobody wrote rules for when to speak or when to pause. Moshi learns the timing from natural conversations with SGD. Nothing else is involved than inner products, SGD with backpropagation, and the structure of an LLM.')],
+}
 CLASS_QUESTIONS={
  'm3-lead-up':[
   dict(source=C,q='What word follows "The wolves that run around Catalina Island ___," is or are? Why?',a='The word is "are." This is because the verb agrees with its subject, and the subject is "wolves," which is plural. The verb agrees with "wolves" no matter how many words come between them. So knowing English includes knowing relationships between words that are far apart.'),
@@ -257,6 +302,13 @@ def class_additions():
         for page,i in refs:
             b=T.NOTES[page][i];blocks.append(dict(ref=f'Lecture 19 · p{page} · class of Nov 17',main=b[0],sub=list(b[1:])))
         out[tid]=dict(blocks=blocks,questions=CLASS_QUESTIONS.get(tid,[]))
+    import importlib
+    for tid,pages in CLASS_PAGES.items():
+        entry=out.setdefault(tid,dict(blocks=[],questions=[]))
+        for lecture,page in pages:
+            for b in importlib.import_module(f'lecture{lecture}_transcript').NOTES.get(page,[]):
+                entry['blocks'].append(dict(ref=f'Lecture {lecture} · p{page} · class of {CLASS_DATE[lecture]}',main=b[0],sub=list(b[1:])))
+        entry['questions']=entry['questions']+CLASS_QUESTIONS_MORE.get(tid,[])
     return out
 
 if __name__=='__main__':
@@ -280,12 +332,12 @@ if __name__=='__main__':
             t['questions']=ids
     exam={'review':{'title':'Final exam review guide · Module III',
       'lead':'Every question on Lectures 17 to 21 with its answer, written in plain steps, the answer first and then the reason.',
-      'note':'Questions 27 and 28 of his Final Review sheet are on Lecture 21 and are in this guide, with answers written from the slides. The rest of that sheet is on other material and is not in this guide yet. The questions on the new Lecture 19 slides, which Lecture 20 repeats, are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.',
+      'note':'Questions 27 and 28 of his Final Review sheet are on Lecture 21 and are in this guide, with answers written from the slides and from what he said in class. The rest of that sheet is on other material and is not in this guide yet. The questions on the new Lecture 19 slides, which Lecture 20 repeats, are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.',
       'sets':[
        {'id':'his','title':f'Lectures 17 and 18 · {len(his_items)} of his questions','about':'His Lab 9 questions and the heads question he said is on the exam. On November 10 he said the LLM part is kept for the final.','prefix':'His question','items':his_items},
        {'id':'kept','title':f'Lectures 17 and 18 · {len(old_items)} predicted questions','about':'Predicted questions from the Module II study page for Lectures 17 and 18.','prefix':'Predicted (Lectures 17–18)','items':old_items},
        {'id':'new','title':f'Lectures 19 and 20 · new slides · {len(new_items)} predicted questions','about':'Written from pages 9 to 19 of Lectures 19 and 20 in the way he asks questions. These are predictions, not confirmed exam questions.','prefix':'Predicted (Lectures 19–20)','items':new_items},
-       {'id':'final','title':f'Lecture 21 · {len(final_items)} of his Final Review questions','about':'Questions 27 and 28 of his Final Review sheet, in his wording. He gives his own answers in class on December 3. The answers here are written from the Lecture 21 slides.','prefix':'Final Review','items':final_items},
+       {'id':'final','title':f'Lecture 21 · {len(final_items)} of his Final Review questions','about':'Questions 27 and 28 of his Final Review sheet, in his wording. He gives his own answers in class on December 3. The answers here are written from the Lecture 21 slides and from what he said in class on December 1.','prefix':'Final Review','items':final_items},
        {'id':'moshi','title':f'Lecture 21 · {len(moshi_items)} predicted questions','about':'Written from the Lecture 21 slides in the way he asks questions. These are predictions, not confirmed exam questions.','prefix':'Predicted (Lecture 21)','items':moshi_items}]}}
     dump=lambda name,value:(HERE/name).write_text(json.dumps(value,ensure_ascii=False,indent=1)+'\n')
     dump('topics_1.json',carried);dump('topics_2.json',TOPICS);dump('topics_3.json',TOPICS21);dump('class_nov17.json',class_additions());dump('exam.json',exam);dump('meta.json',META)

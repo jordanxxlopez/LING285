@@ -57,6 +57,7 @@ def main():
         run(HERE/'extract_overlay.py','--restore')
     run(A/'lecture19_v2.py')   # the v2 versions, which add the class of November 17
     run(A/'lecture20_practice.py',cwd=A);run(HERE/'add_lecture20.py')   # Lecture 20 repeats the Lecture 19 slides and reuses each version's text
+    run(HERE/'class_v2.py')   # the classes of November 19 and December 1, added to the v2 versions of Lectures 20 and 21
     run(HERE/'add_pdf_notes.py')   # Version 7 · Your PDF notes for Lectures 19, 20 and 21
     source_manifest()
     run(HERE/'make_module3.py');run(A/'module_template.py',A/'module3')

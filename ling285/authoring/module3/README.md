@@ -34,16 +34,28 @@ images, and their rendered pages are byte for byte the same. Lecture 20 is still
 - **v2 versions.** The v2 versions belong to the Lecture 19 class of November 17. On Lecture 21 they show the base version's text. When a Lecture 21 class transcript exists, a v2 can be added the same way (`lecture19_transcript.py` and `lecture19_v2.py` are the model).
 - **What the slides leave unexplained, and the notes leave unexplained too.** Part four is called "Two LLMs" on page 8 and "Two transformers" on the strip of pages 9 to 15, and page 17 names the Temporal Transformer and the Depth Transformer. No slide says what they do. Page 17 gives "17 tokens every 80 ms" with no breakdown. The page 4 speaker notes mention a dark box with a definition that is not on the slide, so the definition of duplex is built from pages 4 and 12.
 
+## The classes of November 19 and December 1 (v2 versions of Lectures 20 and 21)
+
+Jordan supplied the class transcripts for Lecture 20 (Thursday, November 19, on Zoom) and Lecture 21 (Tuesday, December 1, on Zoom) on December 2, 2026. They are handled the same way as the November 17 class for Lecture 19.
+
+- **Lecture 20's class was not about the multimodal slides.** It was about why an LLM needs so many W's (correlations within a signal and across senses), phonotactics, the next-letter pop quiz, and training a very small LLM on letters. That belongs to pages 13, 6, 7 and 8 of the deck. The multimodal slides were taught on November 17.
+- **Class material.** `authoring/lecture20_transcript.py` (pages 6, 7, 8 and 13) and `authoring/lecture21_transcript.py` (pages 2 to 18), each written once per register (FULL, SHORT, PROF, NOTES, ND), like `lecture19_transcript.py`. They were written from a slide-by-slide digest of the transcripts. The raw transcripts are not kept in the repository.
+- **v2 versions.** `module3/class_v2.py` runs after `add_lecture20.py`. For Lecture 20, each v2 is the copied Lecture 19 v2 text plus the November 19 class on pages 6, 7, 8 and 13. For Lecture 21, each v2 is the version's own text plus the December 1 class on each slide. Lecture 19's v2 text is unchanged. The v2 label now ends "(with what he said in class)", because three classes are involved.
+- **Study this first · v2.** `make_module3.py` adds every NOTES block of those pages to its topic (`CLASS_PAGES`) and 24 questions marked "From class, Nov 19" or "From class, Dec 1" (`CLASS_QUESTIONS_MORE`).
+- **His Final Review questions 27 and 28.** Their answers in the review guide and the quiz now use what he said on December 1.
+- **Exam cues** from both classes are in the flags of Study this first (what he can ask, what he said he will not ask).
+- **Left out because he mis-spoke or it could not be checked.** "Blue pixels" for the egg (yellow was meant), the remarks about a researcher's employer and Shakespeare's English, a company valuation, the names of the Bell Labs people, and the football score in the demonstration.
+
 ## Version 7 · Your PDF notes for Lectures 19, 20 and 21
 
-The notes PDFs for Lectures 20 and 21 were written on December 2, 2026 in the Version 7 format (four header lines, numbered sections, bullets with sub-bullets) and built with the Version 7 notes builder in `~/Documents/ChatGPT/392 Revisions/ling285-notes-v7/notes/` (`manifest_20_21.json`).
+The notes PDFs for Lectures 20 and 21 were written on December 2, 2026 in the Version 7 format (four header lines, numbered sections, bullets with sub-bullets). Like the Lectures 11 to 18 Version 7 notes, they combine the slides with what was said in class.
 
-- **Files.** `sources/notes-v7-lecture20.pdf` and `sources/notes-v7-lecture21.pdf`, with the markdown they were built from in `authoring/notes-v7-module3/20.md` and `21.md`.
-- **Lecture 20.** Sections 1 to 9 are the Lecture 18 Version 7 notes for the slides that Lecture 20 repeats (pages 2 to 8), with "picture" changed to "image" in six places. Sections 10 to 20 are new, one for each of pages 9 to 19.
-- **Lecture 21.** Sections 1 to 16, one for each of pages 2 to 17.
-- **Lecture 19** has the same slides as Lecture 20, so its pages 9 to 19 show the Lecture 20 notes. There is no separate Lecture 19 PDF.
-- **In the studio.** `add_pdf_notes.py` reads each section from the markdown, checks that every block is in the PDF in order, and writes the blocks to `module3/modern/transcripts-notes-v7.json`. Pages 2 to 8 of Lectures 19 and 20 keep the Lecture 18 Version 7 text they already reused, so those pages still say "picture" where the old PDF does.
-- **Not from a class transcript.** The Lectures 11 to 18 Version 7 notes used the class transcripts. These are written from the slides and speaker notes only.
+- **How the notes files are made.** `authoring/notes-v7-module3/20-slides.md` and `21-slides.md` hold the slide-based sections. `module3/pdf_notes_md.py` adds the class material (the NOTES register of the three transcript files) and writes `20.md`, `21.md` and `sections.json` (which section belongs to which page).
+- **How the PDFs are built.** Copy `20.md` and `21.md` to `~/Documents/ChatGPT/392 Revisions/ling285-notes-v7/notes/sources/` and run, in that `notes` folder, `NOTES_MANIFEST=manifest_20_21.json NOTES_RENDER=render_sources_20_21 NOTES_BUILT=manifest_built_20_21.json ~/Documents/Codex/2026-11-02/con/work/.pdfenv/bin/python build_notes_pdfs.py`. Then copy the two PDFs to `sources/notes-v7-lecture20.pdf` and `sources/notes-v7-lecture21.pdf`.
+- **Lecture 20 (19 pages, 27 sections).** Sections 1 to 9 are the Lecture 18 Version 7 notes for the repeated slides, with "picture" changed to "image" in six places. Sections 10 to 13 are the class of November 17 on pages 2 to 5. Sections 14 to 16 are the class of November 19 on pages 6 to 8. Sections 17 to 27 are pages 9 to 19, each followed by what was said about that slide.
+- **Lecture 21 (11 pages, 17 sections).** Sections 1 to 16 are pages 2 to 17, each followed by what was said about that slide. Section 17 is the live demonstration on page 18.
+- **Lecture 19** has the same slides as Lecture 20, so it shows the Lecture 20 notes. There is no separate Lecture 19 PDF.
+- **In the studio.** `add_pdf_notes.py` reads each section, checks that every block is in the PDF in order, and writes the blocks to `module3/modern/transcripts-notes-v7.json`. Pages 2 to 8 of Lectures 19 and 20 keep the Lecture 18 Version 7 text first, so those pages still say "picture" where the old PDF does, and the class sections come after it.
 
 ## The v2 versions (Lecture 19 with the class of November 17)
 

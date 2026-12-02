@@ -1,11 +1,11 @@
 {
  "id": "v18-t2",
  "base": "v18",
- "label": "Version 18 · v2 · Teaching scripts (with the Nov 17 class)",
+ "label": "Version 18 · v2 · Teaching scripts (with what he said in class)",
  "availableModules": [
   "module3"
  ],
- "origin": "The original Lecture 19 text of this version with the class of November 17, 2026 added on each slide.",
+ "origin": "The original text of this version with what was taught in class added on each slide (November 17 for Lecture 19, November 17 and 19 for Lecture 20, December 1 for Lecture 21).",
  "collections": {
   "lecture19": {
    "title": "Neuron, Neural Networks, LLMs and Agents",
@@ -801,6 +801,13 @@
         "A word cannot start with tl, so *tlantic is impossible.",
         "ng can end a syllable, as in ring, but cannot start one."
        ]
+      },
+      {
+       "text": "**Letter sequences are simple enough for an LLM to learn in a few minutes, and English allows only some of them.** “Flat” and “black” are actual words, “flam” is a possible word that is not an actual word, and “lfat” and “bnack” are impossible words.",
+       "children": [
+        "“Sblit” and “desb” are impossible because s followed by b is not a possible sequence in English. Changing the voiced b to its voiceless partner p gives “desp,” which is a possible word.",
+        "A child picks up these correlations in letter sequences without being taught."
+       ]
       }
      ]
     },
@@ -841,6 +848,12 @@
         "A GPT trained only on this game learns English sounds and spelling.",
         "Its guesses are spread out after a vowel and focused on a few letters after skr_."
        ]
+      },
+      {
+       "text": "**The knowledge of which sound sequences can make up words is the phonotactics of a language.** No Spanish word starts with “scr” or “sp,” and the borrowed word “stadium” became “estadio,” with an e in front.",
+       "children": [
+        "After “ra,” n and m can follow, as in “ran” and “ramp.” After “sp,” a vowel, r or l can follow, but f and b cannot."
+       ]
       }
      ]
     },
@@ -849,7 +862,15 @@
      "page": 8,
      "title": "Design an agentic system for English syllables",
      "kind": "prompt",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**A tiny LLM learns the phonotactics of English by predicting the next letter in 500 random English words.** It has 3 layers and 4 heads, each input vector has 36 numbers, and it starts with random W’s, so its first words are very un-English.",
+       "children": [
+        "If it predicts “x” after “m” while training on “mammal,” its W’s are changed so that “a” becomes more likely. After more **epochs** (rounds of learning), its words sound more like English.",
+        "Claude Shannon made English-like letter sequences in 1948, which took him months. The small LLM takes about a minute, and its program was written by an AI system from a description in English."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p009",
@@ -995,6 +1016,12 @@
        "text": "**The game inside one modality can be played across modalities, because the technology is the same.** The W’s are then about how image patches, speech frames and words relate to one another.",
        "children": [
         "After enough training, the W’s are truly multimodal."
+       ]
+      },
+      {
+       "text": "**An LLM needs so many W’s because the correlations in a signal are what define the thing.** A **correlation** is a relationship between parts, such as the yellow pixels in the middle of an egg and the white pixels around them, or “bark” going with “dogs” in “The dogs that … bark.”",
+       "children": [
+        "A multimodal LLM needs even more W’s, because it also learns correlations across domains, such as the sounds of the word “egg” going with the image of an egg and with the written word."
        ]
       }
      ]
@@ -1187,6 +1214,546 @@
        "text": "**A modality is like a sense, and language counts as one.** Separate LLMs for language, speech, vision and biology have been combined over the last three or four years.",
        "children": [
         "Biomedical multimodal LLMs combine scans, notes, lab results and sequences. An ordinary chat system already knows about a hundred languages."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "lecture21": {
+   "title": "Moshi, a Voice Assistant",
+   "sections": [
+    {
+     "id": "lecture21-p001",
+     "page": 1,
+     "title": "Moshi, a voice assistant",
+     "kind": "title",
+     "teaching": []
+    },
+    {
+     "id": "lecture21-p002",
+     "page": 2,
+     "title": "Three ideas behind a voice assistant",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**An LLM learns what tends to come next in a sequence.** Given what has come so far, some continuations are more likely than others, and that pattern is the regularity it learns.",
+       "children": [
+        "This is the first of three ideas that a voice assistant rests on."
+       ]
+      },
+      {
+       "text": "**An LLM is not one single network.** It is many neural networks working together, and each one does a small part of the job.",
+       "children": [
+        "This is the second of the three ideas."
+       ]
+      },
+      {
+       "text": "**SGD trains the networks by small corrections.** One small correction is repeated a very great number of times.",
+       "children": [
+        "A voice assistant is a group of LLMs put together to converse with humans, and it changes only the kind of sequence."
+       ]
+      },
+      {
+       "text": "**An LLM uses many neural networks, trained by SGD, to learn the structure of sequences and then produce them.** A group of LLMs put together to converse with people is a voice assistant.",
+       "children": [
+        "Moshi is from 2024 and is open source, and more recent systems are built on its design."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p003",
+     "page": 3,
+     "title": "How people really talk",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Two people talking make two rows of sound.** Ana’s row and Ben’s row both run over the same stretch of time.",
+       "children": [
+        "Each row is a **stream**, a continuous run of one person’s sound."
+       ]
+      },
+      {
+       "text": "**The two rows overlap in time.** Ben says “mm-hm” inside Ana’s turn, which is listening out loud, and he starts his own turn before she has finished.",
+       "children": [
+        "Neither of them waits for a clean handover."
+       ]
+      },
+      {
+       "text": "**Turns follow each other almost without a gap.** The gap is about 0.2 seconds on average, and often there is none.",
+       "children": [
+        "A conversation is therefore two streams of sound side by side."
+       ]
+      },
+      {
+       "text": "**A conversation is a sequence of speech and of language at once, and in most conversations the speakers overlap.** The next speaker starts toward the end of the other person’s sentence, and a listener says “mm-hm” to affirm that they understand.",
+       "children": [
+        "When there is a gap, it is about one fifth of a second. So a voice assistant has to hear and produce speech at the same time, and a lag that is too long reveals an AI caller.",
+        "Overlap is small in American English and large in Egyptian Arabic."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p004",
+     "page": 4,
+     "title": "Half-duplex and full-duplex",
+     "kind": "comparison",
+     "teaching": [
+      {
+       "text": "**A walkie-talkie is a half-duplex device.** **Half-duplex** means one direction at a time, so one person talks now and the other talks later.",
+       "children": [
+        "Each person waits for the other to say “over.”"
+       ]
+      },
+      {
+       "text": "**A telephone is a full-duplex device.** **Full-duplex** means both directions are open all the time.",
+       "children": [
+        "Both people can talk and hear in the same moment."
+       ]
+      },
+      {
+       "text": "**Duplex is the name for a system with both directions always open.** Such a system is never not listening and never not producing something.",
+       "children": [
+        "When it is quiet, the silence is what it produces."
+       ]
+      },
+      {
+       "text": "**A duplex conversation system keeps both directions open all the time, so it can speak and hear at the same moment.** Half-duplex works like a walkie-talkie, where one person speaks and the other waits.",
+       "children": [
+        "It is difficult to build because the speech going in, the speech going out and the thinking in language must all happen within about 200 milliseconds. That takes an enormous number of inner products across several LLMs."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p005",
+     "page": 5,
+     "title": "The older voice assistant as a relay of four systems",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**Four systems in a row made up the voice assistant before 2024.** Each one hands its result to the next, which makes the row a **relay**.",
+       "children": [
+        "The systems pass the work along like a baton."
+       ]
+      },
+      {
+       "text": "**Each system has one job.** **Voice activity detection** decides whether the person has stopped talking, **speech recognition** changes the speech into text, a text LLM writes a reply, and **speech synthesis** changes the reply into speech.",
+       "children": [
+        "The text LLM is the only one of the four that reasons."
+       ]
+      },
+      {
+       "text": "**Every system waits for the one before it to finish.** No system starts its job until the system before it is done.",
+       "children": [
+        "The assistant starts to answer only after the last system has done its job."
+       ]
+      },
+      {
+       "text": "**An older voice assistant detects the end of speech, changes the speech into text, predicts a reply and changes the reply into speech.** The four jobs happen one after another.",
+       "children": [
+        "So it cannot overlap, and the gap is a second or more."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p006",
+     "page": 6,
+     "title": "What the relay loses",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Waiting costs the relay time.** The delays of the four systems add up to seconds, while people answer in a fraction of a second.",
+       "children": [
+        "Each stage adds its own delay."
+       ]
+      },
+      {
+       "text": "**Text costs the relay tone.** Text holds the words only, so a sigh, a laugh or a worried voice does not reach the LLM.",
+       "children": [
+        "Everything that is not a word is gone."
+       ]
+      },
+      {
+       "text": "**Clean turns cost the relay overlap.** It has to know whose turn it is, and real conversation does not work that way.",
+       "children": [
+        "It cannot say “mm-hm” while the person talks, and it cannot be interrupted gracefully."
+       ]
+      },
+      {
+       "text": "**A relay loses tone, such as laughter and sighing.** It also loses the ability to overlap.",
+       "children": [
+        "It cannot say “mm-hm” gracefully while the other person talks."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p007",
+     "page": 7,
+     "title": "Moshi as one model with sound in and sound out",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Moshi is a single model with sound on both sides.** What it hears comes in as sound, and what it says goes out as sound.",
+       "children": [
+        "Hearing and saying both go on all the time."
+       ]
+      },
+      {
+       "text": "**A conversation is a sequence, so an LLM can learn it.** One LLM learns the regularity of the conversation directly in sound.",
+       "children": [
+        "Both voices are inside the sequence it learns."
+       ]
+      },
+      {
+       "text": "**Kyutai, a research lab in Paris, made Moshi.** It was released openly in 2024.",
+       "children": [
+        "The reference for it is Défossez et al. 2024."
+       ]
+      },
+      {
+       "text": "**Moshi is one big model with sound in and sound out, so it reacts very fast.** It hears, understands and speaks in one system.",
+       "children": [
+        "Kyutai, a research lab in Paris, released it openly in 2024, and newer systems are built on it."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p008",
+     "page": 8,
+     "title": "Four parts of Moshi",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Four questions organise the parts of Moshi.** Each of its four parts answers one of them.",
+       "children": [
+        "Each question matters more than the name of its part."
+       ]
+      },
+      {
+       "text": "**Mimi and the two streams answer the first two questions.** Mimi answers how sound becomes **tokens**, the symbols from a fixed list that an LLM reads. The two streams answer how Moshi listens and speaks at once.",
+       "children": [
+        "A **stream** is a row of tokens that runs through time."
+       ]
+      },
+      {
+       "text": "**The inner monologue and the two LLMs answer the last two.** The inner monologue answers how Moshi keeps its words sensible, and the two LLMs answer how it can be fast enough.",
+       "children": [
+        "The two LLMs are also called the two transformers, named the Temporal Transformer and the Depth Transformer."
+       ]
+      },
+      {
+       "text": "**Mimi is a neural encoder that changes the incoming pressure changes into the vectors that enter an LLM.** Each little section of sound is represented by a vector.",
+       "children": [
+        "Mimi and the two streams are about the sounds. The inner monologue is a text-based system about the meaning and the words."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p009",
+     "page": 9,
+     "title": "Sound does not come as tokens",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Text and sound reach an LLM in different forms.** Text is already symbols from a fixed list, such as “the,” “cat,” “sat” and “down.”",
+       "children": [
+        "Symbols of this kind are called **tokens**."
+       ]
+      },
+      {
+       "text": "**Sound is 24,000 numbers every second.** The numbers are measurements of air pressure from a microphone, and they belong to no list.",
+       "children": [
+        "There are no symbols in raw sound."
+       ]
+      },
+      {
+       "text": "**The LLM needs a few symbols per second from a fixed list.** Sound has to be changed into tokens before the LLM can learn from it.",
+       "children": [
+        "That change is the first job."
+       ]
+      },
+      {
+       "text": "**Words are fixed and limited in number, but speech is continuous and extremely variable.** A token is a possible input to an LLM, and speech does not arrive as tokens.",
+       "children": [
+        "Mimi solves this by putting the variable speech signal into a small number of things an LLM can recognize."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p010",
+     "page": 10,
+     "title": "Mimi turns sound into tokens",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**Mimi is an encoder and a decoder joined by a narrow gate.** The **encoder** is a neural network that takes sound in, and the **decoder** is a neural network that gives sound out.",
+       "children": [
+        "Only tokens may pass between them."
+       ]
+      },
+      {
+       "text": "**The training goal forces the tokens to be complete.** SGD trains both networks so that what comes out sounds like what went in.",
+       "children": [
+        "The decoder has only the tokens, so the tokens must carry everything that matters about the sound."
+       ]
+      },
+      {
+       "text": "**One slice of sound is 80 milliseconds.** Mimi cuts the sound into slices of that length, which makes 12.5 slices per second.",
+       "children": [
+        "The encoder is Moshi’s ear, and the decoder is Moshi’s mouth."
+       ]
+      },
+      {
+       "text": "**The encoder compresses the speech signal into a few tokens, and the decoder rebuilds the full speech from them.** The two networks are trained together, with the same signal as the input and as the wanted output.",
+       "children": [
+        "They must work for anyone saying anything, so they learn the regularity in speech. The tokens keep the informative parts, such as who is speaking and which words, and they become the code for the signal.",
+        "The signal is cut into many little pieces per second because speech changes fast."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p011",
+     "page": 11,
+     "title": "One second of speech becomes 100 tokens",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Mimi shrinks one second of speech from 24,000 numbers to 100 tokens.** The numbers came from no list, and each token comes from a fixed list.",
+       "children": [
+        "Speech has become a sequence of tokens."
+       ]
+      },
+      {
+       "text": "**The 100 tokens are 12.5 slices times 8 tokens.** A second holds 12.5 slices of 80 milliseconds, and every slice gives 8 tokens.",
+       "children": [
+        "That is 100 tokens for each second."
+       ]
+      },
+      {
+       "text": "**An LLM can now begin to learn the regularity of speech.** It reads and writes Mimi’s tokens and never touches raw sound.",
+       "children": [
+        "Mimi changes the tokens back into sound when Moshi speaks."
+       ]
+      },
+      {
+       "text": "**Compression packs a lot of information into far fewer pieces, which are then used to decode what was encoded.** Each second of speech goes from thousands of samples to about 100 tokens.",
+       "children": [
+        "Speech is then a sequence of tokens, so the LLM can learn its regularity."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p012",
+     "page": 12,
+     "title": "Two streams on one clock",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**Two rows of tokens share one clock.** One row is what Moshi hears, and the other is what Moshi says.",
+       "children": [
+        "Each row is a **stream**, and the clock gives a **tick** (one step) every 80 milliseconds."
+       ]
+      },
+      {
+       "text": "**Every tick adds tokens to both streams.** A stream holds tokens when its voice is speaking and when its voice is quiet.",
+       "children": [
+        "Both streams run all the time, and nobody is handed the turn."
+       ]
+      },
+      {
+       "text": "**A quiet cell still holds tokens.** Silence is not a gap in the sequence, because silence is tokens too.",
+       "children": [
+        "Moshi is never not listening and never not producing something, and that is duplex."
+       ]
+      },
+      {
+       "text": "**Moshi has to keep the regularity of the spoken sequence of both people.** Two people should not overlap completely or leave long gaps, and “mm-hm” belongs toward the middle of the other person’s speech.",
+       "children": [
+        "Silence is part of a natural conversation, and the system learns when it is appropriate from a very large amount of recorded conversation."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p013",
+     "page": 13,
+     "title": "When to speak is learned",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Moshi waits through a pause in mid-thought.** In real conversations, a short pause in mid-sentence is usually followed by more speech from the same person.",
+       "children": [
+        "A relay system would jump in at that pause."
+       ]
+      },
+      {
+       "text": "**Moshi answers a finished question almost at once.** When the user cuts in, Moshi stops talking.",
+       "children": [
+        "It falls silent because that is what people do when someone speaks over them."
+       ]
+      },
+      {
+       "text": "**None of this is a rule in the program.** These are regularities of real conversations, and SGD found them.",
+       "children": [
+        "They are regularities of two-stream sequences, which is the kind of sequence Moshi learns."
+       ]
+      },
+      {
+       "text": "**The timing of a conversation is learned and not programmed.** Nobody wrote rules for when to speak or pause.",
+       "children": [
+        "SGD learns what people say and how they overlap, using only inner products and backpropagation."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p014",
+     "page": 14,
+     "title": "Sound tokens alone are a hard way to learn language",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**The same second of talk is short as text and long as sound.** “How are you” is about 3 or 4 text tokens, and the same second is 100 sound tokens.",
+       "children": [
+        "The words are spread thinly over the sound tokens."
+       ]
+      },
+      {
+       "text": "**Thin spreading makes word order hard to learn.** The model has to look across hundreds of sound tokens of voice and room to learn that one word follows another.",
+       "children": [
+        "A model trained on sound alone talks smoothly but makes less sense."
+       ]
+      },
+      {
+       "text": "**Moshi borrows the word skill of text LLMs.** Text LLMs already handle words very well.",
+       "children": [
+        "Its makers report that a text stream clearly improves the linguistic quality of what it says."
+       ]
+      },
+      {
+       "text": "**The system has to learn the correspondence between text tokens and sound tokens, which is which sounds go with which word.** A few text tokens go with about a hundred sound tokens.",
+       "children": [
+        "So there are three kinds of regularity to learn, which are those in speech, those in language and those of the correspondence between them."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p015",
+     "page": 15,
+     "title": "Inner monologue",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**Moshi keeps a row of text for its own words.** The row is called the **inner monologue**, because Moshi silently writes what it is saying aloud.",
+       "children": [
+        "Each word is written at the tick where Moshi begins to say it."
+       ]
+      },
+      {
+       "text": "**The dots in the row are padding.** **Padding** is a token for a tick with nothing new to write, and about 65 percent of the row is padding.",
+       "children": [
+        "The words in the example are “Hello,” “how,” “are” and “you.”"
+       ]
+      },
+      {
+       "text": "**The word is settled before its sound.** Inside each tick the word comes first, so the choice of words is made in text, where LLMs are strong.",
+       "children": [
+        "Only the words of Moshi are written, and the user’s speech stays as sound."
+       ]
+      },
+      {
+       "text": "**The inner monologue processes the words at the same time as the sound.** Each word lasts for a different number of sound tokens, and the number also depends on the person.",
+       "children": [
+        "“Hello” lasts for 3 sound tokens in the example, and “are” lasts for 1."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p016",
+     "page": 16,
+     "title": "Training in four steps",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**Training starts with text and then adds speech.** Helium, a text LLM with 7 billion weights, learns language first. Then 7 million hours of audio in a single stream teach the model to speak and to line words up with sound.",
+       "children": [
+        "Helium becomes the large transformer."
+       ]
+      },
+      {
+       "text": "**Two speakers come in the third step.** The audio is separated by speaker, and 2,000 hours of phone calls have each side on its own **channel** (a separate recording).",
+       "children": [
+        "The model learns overlap and interruption from these."
+       ]
+      },
+      {
+       "text": "**The assistant comes in the fourth step.** Over 20,000 hours of scripted dialogues, spoken by a speech synthesizer, teach the model to help in one steady voice.",
+       "children": [
+        "The job at every step is to predict the next tokens."
+       ]
+      },
+      {
+       "text": "**The system is trained on language by itself, on speech by itself, and then on speech and language together.** At every stage the job is the GPT task, which is to predict the next tokens.",
+       "children": [
+        "The amount of data and the number of weights are very large, and that is the cause of the environmental cost."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p017",
+     "page": 17,
+     "title": "What the three ideas became",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**The sequence that the LLM learns is a conversation.** It has 17 tokens every 80 milliseconds, and both voices are in it.",
+       "children": [
+        "This is what the idea of sequence regularity became."
+       ]
+      },
+      {
+       "text": "**The many neural networks are four named networks.** They are Mimi’s encoder, Mimi’s decoder, the Temporal Transformer and the Depth Transformer.",
+       "children": [
+        "All of them are trained by SGD, step by step, always predicting what comes next."
+       ]
+      },
+      {
+       "text": "**Duplex comes from the sequence itself.** It is not an extra feature added on top.",
+       "children": [
+        "It is what the sequence looks like when both voices are in it."
+       ]
+      },
+      {
+       "text": "**Speech technology and LLM technology combine into one in a conversation system.** The sequence is a conversation, with overlap and affirmations such as “mm-hm.”",
+       "children": [
+        "Many neural networks learn all of its regularities through SGD."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p018",
+     "page": 18,
+     "title": "Trying it out",
+     "kind": "prompt",
+     "teaching": [
+      {
+       "text": "**Sesame, tried live, started to answer almost the moment the question ended.** It used natural-sounding breaths and pauses.",
+       "children": [
+        "Sesame and the system from Kyutai are both publicly available to try."
        ]
       }
      ]

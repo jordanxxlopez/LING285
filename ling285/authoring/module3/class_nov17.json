@@ -174,6 +174,33 @@
      "So the same event is present in all three modalities, and a system has something to train on.",
      "The W's of these systems come from data like this, which people produced. That is why some lawmakers argue that people should be paid for the data the systems were trained on."
     ]
+   },
+   {
+    "ref": "Lecture 20 · p13 · class of Nov 19",
+    "main": "**An LLM needs so many W's because there is so much correlation between the parts of a signal, and the LLM has to learn it.** A **correlation** is a relationship between one part of a signal and another part. The correlations are what define what the thing is.",
+    "sub": [
+     "Every signal here is a sequence. Words are a sequence, pieces of a spectrogram or waveform are a sequence, and the parts of an image are a sequence.",
+     "Take an image of an egg. It has yellow pixels in the middle, roughly round, and white pixels around them. So what defines an egg is the relationship between the yellow pixels and the white pixels.",
+     "The correlation among pixels also tells a shark from a dolphin. This is because the pixels for the eyes relate to the pixels for the head in different ways.",
+     "In speech, the formants or the pressure vary. The relationships among them let a listener identify which sound is being made."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p13 · class of Nov 19",
+    "main": "**In a sequence of words, the correlation is spread through time.** A word belongs in one place because some other word is in another place.",
+    "sub": [
+     "Take \"The dogs that … bark.\" The word is \"bark\" because it goes with \"dogs.\" With \"dog,\" the word would be \"barks.\"",
+     "So an LLM needs a huge amount of time and a huge number of W's to learn these relationships."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p13 · class of Nov 19",
+    "main": "**A multimodal LLM needs even more W's, because it learns correlations within each domain and across domains.** Within a domain, words relate to words, sound relates to sound, and pixels relate to pixels.",
+    "sub": [
+     "Across domains, the sounds of the word \"egg\" go with the yellow yolk and the white around it in the image. They also go with the written word.",
+     "The written word is related to \"crack,\" because eggs are things that can be cracked. So the LLM knows that this speech goes with this image and with this word.",
+     "A person is never taught these correlations. A person picks them up, so they are part of what the person has learned."
+    ]
    }
   ],
   "questions": [
@@ -186,6 +213,16 @@
     "source": "From class, Nov 17",
     "q": "In a multimodal system, what are the W's about?",
     "a": "The W's are about how the modalities relate to each other. They are no longer only about text, only about speech or only about vision. For example, they are about how the image patches of an egg relate to the speech about eggs, and how both relate to the words. After enough training, the W's are truly multimodal."
+   },
+   {
+    "source": "From class, Nov 19",
+    "q": "Why does an LLM need so many W's?",
+    "a": "An LLM needs so many W's because there is so much correlation between the different parts of a signal. A correlation is a relationship in which one part goes with another part. In a sentence, \"bark\" goes with \"dogs,\" and \"barks\" goes with \"dog,\" even when many words come between them. In an image, the yellow pixels in the middle go with the white pixels around them, and that relationship is what makes it an egg. The LLM has to learn all of these relationships, so it needs a very large number of W's."
+   },
+   {
+    "source": "From class, Nov 19",
+    "q": "What is the difference between a correlation within one sense and a correlation across senses? Use the egg example.",
+    "a": "A correlation within one sense is a relationship between parts of the same kind of signal. In the image of an egg, the yellow pixels go with the white pixels around them.\n\nA correlation across senses is a relationship between parts of different kinds of signal. The sounds of the spoken word \"egg\" go with the yellow and white pixels in the image, and with the written word. A multimodal LLM has to learn both kinds, so it needs even more W's."
    }
   ]
  },
@@ -262,5 +299,461 @@
    }
   ],
   "questions": []
+ },
+ "m3-phonotactics": {
+  "blocks": [
+   {
+    "ref": "Lecture 20 · p6 · class of Nov 19",
+    "main": "**Letter sequences are used because an LLM can learn them within a few minutes.** Language, speech and images are too complicated to train on in a short time. Training an LLM on them takes weeks, a lot of money, a lot of energy and a lot of water.",
+    "sub": [
+     "The water is needed because it cools the computers while they do the SGD calculations.",
+     "So a simpler sequence is chosen, which is the sequence of letters in a word. The letters really stand for sounds.",
+     "Knowing English includes knowing which sequences of letters can go together. These are correlations in sequences. A person learns them without thinking about them, and they are different in Russian, Greek, Mandarin or any other language."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p6 · class of Nov 19",
+    "main": "**English words are built from patterns of consonants and vowels.** \"Ring,\" \"gum,\" \"pen\" and \"sit\" are a consonant, then a vowel, then a consonant.",
+    "sub": [
+     "\"Split\" has three consonants in a row, then a vowel, then a consonant. Some words have two consonants at the start and two at the end.",
+     "\"Help\" has one consonant at the start and two at the end. \"Box\" also ends in two consonant sounds, because the letter x stands for k followed by s.",
+     "A word can have several vowels, as \"Atlantic\" does. But three vowels in a row do not sound like English, because English needs consonants between them."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p6 · class of Nov 19",
+    "main": "**There are three kinds of letter sequence, which are actual words, possible words and impossible words.** \"Flat\" and \"black\" are **actual words**. \"Flam\" is a **possible word**, because it sounds like English but happens not to be a word. \"Lfat\" and \"bnack\" are **impossible words**.",
+    "sub": [
+     "\"Split\" is a word, but \"sblit\" is impossible, because no English word starts with s followed by b. \"Lfat\" is impossible in English too. Other languages can have sequences like these.",
+     "\"Desk\" is a word because s followed by k can end an English word. \"Desb\" is impossible, because s followed by b is not a possible sequence.",
+     "The sounds b and p are a pair. Both are stops made with the lips, but b is **voiced** and p is **voiceless**. So changing the b in \"desb\" to its voiceless partner p gives \"desp,\" which is a possible word that is not an actual word.",
+     "Nobody told a child which sequences are possible. The child picked up these correlations from the letter sequences without being aware of it."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p7 · class of Nov 19",
+    "main": "**Phonotactics is the knowledge of which sequences of sounds can make up words in a language.** Russian has different phonotactics from English, so a sequence that is possible in one language can be impossible in the other.",
+    "sub": [
+     "In Spanish, no word starts with \"scr\" or \"sp.\" When Spanish borrows a word that starts with \"st,\" such as \"stadium,\" it becomes \"estadio.\"",
+     "The e is added in front because then the s and the t fall into separate syllables. This knowledge is a very deep part of knowing a language."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p7 · class of Nov 19",
+    "main": "**A speaker of English can say which letters can come next in a word.** After \"ra,\" the next letter can be n, as in \"ran,\" or m, as in \"ramp.\"",
+    "sub": [
+     "A vowel such as e is in general not possible after \"ra.\" An English word like that exists only because it was borrowed from another language.",
+     "After \"sp,\" a vowel can follow, as in \"spa,\" \"spay,\" \"spit\" and \"spawn.\" The consonants that can follow are r, as in \"spray,\" and l, as in \"split.\"",
+     "The letters f and b cannot follow \"sp,\" so \"spf\" and \"spb\" are not possible.",
+     "A speaker knows which sounds can follow each other without being taught. In the same way, a speaker knows which words can follow which words."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p8 · class of Nov 19",
+    "main": "**Letters make a problem small enough to train on, because English has only about 26 letters and about 30,000 words.** The possible sound sequences of English have also been listed and known for about 75 to 80 years.",
+    "sub": [
+     "The same is not known for proteins, speech or words. So this small system is a good way to see how an LLM works."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p8 · class of Nov 19",
+    "main": "**The tiny LLM learns the phonotactics of English by learning to produce the next letter.** This is the GPT style of learning. The LLM has **3 layers** and **4 heads**, and each input vector X has **36 numbers**.",
+    "sub": [
+     "It learns from **500 random English words**. It generates one possible word after each **epoch** (one round of learning).",
+     "In each epoch, SGD learns a little, looks at more data, and then learns a little more.",
+     "So this is a tiny large language model that works like ChatGPT. A person can write it and see its output.",
+     "The first word and the last word were the same on every run. This is because the program sets a **seed**, which is a number that makes the randomness repeat. A different seed gives different words."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p8 · class of Nov 19",
+    "main": "**The words go from un-English to English-like because the W's are changed after each wrong prediction.** The LLM starts with random W's, so at the beginning it knows nothing about English.",
+    "sub": [
+     "Its first words are very un-English. They can be mostly consonants, have the same letter twice in a row, or even use a symbol as a letter.",
+     "After more epochs, consonants and vowels alternate. Where consonants sit together, they are in an order that English allows. So the words become more English-like.",
+     "After 500 epochs, the LLM produced non-words that sound like English. They could be the name of a new brand or a medicine. Medicine names in advertisements are like this, because they are not words but are made to sound like English.",
+     "Suppose the model produces \"m\" first, by chance. Its W's then make it predict \"x\" as the next letter. But the word it is training on is \"mammal,\" so the true next letter is \"a.\"",
+     "So the W's are changed. The next time the model sees \"m,\" an \"a\" is more likely than an \"x.\" This is repeated, and the W's improve."
+    ]
+   },
+   {
+    "ref": "Lecture 20 · p8 · class of Nov 19",
+    "main": "**Claude Shannon used the same example in 1948, and it took him months.** His paper is \"A Mathematical Theory of Communication.\" It is one of the most important papers of the twentieth century in engineering and computer science.",
+    "sub": [
+     "The paper is about sequences and the correlations within sequences. In it, he made letter sequences that became more and more English-like without being real words.",
+     "The small LLM does the same thing in about a minute. The AI system Claude is named after Claude Shannon.",
+     "The small LLM was created by describing it in English to an AI system in Google Colab. The AI system then wrote the whole program in Python.",
+     "So a person can now create a program without knowing how to program. The person describes it in English to an agentic system, and the system writes the program. Its output is Python or another programming language, where the output of a chat system is English text. Many systems also run the program."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "source": "From class, Nov 19",
+    "q": "Give an actual word of English, a possible word that is not a word, and an impossible word.",
+    "a": "An actual word is \"flat.\" A possible word that is not a word is \"flam.\" It sounds like English, but it happens not to be a word. An impossible word is \"lfat,\" because l followed by f cannot start an English word."
+   },
+   {
+    "source": "From class, Nov 19",
+    "q": "Why is \"desb\" impossible in English but \"desp\" possible?",
+    "a": "\"Desb\" is impossible because s followed by b is not a possible sequence in English. \"Desp\" is possible because s followed by p is a possible sequence. The sound p is the voiceless partner of b. Both are stops made at the lips, and b has voicing while p does not. So changing b to p turns an impossible word into a possible one."
+   },
+   {
+    "source": "From class, Nov 19",
+    "q": "Why was a small LLM trained on letters, and not on words, speech or images?",
+    "a": "It was trained on letters because letters make a small enough problem. English has only about 26 letters, compared with about 30,000 words, and the possible sequences are well known. Training an LLM on language, speech or images takes weeks and a great deal of money, energy and water. A small LLM can learn the letter sequences of English within a few minutes."
+   },
+   {
+    "source": "From class, Nov 19",
+    "q": "The small LLM first produces words that do not look like English. Why, and what changes?",
+    "a": "At first it produces un-English words because it starts with random W's, so it knows nothing about which letters can follow which. After each wrong guess, the W's are changed so that the true next letter becomes more likely. After many rounds of learning, its words become English-like. Consonants and vowels alternate, and the consonants that sit together are in a legal order."
+   },
+   {
+    "source": "From class, Nov 19",
+    "q": "The small LLM produces \"m\" and then predicts \"x,\" but the training word is \"mammal.\" What happens to the W's?",
+    "a": "The W's are changed so that \"a\" becomes more likely after \"m.\" This is because the true next letter in \"mammal\" is \"a,\" and the model predicted \"x.\" The next time the model sees \"m,\" it is more likely to produce \"a\" than \"x.\""
+   },
+   {
+    "source": "From class, Nov 19",
+    "q": "The small LLM has 3 layers and 4 heads in each layer. How many heads does it have, and which work at the same time?",
+    "a": "It has 12 heads, because 3 layers with 4 heads in each layer makes 12. The 4 heads inside one layer work at the same time. The 3 layers work one after another."
+   }
+  ]
+ },
+ "m3-duplex": {
+  "blocks": [
+   {
+    "ref": "Lecture 21 · p2 · class of Dec 1",
+    "main": "**An LLM uses a great many neural networks to learn the structure of sequences.** The networks learn by SGD, which adjusts their weights. Once the LLM has learned the structure, it can also produce sequences.",
+    "sub": [
+     "The sequences met so far are text, speech, images and syllables. An image is treated as a sequence of little patches, and a syllable is a sequence of allowed sounds.",
+     "A chat system has learned the structure of English text very well. So it can take in what a person means, which depends on relations among many words. Then it can produce very good English in reply.",
+     "A **voice assistant** is a group of LLMs put together to converse with people. Since about a year ago, more interaction with AI has been moving to speech, for example to change a seat on a flight.",
+     "**Moshi** is the furthest development in speech so far. It is from 2024 and it is open source (freely available). So more recent systems are built on its design."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p3 · class of Dec 1",
+    "main": "**A conversation is a sequence of speech and of language at the same time, and it is the first sequence a conversation system must master.** **Language** is which words are used. **Speech** is how the words are pronounced.",
+    "sub": [
+     "\"Mm-hm\" is an **interjection** (a small sound a listener makes while the other person talks). It helps the speaker know that the listener is listening. The listener is not being rude, because \"mm-hm\" affirms that they understand.",
+     "People do not wait until the other person stops. The next speaker starts toward the end of the other person's question or statement. So most conversations have **overlap** (two people speaking at the same moment).",
+     "The amount of overlap differs between languages. In American English the overlap tends to be small, but some overlap is accepted. In Egyptian Arabic there is a lot of overlap, and people talk over each other all the time.",
+     "Starting to answer before a question is finished is rude in some cultures and fine in others. Languages that put the verb at the very end of the sentence may have less overlap, because the listener has to hear the whole sentence first. That is only a guess, and it is not yet clear whether the differences are cultural or linguistic."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p3 · class of Dec 1",
+    "main": "**Overlap and the very short gap make the job of a conversation system hard.** With overlap, speech from two people is happening at the same time. So a voice assistant has to hear speech and produce speech at the same time.",
+    "sub": [
+     "People are very sensitive to timing. If a person pauses before responding, the other person feels that something is wrong with the conversation.",
+     "When there is a gap, it lasts about one fifth of a second. It would be much easier to hear the person out, process what they said and then respond. A gap that small does not leave time for that, so the job is much harder.",
+     "The speech and the language of AI systems are now very good. So a lag that is too long is one of the only things that still reveals that a caller is an AI system. Moshi comes very near the 0.2 seconds."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p4 · class of Dec 1",
+    "main": "**A duplex conversation system can speak and hear at the same time, because both directions are open all the time.** **Half-duplex** means one direction at a time. It works like a walkie-talkie, where one person speaks and the other person speaks later, when the first is done.",
+    "sub": [
+     "**Full-duplex** means both directions are open all the time. So both speakers can speak over each other. Moshi is full-duplex, which is why it is called a duplex conversation system.",
+     "People also use more than one channel to say that they are listening. They say \"mm-hm,\" and they nod.",
+     "Overlap has a limit. If one person talks over the other the whole time, that is too much overlap. So it is no longer a conversation."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p4 · class of Dec 1",
+    "main": "**A duplex system is difficult to build because it has to listen, think and speak at the same time, within about one fifth of a second.** In Moshi, the speech going in, the speech going out and the thinking in language all happen together. Because of this, Moshi never leaves more than about 200 milliseconds between speakers.",
+    "sub": [
+     "This is hard because of how much an LLM has to calculate. Every neuron only does an inner product and something like a sigmoid. But one network has very many neurons, and one LLM has very many networks.",
+     "Moshi has LLMs for listening to speech, LLMs for producing speech and LLMs for thinking in text. So a huge number of inner products must be done in that short time. That is why most people thought it was impossible."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "source": "From class, Dec 1",
+    "q": "Why is Moshi called a duplex conversation system?",
+    "a": "Moshi is called a duplex conversation system because it is full-duplex. Both directions are open all the time, so both speakers can speak over each other. The speaking and the hearing can happen at the same time."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "What is the difference between language and speech in a conversation?",
+    "a": "Language is which words are used. Speech is how the words are pronounced. A conversation is a sequence of both at the same time, so a conversation system has to learn both."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "Why does the very short gap between turns make a conversation system hard to build?",
+    "a": "The gap makes it hard because the system has very little time. When there is a gap between two speakers, it is only about one fifth of a second. In that time the system has to hear, work out a reply and start to speak, and an LLM has to do a very large number of inner products to do that. It would be much easier to hear the person out, process what was said, and then respond."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "How can a person tell that a caller is an AI system and not a human?",
+    "a": "A person can tell from the lag. The speech and the language of AI systems are now very good. But if the time between the end of one turn and the start of the reply is too long, the caller does not sound like a person, because people answer within about one fifth of a second."
+   }
+  ]
+ },
+ "m3-relay": {
+  "blocks": [
+   {
+    "ref": "Lecture 21 · p5 · class of Dec 1",
+    "main": "**An older voice assistant runs four systems one after another, so it cannot overlap and it answers late.** **Voice activity detection** keeps checking whether the person has stopped talking.",
+    "sub": [
+     "**Speech recognition** changes the speech into text. It is the kind of system in Alexa or Siri. If a person says \"turn on the light,\" it recognizes the words, and then the light is turned on.",
+     "A GPT-like system takes the text and predicts what to say next. This is the thinking part. In Moshi, the **inner monologue** does this job.",
+     "A fourth system changes the reply into speech.",
+     "The system listens, then thinks, then produces speech. So it cannot respond within 200 milliseconds, and the gap ends up being a second or more. Moshi cut this time down enormously."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p6 · class of Dec 1",
+    "main": "**A relay loses the tone of a conversation.** Tone means things like laughter and sighing. These happen naturally while people converse.",
+    "sub": [
+     "A relay also loses the ability to overlap. So it cannot say \"mm-hm\" in a graceful way while the other person is talking."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "source": "From class, Dec 1",
+    "q": "Why can the relay not answer within one fifth of a second?",
+    "a": "The relay cannot answer that fast because its four systems work one after another. It listens, then it thinks, and then it produces speech, and each system waits for the one before it. So the gap ends up being a second or more."
+   }
+  ]
+ },
+ "m3-moshi": {
+  "blocks": [
+   {
+    "ref": "Lecture 21 · p7 · class of Dec 1",
+    "main": "**Moshi is one big model, with sound going in and sound coming out, so it can react very fast.** It hears, understands and speaks all in one system, in a seamless way. Défossez and colleagues published it in 2024.",
+    "sub": [
+     "Kyutai, a research lab in Paris, made Moshi and released it openly. So newer systems from other companies are built on it.",
+     "There has been no new kind of conversation system since then. This is because Moshi is very good, and because it is open while the other systems are mostly proprietary."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p8 · class of Dec 1",
+    "main": "**Mimi changes the incoming sound into vectors that an LLM can take in.** **Mimi** is a **neural encoder**. The running speech from a microphone is just pressure changes. Mimi changes it into the X's, which are the vectors that enter an LLM.",
+    "sub": [
+     "In a text system, each vector stands for something like a word. In Mimi, each vector represents a little section of sound.",
+     "Moshi listens and speaks at the same time. That is why there are two streams.",
+     "The **inner monologue** is a text-based, GPT-like system. It is very good at taking text and knowing how to respond. So it is the part about the meaning and the words, and Mimi and the two streams are the parts about the sounds.",
+     "All of this has to run fast enough to react within a small fraction of a second. How that is possible is the fourth question."
+    ]
+   }
+  ],
+  "questions": []
+ },
+ "m3-mimi": {
+  "blocks": [
+   {
+    "ref": "Lecture 21 · p9 · class of Dec 1",
+    "main": "**Words are fixed and limited in number, but speech is continuous and extremely variable.** A **token** is a possible input to an LLM. Each X at the bottom of the LLM is a token. For text, a token stands for something like a word.",
+    "sub": [
+     "Each word is naturally associated with an X vector, so text can enter the LLM directly. A person knows a limited number of words, about 30,000 for someone with a very large vocabulary.",
+     "Speech is different. One second of speech, for a high-fidelity system, is 24,000 numbers. These numbers are the little pressure variations. They do not come in discrete (separate) pieces like words, because speech is continuous variation.",
+     "Speech is also extremely variable. The spectrum changes every few tens of milliseconds. It differs from person to person. It even differs for one person when they are tired or have just eaten.",
+     "So there are far more different speech signals than there are words in a language. **Mimi solves this problem by putting the very variable speech signal into a small number of things that an LLM can recognize.**"
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p9 · class of Dec 1",
+    "main": "**The same problem appears outside speech.** Anything that varies in time at a high rate has the same form. Prices in a market are one example.",
+    "sub": [
+     "So people who apply LLMs to markets study how the problem was solved for speech."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p10 · class of Dec 1",
+    "main": "**The encoder compresses speech into a few tokens, and the decoder rebuilds the full speech from those tokens.** The **encoder** is the network that changes the speech signal into tokens. The **decoder** is a second network that reproduces the same signal from the tokens.",
+    "sub": [
+     "In training, the same speech signal is given as the input and as the wanted output. The system is told to pass as small a signal as possible through the middle. So it has to reproduce the speech using as few discrete things as possible.",
+     "Handing the signal straight back is not the point. The encoder and the decoder must work for anyone saying anything, which means many speakers and many utterances.",
+     "Because of this, they have to **compress** the information in speech into a few vectors. Then they have to decompress it into the full speech. To do both, the encoder and the decoder learn together all the regularity in speech.",
+     "The tokens that pass through the middle become the **code** for the speech signal."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p10 · class of Dec 1",
+    "main": "**The tokens keep the informative parts of speech and leave out what is unimportant.** Suppose one speaker says \"dog, cat, jump.\" The tokens should hold who the speaker is. They should also hold that the words are dog, cat and jump. That is very compressed information.",
+    "sub": [
+     "The decoder knows the sound characteristics of that speaker. So it can produce the speech again from the tokens.",
+     "Suppose a different speaker says \"Johnny went to Paris.\" Now the tokens hold that it is that speaker and those words. These systems also learn how each person changes their voice.",
+     "Mimi does this for tens of thousands of speech signals spoken by tens of thousands of people.",
+     "The speech signal is cut into many little pieces per second. This is because a speaker produces many speech sounds in one second. So the pieces have to be small enough to capture how fast speech changes as the articulators move."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p10 · class of Dec 1",
+    "main": "**Cell phones already send speech as a few numbers.** A person's speech is not sent whole, because sending the whole sound signal wirelessly would be far too expensive. An encoder changes the speech into very few numbers. The few numbers are sent, and the receiving phone decodes them.",
+    "sub": [
+     "This method is called linear predictive coding. It was worked out at Bell Labs around 1970. It has nothing to do with meaning, so it could not hold a conversation. Moshi's encoding is used together with meaningful text.",
+     "How the encoder works inside is not understood. It is a black box, like other AI systems. These systems came from about a hundred years of trial and error, where a system that did not work was changed until it worked a little better."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p11 · class of Dec 1",
+    "main": "**Compression means that a lot of information is put into far fewer pieces of information.** Those few pieces are then used to decode what was encoded. So the full speech can be made again from them.",
+    "sub": [
+     "For every second of speech, 24,000 little samples are converted into 100 tokens.",
+     "Speech is now a sequence of tokens. So the LLM can do its job, which is to learn the regularity of that sequence."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "source": "From class, Dec 1",
+    "q": "What is a token?",
+    "a": "A token is a possible input to an LLM. Each X vector at the bottom of an LLM is a token. For text, a token stands for something like a word. For sound, Mimi makes the tokens from the speech signal."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "What does Mimi do, in terms of compression?",
+    "a": "Mimi compresses speech. Compression means that a lot of information is turned into far fewer pieces of information, which can then be used to get the original back. The encoder turns 24,000 numbers per second into 100 tokens per second. The decoder turns the tokens back into the speech. So the tokens are a code for the speech signal that keeps what matters and leaves out what does not."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "Why must the encoder and the decoder work for any speaker saying anything?",
+    "a": "They must work for any speaker because that is what forces them to learn the regularity of speech. Handing one signal straight back would be easy. To compress and rebuild the speech of many speakers saying many things, the two networks have to learn what matters in speech, such as who is speaking and which words are said."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "What is the similarity between a cell phone and Mimi, and what is the difference?",
+    "a": "The similarity is that both use an encoder and a decoder. A cell phone does not send the whole sound. It codes the speech into very few numbers, sends them, and the other phone decodes them.\n\nThe difference is meaning. The coding in a phone has nothing to do with meaning, so it cannot hold a conversation. Moshi uses the tokens from Mimi together with meaningful text."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "Why does Mimi cut speech into many small pieces per second?",
+    "a": "Mimi cuts speech into many small pieces because speech changes very fast. A speaker produces many speech sounds in one second. So the system has to work at a small timescale to capture how the speech changes in time."
+   }
+  ]
+ },
+ "m3-two-streams": {
+  "blocks": [
+   {
+    "ref": "Lecture 21 · p12 · class of Dec 1",
+    "main": "**Moshi has to handle the spoken sequence of both people and keep its regularity.** Two people should not overlap completely. They should not leave long gaps either.",
+    "sub": [
+     "It is natural to say \"mm-hm\" toward the middle of what the other person is saying. At the very beginning, it sounds like rushing the speaker. At the very end, it also sounds odd.",
+     "The system has to know when silence is appropriate. Silence is appropriate while a person is finishing what they are saying, apart from an interjection such as \"mm-hm.\"",
+     "Silence between one person's utterance and the next is also fine. But it has to be very short, about one fifth of a second. So silence is an important part of a natural conversation."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p12 · class of Dec 1",
+    "main": "**The system learns these regularities in time from a very large amount of conversation.** Conversation is easy to find now.",
+    "sub": [
+     "People talk in films, in recordings on the internet and in parliamentary proceedings. These are available in many languages."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p13 · class of Dec 1",
+    "main": "**The system learns when to speak, and nobody programs it.** Nobody at Kyutai wrote rules such as \"do this, then pause.\" The timing is learned entirely from natural conversations.",
+    "sub": [
+     "SGD learns the structure of how people talk. This includes what people say and how people overlap each other.",
+     "There is no magic in it. It uses inner products, SGD with backpropagation (which uses dynamic programming) and the structure of large language models."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "source": "From class, Dec 1",
+    "q": "When is it natural to say \"mm-hm\" while another person is talking?",
+    "a": "It is natural toward the middle of what the other person is saying. At the very beginning it sounds like rushing the speaker. At the very end it is also odd. Moshi learns this timing from real conversations."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "When is silence appropriate in a conversation?",
+    "a": "Silence is appropriate while letting a person finish what they are saying, apart from a short \"mm-hm.\" Silence between one person's turn and the next is also fine, but it has to be very short, about one fifth of a second. So silence is a part of natural conversation that the system has to learn."
+   }
+  ]
+ },
+ "m3-inner-monologue": {
+  "blocks": [
+   {
+    "ref": "Lecture 21 · p14 · class of Dec 1",
+    "main": "**The system has to learn which sound tokens go with which text tokens, because that is how it talks meaningfully.** This is called the **correspondence** between the text tokens and the sound tokens. Text words are tied to meaning. Each text word corresponds to a big chunk of sound tokens, because a sound token lasts only 80 milliseconds.",
+    "sub": [
+     "\"How are you\" is 3 or 4 tokens in the text stream. It is about 100 tokens in the sound stream.",
+     "A sentence of 10 to 15 words can be 2 or 3 seconds long. So about 10 text tokens go with hundreds of sound tokens.",
+     "The correspondence is part of the regularity. So the system has to learn it, just as it learns the other regularities."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p14 · class of Dec 1",
+    "main": "**There are three kinds of regularity to learn.** The first kind is the regularities in speech. The second kind is the regularities in language. The third kind is the regularities of the correspondence between speech and language.",
+    "sub": [
+     "The sound tokens also carry who is speaking and what their voice is like. They even carry the characteristics of the room, such as indoors or outdoors, or a creaking chair."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p15 · class of Dec 1",
+    "main": "**The inner monologue processes the words at the same time as the sound.** One word lasts for a different number of sound tokens than another word.",
+    "sub": [
+     "In the example, \"hello\" lasts for 3 sound tokens. \"How\" lasts for 2. \"Are\" is so brief that it lasts for 1 sound token, and \"you\" is also very brief.",
+     "The correspondence also depends on the person. One person may take a second to say \"hello.\" Another person may take half a second.",
+     "So the system learns all of these regularities."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "source": "From class, Dec 1",
+    "q": "What three kinds of regularity does a voice assistant have to learn?",
+    "a": "It has to learn the regularities in speech, the regularities in language, and the regularities of the correspondence between speech and language. The correspondence is how a few text tokens line up with many sound tokens. For example, \"how are you\" is 3 or 4 text tokens and about 100 sound tokens."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "Does one word always last for the same number of sound tokens?",
+    "a": "No. A longer word lasts for more sound tokens, and a very brief word such as \"are\" can last for one. It also depends on the person, because one person may say \"hello\" in a second and another in half a second. The system learns these correspondences."
+   }
+  ]
+ },
+ "m3-moshi-training": {
+  "blocks": [
+   {
+    "ref": "Lecture 21 · p16 · class of Dec 1",
+    "main": "**The system is trained on language by itself, then on speech by itself, and then on speech and language together.** It is trained this way because it has to learn regularities across a very large amount of speech and language. At every stage, the job is the same as the GPT task, which is to predict the next tokens.",
+    "sub": [
+     "Training on **language by itself** uses text and text only. A text-based system called Helium learns how text words follow other text words. It is the part used for the inner monologue, which works out what words to say in response.",
+     "Training on **speech by itself** exposes the system to a lot of speech, about 7 million hours of audio.",
+     "Training on **speech and language together** comes last."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p16 · class of Dec 1",
+    "main": "**These systems have an environmental cost because they need a very large amount of data and a very large number of weights.**",
+    "sub": [
+     "So research on speech and language aims to bring those numbers down."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p17 · class of Dec 1",
+    "main": "**Speech technology and LLM technology meet in a conversation system and combine into one.** Speech and language have many levels of regularity, and the LLMs need to learn them.",
+    "sub": [
+     "The sequence is a conversation. It has different numbers of tokens for speech and for text.",
+     "A conversation has overlap between people, and there is a socially acceptable amount of overlap. It also has affirmations such as \"mm-hm,\" which people use to help each other speak.",
+     "Many neural networks learn all of this through SGD. So speech and AI are not two unrelated subjects."
+    ]
+   },
+   {
+    "ref": "Lecture 21 · p18 · class of Dec 1",
+    "main": "**A system called Sesame was tried live, and it answered almost at the moment the question ended.** It has two voices, called Maya and Miles. It was asked about a recent football game, and its answer had natural-sounding breaths and pauses. So it works as a fully conversational system.",
+    "sub": [
+     "Two systems are publicly available to try. They are Sesame and the system from Kyutai."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "source": "From class, Dec 1",
+    "q": "What kinds of data is Moshi trained on, and in what order?",
+    "a": "Moshi is trained on language by itself, then on speech by itself, and then on speech and language together. It needs all three because it has to learn the regularities in language, in speech, and in how the two line up. At every step the job is the same, which is to predict the next tokens."
+   },
+   {
+    "source": "From class, Dec 1",
+    "q": "Is the timing of a conversation programmed into Moshi?",
+    "a": "No. Nobody wrote rules for when to speak or when to pause. Moshi learns the timing from natural conversations with SGD. Nothing else is involved than inner products, SGD with backpropagation, and the structure of an LLM."
+   }
+  ]
  }
 }

@@ -16,7 +16,7 @@
  },
  "flags": [
   "Lecture 20 has the same slides as Lecture 19. Only its title slide differs, and that slide still says Lecture 19. The notes for those slides are shown once and name both lectures. Lecture 20 has its own quiz of 50 questions, which are different from the Lecture 19 questions.",
-  "The notes for Lecture 21 are written from the slides and their speaker notes. There is no class transcript for it. His Final Review gives no answers, so the answers to his two questions here are written from the slides.",
+  "The notes for Lecture 21 are written from the slides and their speaker notes. His Final Review gives no answers, so the answers to his two questions here are written from the slides and from what he said in class on December 1.",
   "The Lecture 21 slides name the fourth part of Moshi in two ways, Two LLMs and Two transformers, and name the Temporal Transformer and the Depth Transformer. No slide explains what they do, so these notes do not explain it either.",
   "One Lecture 21 slide says the conversation is 17 tokens every 80 milliseconds and does not break that number down. These notes repeat it as given.",
   "The last Lecture 21 slide holds only a web link to a voice demo. It is kept in the lecture and has no notes.",
@@ -24,7 +24,10 @@
   "On November 17 he said the final exam is cumulative, with material from all three exams, and that at least half of it will be the new LLM material. He called the basic structure of an LLM, which is heads and layers, exam questions.",
   "He also said that agentic systems are not being covered in this course, although he described how they work. They are kept here because the slides teach them.",
   "Class and lab are unofficially canceled the week of November 24. There will be a TA review in lab on the Monday after Thanksgiving and a recorded review from him, and the Tuesday and Thursday after Thanksgiving are new lectures.",
-  "The first two Study this first versions are written from the slides and their speaker notes. The version marked v2 adds what he said in class on November 17 to each topic, and keeps everything else the same.",
+  "The first two Study this first versions are written from the slides and their speaker notes. The version marked v2 adds what he said in class to each topic, from the classes of November 17, November 19 and December 1, and keeps everything else the same.",
+  "On December 1 he said what he can and cannot ask about Moshi. He can ask about the idea of compression, which is a lot of information turned into far fewer tokens and then decoded, and about the speech being cut into many small pieces per second. He said he will not ask whether a slice is 80 or 70 milliseconds, or 24,000 against another number. He said the name Helium and its number of weights do not need to be remembered. What needs to be remembered about training is that the system is trained on language by itself, on speech by itself, and then on speech and language together.",
+  "On November 19 the class was about why an LLM needs so many weights, phonotactics, and training a very small LLM on letters. He said the seed in that program does not need to be known for the exam. He said the voiced and voiceless pairs from the first week, such as b and p, still have to be known for the final.",
+  "On December 1 he said the exam questions will not be exactly the review questions. They are related to the review and depend on understanding it. The full review is in class on Thursday, December 3.",
   "The speech in the three cute puppies example was made with a speech synthesizer (an MBROLA diphone voice). It is not a recording of a person.",
   "The slides call the visual input the picture. These notes say image and image patch.",
   "The last slide lists a schedule that protects what was already learned, and it does not explain the schedule. These notes repeat the item and add nothing from outside the slides."
@@ -44,7 +47,7 @@
   },
   {
    "key": "module3-v3",
-   "label": "Module III · Study this first · v2 (Lectures 17–21, with the Nov 17 class added)",
+   "label": "Module III · Study this first · v2 (Lectures 17–21, with what he said in class added)",
    "overlay": true,
    "notes": true,
    "add": "class_nov17.json"

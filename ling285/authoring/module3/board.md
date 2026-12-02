@@ -192,3 +192,42 @@ order, visible content only), the writing style guide, the picture rule and sour
 **Sign-off (Margaret).** Both PDFs follow the Version 7 format, every block is verified in the PDF, and the studio shows
 them beside the right slides. Signed off with the items above.
 
+---
+
+# Board report · The classes of November 19 and December 1 (2026-12-02)
+
+**Goal (Margaret).** Jordan supplied the class transcripts for Lectures 20 and 21 and asked for the material to be aligned
+with what he said, the way the November 17 transcript was handled. Add the class material to a v2 of every version, to
+Study this first, to the answers to his own questions, and to the notes PDFs.
+**Rules in force.** The same as for the Lecture 19 v2 versions: existing versions keep their text, class material is added
+after it on the slide it belongs to, nothing says "in class" or "he said", and the source-against-truth rule for anything
+he said that is wrong or cannot be checked.
+
+| Member | Where | Problem | Fix |
+|---|---|---|---|
+| Ada | Lecture 20 | Jordan noticed the Lecture 20 notes were about a different topic from the class. The deck is the multimodal deck, but the class of November 19 was about correlations, phonotactics and training a small LLM | The class material is placed on the slides it belongs to (pages 13, 6, 7 and 8). The PDF now has those sections, and Study this first v2 has them under phonotactics and the one-row topic |
+| Vera | November 19, egg example | He said "white pixels and the blue pixels" | Written as yellow and white, which is what he meant and what the image has |
+| Vera | November 19 | He said a well-known researcher "works currently at Anthropic", that Shakespeare wrote "some kind of middle English", and gave a company valuation. None of this could be checked and none is needed | Left out |
+| Vera | November 19 | "Are there 26 or 28 letters" | Written as about 26 letters |
+| Vera | December 1 | He named three people at Bell Labs in 1970 for linear predictive coding. One name did not match the record | Written as "worked out at Bell Labs around 1970", with no names |
+| Vera | December 1, Mimi's tokens | He described the tokens as holding who the speaker is and which words were said. That is his simplification of what a learned code holds | Recorded as he said it, because it is what he taught. Noted here |
+| Gideon | All class blocks | Class material must not say "in class", "he said" or use student names | An automated check rejects those phrases in every register, and students are "one speaker" and "a different speaker" |
+| Gideon | v2 label | "(with the Nov 17 class)" would be wrong on Lecture 21 | The label is now "(with what he said in class)" |
+| Sage | Final Review 27 and 28 | The answers were written from the slides only | Rewritten with his own explanation from December 1: full-duplex with both directions open, and the difficulties he named (overlap, the fifth of a second, sound not coming as tokens, the correspondence between text and sound tokens, timing that has to be learned) |
+| Rook | Lecture 19 v2 | The November 19 class was on slides that Lecture 19 also has | Lecture 19's v2 is left exactly as it was. The November 19 material is on Lecture 20, the lecture it was taught in. The Version 7 notes, which are one PDF for both lectures, carry it for both |
+| Flint | Study this first v2 | Adding every class block makes the v2 study page long | Only the v2 version has them. The first two versions are unchanged |
+| Cato | Process | The class blocks were written by two writers from a digest I made of the transcripts, not from the raw transcripts. I read the digest against the transcripts and read the key pages of both files in full (correlations, the small LLM, duplex, compression, training order). The other pages were checked by automated rules only | Flagged to Jordan here |
+
+## For Jordan (kept out of the notes)
+
+1. **What he said he can ask about Moshi:** the idea of compression (a lot of information turned into far fewer tokens and then decoded), and that speech is cut into many small pieces per second because speech changes fast.
+2. **What he said he will not ask:** whether a slice is 80 or 70 milliseconds, 12 or 15 slices, 24,000 against another number, the name Helium or its number of weights, the details of the training steps, and the seed in the small LLM program.
+3. **What he said must be remembered about training:** language by itself, speech by itself, then speech and language together.
+4. **From the first week, still needed for the final:** voiced and voiceless pairs such as b and p.
+5. **The exam will not repeat the review questions.** He said the questions are related to the review and depend on understanding it. The full review is in class on Thursday, December 3.
+6. **Two statements about English that are true of sounds but not of spelling.** "F cannot follow sp" (the letters do in "sphere", where the sound is f) and "three vowels in a row are not English" (spellings such as "beautiful" have three vowel letters). Recorded as he taught them.
+7. **Lecture 19 and 21 quiz scores.** Rebuilding recalculated study-ranking scores again. Wording and ids are unchanged, except the two Final Review answers in the Lecture 21 quiz.
+
+**Sign-off (Margaret).** The class material is on the slides it belongs to, existing text is unchanged, and the items above
+are flagged. Signed off.
+

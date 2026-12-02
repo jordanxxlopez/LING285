@@ -30,7 +30,7 @@ ORIGINAL_LABELS={'v1':'Version 1 · Original','v2':'Version 2 · Conceptual expl
 
 def v2_label(label):
     name,_,rest=label.partition(' · ')
-    return f'{name} · v2 · {rest} (with the Nov 17 class)' if rest else f'{name} · v2 (with the Nov 17 class)'
+    return f'{name} · v2 · {rest} (with what he said in class)' if rest else f'{name} · v2 (with what he said in class)'
 
 def added(page,register,shape):
     blocks=T.REGISTERS[register].get(page,[])
@@ -79,5 +79,5 @@ if __name__=='__main__':
     for vid,(register,shape) in MODERN.items():
         i,l=build_one(f'modern/transcripts-{vid}.json',vid,register,shape,editions[vid]);modern[i]=l
     (OUT/'editions-t2.json').write_text(json.dumps(dict(original=original,modern=modern),ensure_ascii=False,indent=1)+'\n')
-    (OUT/'modern/editions-t2.js').write_text('// Module III "v2" teaching versions (the original text plus the class of November 17), listed after the originals.\n(() => {\n const pack = window.LING285_MODERN;\n if (!pack || pack.module3V2) return;\n pack.editions = {...pack.editions, ...'+json.dumps(modern,ensure_ascii=False,indent=1)+'};\n pack.module3V2 = true;\n})();\n')
+    (OUT/'modern/editions-t2.js').write_text('// Module III "v2" teaching versions (the original text plus what was taught in class), listed after the originals.\n(() => {\n const pack = window.LING285_MODERN;\n if (!pack || pack.module3V2) return;\n pack.editions = {...pack.editions, ...'+json.dumps(modern,ensure_ascii=False,indent=1)+'};\n pack.module3V2 = true;\n})();\n')
     print('v2 versions written:',len(original),'original workspace,',len(modern),'modern workspace')

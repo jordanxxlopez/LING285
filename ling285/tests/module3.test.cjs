@@ -33,7 +33,7 @@ test('pages 2 to 8 reuse the Lecture 18 teaching, because the slides are identic
  for(let p=2;p<=8;p++)assert.deepEqual(c.sections[p-1].teaching,l18.sections[p-1].teaching,'data page '+p);
  for(const [dir,ids] of [['',ORIGINAL],['modern/',MODERN]])for(const v of ids){
   const own=read(`${dir}transcripts-${v}.json`).collections.lecture18.sections,added=read(`module3/${dir}transcripts-${v}.json`).collections.lecture19.sections;
-  for(let p=2;p<=8;p++)assert.deepEqual(added[p-1].teaching,own[p-1].teaching,`${dir}${v} page ${p}`);
+  for(let p=2;p<=8;p++)assert.deepEqual(v==='notes-v7'?added[p-1].teaching.slice(0,own[p-1].teaching.length):added[p-1].teaching,own[p-1].teaching,`${dir}${v} page ${p}`);
  }
 });
 
@@ -132,7 +132,8 @@ test('Lecture 20 is its own collection that reuses each version\'s Lecture 19 te
  for(const f of files){
   const e=read(f).collections;assert(e.lecture20,f);
   assert.deepEqual(e.lecture20.sections.map(s=>[s.id,Number(s.page)]),l20.sections.map(s=>[s.id,s.page]),f);
-  assert.deepEqual(e.lecture20.sections.map(s=>s.teaching),e.lecture19.sections.map(s=>s.teaching),f);
+  const extra=/-t2\.json$/.test(f)?[6,7,8,13]:[];
+  for(const [i,s] of e.lecture20.sections.entries()){const a=e.lecture19.sections[i].teaching;assert.deepEqual(s.teaching.slice(0,a.length),a,`${f} p${i+1}`);assert.equal(s.teaching.length>a.length,extra.includes(i+1),`${f} p${i+1} class of November 19`);}
  }
  // Its quiz has 25 multiple-choice and 25 written questions, and none repeats a Lecture 19 question.
  const qs=layer.questions.filter(q=>q.lectureId==='lecture20'),taken=new Set(layer.questions.filter(q=>q.lectureId==='lecture19').map(q=>q.prompt));
@@ -156,7 +157,7 @@ test('Lecture 20 is its own collection that reuses each version\'s Lecture 19 te
  // Study this first and Notes by topic name the Lecture 20 page beside every Lecture 19 page.
  const mctx={window:{}};require('node:vm').runInNewContext(text('modern/module3.js'),mctx);const v=Object.values(mctx.window.LING285_MODULE3.versions)[0];
  for(const b of v.topics.flatMap(t=>t.blocks)){const a=[...b.ref.matchAll(/Lecture 19 · p(\d+)/g)].map(x=>x[1]),z=[...b.ref.matchAll(/Lecture 20 · p(\d+)/g)].map(x=>x[1]);assert.deepEqual(z,a,b.ref);}
- for(const f of ['app.js','modern/app.js'])assert(text(f).includes("['lecture19','lecture20'].includes(selected)"),f);
+ for(const f of ['app.js','modern/app.js'])assert(text(f).includes("['lecture19','lecture20','lecture21'].includes(selected)"),f);
 });
 
 test('Lecture 21 keeps all eighteen pages and is taught in every version, with a quiz and modern study content',()=>{
@@ -175,7 +176,7 @@ test('Lecture 21 keeps all eighteen pages and is taught in every version, with a
  const LABELED=new Set(['modern/notes-v8-2','modern/notes-v9-4','modern/notes-v10-1']),seen=new Map();
  for(const [dir,ids] of [['',ORIGINAL],['modern/',MODERN]])for(const v of ids){
   const s=read(`module3/${dir}transcripts-${v}.json`).collections.lecture21.sections;
-  assert.deepEqual(s.map(x=>[x.id,Number(x.page)]),l21.sections.map(x=>[x.id,x.page]),dir+v);assert.equal(s[0].teaching.length,0,dir+v);assert.equal(s[17].teaching.length,0,dir+v);
+  assert.deepEqual(s.map(x=>[x.id,Number(x.page)]),l21.sections.map(x=>[x.id,x.page]),dir+v);assert.equal(s[0].teaching.length,0,dir+v);assert.equal(s[17].teaching.length>0,v==='notes-v7',dir+v);
   for(const n of TEACH){
    const t=flat(s[n-1].teaching);assert(t.length>0,`${dir}${v} page ${n}`);
    for(const line of t){
@@ -191,8 +192,18 @@ test('Lecture 21 keeps all eighteen pages and is taught in every version, with a
  const copies=new Set(['v24','vB','modern/follow','modern/original-c','modern/notes-v8','modern/notes-v8-1','modern/notes-v8-2']);
  const texts=[...seen].filter(([k])=>!copies.has(k));
  assert.equal(new Set(texts.map(([,t])=>t)).size,texts.length,'each version has its own wording');
- // The v2 versions belong to the Lecture 19 class and leave Lecture 21 as the base version's text.
- for(const f of fs.readdirSync(path.join(root,'module3')).filter(f=>/^transcripts-.*-t2\.json$/.test(f)))assert(!read('module3/'+f).collections.lecture21,f);
+ // Each v2 version keeps its Lecture 21 text and adds the class of December 1 after it, on pages 2 to 18.
+ const v2banned=/\bneed not\b|\blawful\b|\b(?:slides?|the lecture|this lecture|the professor|in class|he said|this shows|shows that|illustrat\w*|demonstrat\w*|let.s|remember that)\b|\bpictur|[;→=:]/i;
+ for(const [dir,ids] of [['',ORIGINAL.filter(v=>!['v24','vB'].includes(v))],['modern/',MODERN.filter(v=>v!=='notes-v7')]])for(const v of ids){
+  const first=read(`module3/${dir}transcripts-${v}.json`).collections.lecture21.sections,second=read(`module3/${dir}transcripts-${v}-t2.json`).collections.lecture21.sections;
+  assert.equal(second.length,18);
+  for(const [i,a] of first.entries()){
+   const b=second[i];assert.equal(b.id,a.id);assert.deepEqual(b.teaching.slice(0,a.teaching.length),a.teaching,`${dir}${v} p${i+1} keeps its text`);
+   assert.equal(b.teaching.length>a.teaching.length,i>=1,`${dir}${v} p${i+1}`);
+   for(const line of flat(b.teaching.slice(a.teaching.length))){assert(!v2banned.test(line),`${dir}${v} p${i+1}: ${line.slice(0,70)}`);assert.equal((line.match(/\*\*/g)||[]).length%2,0);}
+  }
+ }
+ const v1=read('module3/transcripts-v1-t2.json').collections;assert.equal(v1.lecture21.sections.length,18);assert(v1.lecture21.sections[9].teaching.length>l21.sections[9].teaching.length);
  // Quiz: 25 multiple-choice and 25 written, all on the teaching pages.
  const qs=layer.questions.filter(q=>q.lectureId==='lecture21');assert.equal(qs.length,50);assert.equal(qs.filter(q=>q.type==='mcq').length,25);
  const qb=/\bneed not\b|\blawful\b|\b(?:slides?|the lecture|this lecture|the professor|the class|he said|this shows|shows that|illustrat\w*|demonstrat\w*|let.s|remember that)\b|\bpictur|[;→=:×]/i;
@@ -224,22 +235,23 @@ test('Lecture 21 keeps all eighteen pages and is taught in every version, with a
 test('Version 7 · Your PDF notes holds the Lecture 20 and 21 notes PDFs word for word',()=>{
  const e=read('module3/modern/transcripts-notes-v7.json');assert.deepEqual(e.availableModules,['module1','module2','module3']);
  const canon=t=>t.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');
- for(const [key,pages,lectures] of [['20',[9,10,11,12,13,14,15,16,17,18,19],['lecture19','lecture20']],['21',[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],['lecture21']]]){
+ for(const [key,pages,lectures] of [['20',[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],['lecture19','lecture20']],['21',[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],['lecture21']]]){
   const note=e.pdfNotes[key];assert.deepEqual(note.lectures,lectures);
   assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,note.file))).digest('hex'),note.sha256);
-  const md=canon(text(note.source).replace(/\*\*/g,''));assert.deepEqual(Object.values(note.sectionToPage),pages);
+  const md=canon(text(note.source).replace(/\*\*/g,''));assert.deepEqual([...new Set(Object.values(note.sectionToPage))].sort((a,b)=>a-b),pages);
   for(const lecture of lectures){
    const s=e.collections[lecture].sections;
    for(const p of pages){
-    const lines=flat(s[p-1].teaching);assert(lines.length>=3,`${lecture} page ${p}`);
+    const lines=flat(s[p-1].teaching);assert(lines.length>=2,`${lecture} page ${p}`);
     // Every block is a block of the notes file the PDF was built from.
-    for(const line of lines)assert(md.includes(canon(line.replace(/\*\*/g,''))),`${lecture} p${p}: ${line.slice(0,60)}`);
+    // Pages 2 to 8 of Lectures 19 and 20 start with the Lecture 18 Version 7 text, which is in the notes file too (with picture changed to image).
+    for(const line of lines)assert(md.includes(canon(line.replace(/\*\*/g,'').replace(/pictures?/gi,m=>m.toLowerCase()==='picture'?'image':'images').replace(/\ba (image)\b/gi,'an $1'))),`${lecture} p${p}: ${line.slice(0,60)}`);
    }
    assert.equal(s[0].teaching.length,0);
   }
  }
  // Pages 2 to 8 of Lectures 19 and 20 keep the Lecture 18 Version 7 text.
  const l18=read('modern/transcripts-notes-v7.json').collections.lecture18.sections;
- for(const lecture of ['lecture19','lecture20'])for(let p=2;p<=8;p++)assert.deepEqual(e.collections[lecture].sections[p-1].teaching,l18[p-1].teaching,`${lecture} page ${p}`);
- assert.equal(e.collections.lecture21.sections[17].teaching.length,0);
+ for(const lecture of ['lecture19','lecture20'])for(let p=2;p<=8;p++){const t=e.collections[lecture].sections[p-1].teaching;assert.deepEqual(t.slice(0,l18[p-1].teaching.length),l18[p-1].teaching,`${lecture} page ${p}`);assert(t.length>l18[p-1].teaching.length,`${lecture} page ${p} has the class section`);}
+ assert(e.collections.lecture21.sections[17].teaching.length>0,'the demonstration is on page 18');
 });

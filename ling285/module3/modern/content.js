@@ -6754,7 +6754,7 @@
     "college": "What is a Duplex Conversation System?",
     "simple": "Describe a duplex conversation system in your own words."
    },
-   "answer": "A duplex conversation system is a system that listens and speaks at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says. This is because both directions are open all the time, as on a telephone, so nobody is handed the turn. There is never a moment when the system is not listening, and never a moment when it is not producing something, because silence is tokens too.",
+   "answer": "A duplex conversation system is a voice assistant in which both directions are open all the time, so it can hear and speak at the same time. This is called full-duplex, and a telephone works this way. In half-duplex, which is how a walkie-talkie works, one person speaks and the other person speaks later. People talk in full-duplex. A listener says \"mm-hm\" while the other person is still talking, and the next speaker starts before the first speaker has finished. Moshi is a duplex conversation system because the speech going in, the speech going out and the thinking in text all happen at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says, and silence is tokens too. So there is never a moment when it is not listening, and never a moment when it is not producing something.",
    "rubric": [],
    "sources": [
     {
@@ -6884,7 +6884,7 @@
     "college": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
     "simple": "What problems have to be solved to build an LLM that can hold a duplex conversation?"
    },
-   "answer": "The first difficulty is that sound does not come as tokens. It is 24,000 numbers every second, so it has to be turned into tokens first. The second difficulty is listening and speaking at once, which needs two streams that both run all the time. The third difficulty is keeping the words sensible, because the words are spread thinly over many sound tokens. The fourth difficulty is being fast enough, because people answer in a fraction of a second.",
+   "answer": "The first difficulty is overlap. In a real conversation the speech of two people happens at the same time, so the system has to hear and produce speech at the same time. The second difficulty is speed. The gap between turns is only about one fifth of a second, so the system has to respond that fast, and an LLM has to do a very large number of inner products in that time. A relay of four systems, where each one waits for the one before it, ends up with a gap of a second or more. The third difficulty is that sound does not come as tokens. Speech is 24,000 numbers every second, it is continuous, and it varies a great deal from person to person. So it has to be compressed into a small number of tokens, which is what Mimi does. The fourth difficulty is keeping the words sensible. The system has to learn the correspondence between a few text tokens and about 100 sound tokens per second, which is what the inner monologue is for. The fifth difficulty is timing. When to speak, when to stay silent and when to say \"mm-hm\" cannot be written as rules, so the system has to learn them from a very large amount of real conversation.",
    "rubric": [],
    "sources": [
     {
@@ -9893,7 +9893,7 @@
    "moduleId": "module3",
    "concept": "two-streams",
    "prompt": "What is a Duplex Conversation System?",
-   "answer": "A duplex conversation system is a system that listens and speaks at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says. This is because both directions are open all the time, as on a telephone, so nobody is handed the turn. There is never a moment when the system is not listening, and never a moment when it is not producing something, because silence is tokens too.",
+   "answer": "A duplex conversation system is a voice assistant in which both directions are open all the time, so it can hear and speak at the same time. This is called full-duplex, and a telephone works this way. In half-duplex, which is how a walkie-talkie works, one person speaks and the other person speaks later. People talk in full-duplex. A listener says \"mm-hm\" while the other person is still talking, and the next speaker starts before the first speaker has finished. Moshi is a duplex conversation system because the speech going in, the speech going out and the thinking in text all happen at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says, and silence is tokens too. So there is never a moment when it is not listening, and never a moment when it is not producing something.",
    "sources": [
     {
      "collection": "lecture21",
@@ -10013,7 +10013,7 @@
    "moduleId": "module3",
    "concept": "four-parts",
    "prompt": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
-   "answer": "The first difficulty is that sound does not come as tokens. It is 24,000 numbers every second, so it has to be turned into tokens first. The second difficulty is listening and speaking at once, which needs two streams that both run all the time. The third difficulty is keeping the words sensible, because the words are spread thinly over many sound tokens. The fourth difficulty is being fast enough, because people answer in a fraction of a second.",
+   "answer": "The first difficulty is overlap. In a real conversation the speech of two people happens at the same time, so the system has to hear and produce speech at the same time. The second difficulty is speed. The gap between turns is only about one fifth of a second, so the system has to respond that fast, and an LLM has to do a very large number of inner products in that time. A relay of four systems, where each one waits for the one before it, ends up with a gap of a second or more. The third difficulty is that sound does not come as tokens. Speech is 24,000 numbers every second, it is continuous, and it varies a great deal from person to person. So it has to be compressed into a small number of tokens, which is what Mimi does. The fourth difficulty is keeping the words sensible. The system has to learn the correspondence between a few text tokens and about 100 sound tokens per second, which is what the inner monologue is for. The fifth difficulty is timing. When to speak, when to stay silent and when to say \"mm-hm\" cannot be written as rules, so the system has to learn them from a very large amount of real conversation.",
    "sources": [
     {
      "collection": "lecture21",
