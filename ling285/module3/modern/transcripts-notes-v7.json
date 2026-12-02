@@ -301,77 +301,264 @@
      "page": 9,
      "title": "What an LLM learns",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**An LLM (large language model) learns by guessing a hidden word and then changing its weights a little.** In the sentence \"The chef cracks the,\" the last word is hidden. The model reads the four words before the gap, and then it has to predict the word that fills the gap.",
+       "children": [
+        "Each of the four words gives a clue about the hidden word. These clue relationships are called **interdependencies**, because one part of a sequence helps to predict another part.",
+        "The model does not know the answer, so it spreads its bets. A **bet** is the probability that the model gives to one possible word.",
+        "The largest bet goes to \"egg,\" a smaller bet goes to \"nut,\" and the smallest bet goes to \"code.\" The words before the gap make \"egg\" the most likely word, so it receives the most probability."
+       ]
+      },
+      {
+       "text": "**Learning means nudging the weights so that these guesses get better.** A **nudge** is a small change to a weight. After the true word is revealed, the weights change a little, so the right word receives a bigger bet the next time.",
+       "children": [
+        "The same idea still holds when the signal contains more than words. The **signal** is the sequence that the model reads, and it can hold words, sounds and images together.",
+        "Nothing about the learning changes when sounds and images are added. The only change is what the signal holds."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p010",
      "page": 10,
      "title": "Text, speech and images in three different forms",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**An LLM can read only a row of vectors, and not everything arrives in that form.** A **vector** is a list of numbers. Text, speech and images reach the system in three different forms, so two of them have to be converted before the model can read them.",
+       "children": [
+        "**Text is the easy case because it is already a row of pieces.** The sentence \"Now crack the egg\" separates into \"Now,\" \"crack,\" \"the\" and \"egg.\" Each piece can become one vector, so text fits what the model reads.",
+        "**Speech is air pressure changing in time.** The pressure goes up and down without stopping, and there are no words in the sound itself. Nothing in the sound says where one word ends and the next word begins.",
+        "**An image is a grid of light.** The image of an egg in a pan contains no words either, and its parts are not arranged in a row."
+       ]
+      },
+      {
+       "text": "**The first job is therefore a conversion.** Text, speech and images all have to become rows of vectors, because a row of vectors is all that the LLM can read.",
+       "children": [
+        "Speech and images are alike in one way, because neither one contains words. They are different in another way, because speech changes in time and an image is spread across a grid.",
+        "Once all three are rows of vectors, one model can read them together."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p011",
      "page": 11,
      "title": "Speech becomes a row of frame vectors",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Speech is converted by slicing time into short frames.** A **frame** is one short slice of the sound. The speech is cut at regular points in time, and each slice is about 20 milliseconds long.",
+       "children": [
+        "The slices then go through a **speech encoder**. A speech encoder is a neural network that was trained on a large amount of audio.",
+        "One vector comes out for each slice. Different slices contain different sounds, so their vectors hold different numbers.",
+        "The vectors stay in time order, so the vector for the first slice comes first in the row."
+       ]
+      },
+      {
+       "text": "**One second of speech becomes 50 vectors.** Each slice lasts about 20 milliseconds, and 50 slices of that length fill one second.",
+       "children": [
+        "The speech is now a row, just like a sentence. A sentence is a row of word vectors, and the sliced speech is a row of frame vectors, so the LLM can read both in the same way."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p012",
      "page": 12,
      "title": "Images become a row of patch vectors",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**An image is converted by cutting it into patches.** A **patch** is one small square piece of the image. The image of an egg in a pan is cut into 16 patches, which is 4 across and 4 down.",
+       "children": [
+        "The patches are then laid out in a row, in **reading order**. Reading order means left to right along the top line, and then left to right along each line below it, the way a page is read.",
+        "Laying the patches in a row turns the image into a sequence. An image has no order of its own, so reading order gives it one."
+       ]
+      },
+      {
+       "text": "**A vision encoder gives one vector for each patch.** The patches go through the **vision encoder**, and the 16 patches come out as 16 vectors in the same order.",
+       "children": [
+        "The image is now a row of vectors, like a sentence, so the LLM can read it.",
+        "The grid of 4 by 4 keeps the example simple. Real systems use much smaller patches of 14 to 16 pixels, so one image gives hundreds of vectors."
+       ]
+      },
+      {
+       "text": "**Converting speech and converting an image follow the same plan.** Both are cut into small pieces that stay in order, and an encoder gives one vector for each piece.",
+       "children": [
+        "The difference is what the cutting follows. Speech is cut along time into frames, and an image is cut across space into patches."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p013",
      "page": 13,
      "title": "One row with three senses",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Image patches, speech frames and words are placed in one row.** The image patches come first, the speech frames come next, and the words come last. The words are \"Now,\" \"crack\" and \"the,\" and the word after them is hidden.",
+       "children": [
+        "The old clues are still there. The words before the gap each help the model to guess the hidden word, exactly as they do when the row holds only text.",
+        "New clues now come from the other senses. A patch that contains an egg helps to predict the hidden word, and so does the sound of cracking."
+       ]
+      },
+      {
+       "text": "**A clue that crosses from one sense to another is a cross-modal dependency.** A **cross-modal dependency** is a link in which a piece from one sense helps to predict a piece from a different sense. An image patch that helps to predict a word is one example.",
+       "children": [
+        "The game is exactly the same as before. The model guesses the hidden piece from the pieces it can read, and then it learns from how good the guess was.",
+        "What changes is where the clues come from. With text alone, every clue is a word. In the combined row, a clue can also be an image patch or a speech frame."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p014",
      "page": 14,
      "title": "Three cute puppies as an image, speech and words",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**One event can be given to the model in three forms.** The example is \"three cute puppies.\" It appears as an image of three puppies, as the phrase spoken aloud, and as the three written words.",
+       "children": [
+        "The image is cut into 18 patches, in 3 rows of 6. Each patch is one piece of the image, as with the egg.",
+        "The spoken phrase appears as a **spectrogram**, which is a display of sound over time. Time runs from left to right, a higher position means a higher frequency, and a darker area means more energy.",
+        "Each word sits in its own stretch of time, so \"three\" comes first, \"cute\" comes second and \"puppies\" comes last. Each thin column of the spectrogram is one frame."
+       ]
+      },
+      {
+       "text": "**The image, the sound and the words are three views of one event.** In training, all three go into one row. The model then plays the hide and guess game on that row, in which one piece is hidden and the model guesses it.",
+       "children": [
+        "The speech in this example was made with a speech synthesizer. It is not a recording of a person."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p015",
      "page": 15,
      "title": "Training example 1 predicts the next word",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**In the first training example, the hidden piece is a word.** The row holds the image first, then the sound, then the words. The words are \"three\" and \"cute,\" and the last word is hidden.",
+       "children": [
+        "With the words alone, many endings fit. \"Kittens,\" \"puppies\" and \"babies\" can all follow \"three cute,\" so the bets are spread out and no word is far ahead.",
+        "The image and the sound add clues. The image contains puppies, and the sound contains the spoken word \"puppies.\"",
+        "With these clues, the bet piles up on \"puppies,\" and \"kittens\" and \"babies\" receive very little."
+       ]
+      },
+      {
+       "text": "**The true word is then revealed, and the model is graded on how much it bet on the truth.** The true word is \"puppies,\" and the model bet 0.85 on it.",
+       "children": [
+        "A large bet on the true word means a small error. Because the error is small, the nudge to the weights is small.",
+        "If the model had bet only a little on \"puppies,\" the error would have been larger. A larger error gives a larger nudge to the weights."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p016",
      "page": 16,
      "title": "Training example 2 predicts a sound frame",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**In the second training example, the hidden piece is a frame of sound.** The row is put in a new order, with the image first, then the words, then the sound. This is like teaching the model to speak a sentence that it was given.",
+       "children": [
+        "The sound is predicted one frame at a time, from left to right. The frames that come later have not been heard yet.",
+        "The frame is a column of numbers. Each number says how much energy there is in one frequency band, and there are 16 bands."
+       ]
+      },
+      {
+       "text": "**Three clues help the model to guess the hidden frame.** The first clue comes from the frames already heard. The speaker's voice and the **formants** (frequency regions with strong energy) change smoothly, so the last few frames say a lot about the next one.",
+       "children": [
+        "The second clue comes from the words. The words say which sound should come next, and here it is the vowel in \"pup.\"",
+        "The third clue comes from the image. The image contains puppies, so it backs up the words. It is the weaker clue in this example."
+       ]
+      },
+      {
+       "text": "**The error is how far each number in the guess is from the true number.** The guess is close to the true frame, but it is not exact. That error nudges the weights.",
+       "children": [
+        "Some systems predict a code for each frame instead of the raw numbers. This is the idea that lets the model talk back."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p017",
      "page": 17,
      "title": "Training example 3 predicts an image patch",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**In the third training example, the hidden piece is a patch of the image.** The row is put in a new order again, with the words first, then the sound, then the image. This is like teaching the model to draw what it was told.",
+       "children": [
+        "The patches are predicted in reading order. The patches that come later have not been drawn yet."
+       ]
+      },
+      {
+       "text": "**Three clues help the model to guess the hidden patch.** The first clue comes from the patches already drawn. Above the hidden patch is background, and to its left are two puppies, so the model has seen what a puppy in this image looks like.",
+       "children": [
+        "The second clue comes from the words. \"Three\" says that a third puppy must appear, because only two have been drawn. \"Puppies\" says to expect dog ears.",
+        "The third clue comes from the sound. The sound carries the same words, so it is a backup for the text."
+       ]
+      },
+      {
+       "text": "**The guess is a blurry puppy ear in the average colour of the first two puppies.** The true patch belongs to a dark puppy, so the biggest error is the colour.",
+       "children": [
+        "The colour is wrong because no clue said that the third puppy is dark. Nothing in the words, the sound or the patches already drawn gave that information.",
+        "That error nudges the weights. Only systems that also produce images are trained in this way, and systems that only read images usually skip this step."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p018",
      "page": 18,
      "title": "Every piece can be the hidden one",
      "kind": "comparison",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Any piece of the row can be the hidden one, and each sense gives a clue in every case.** The hidden piece can be a word, a sound frame or an image patch.",
+       "children": [
+        "For a hidden word, the words \"three cute\" call for a plural noun. The sound helps because the word was just spoken, and the image helps because it contains puppies.",
+        "For a hidden frame, the words say which sound comes next. The voice and the formants carry on from the frames before it, and the image backs up which word is being said.",
+        "For a hidden patch, the word \"three\" says that one more puppy is coming. The sound gives the same words, heard, and the fur and the background carry on from the patches before it."
+       ]
+      },
+      {
+       "text": "**A clue from the same sense and a clue from another sense do different jobs.** A clue from the same sense mostly says how the signal continues. Grammar, smooth formants, and fur and background are clues of this kind.",
+       "children": [
+        "A clue from another sense mostly says what the thing is. Here the thing is puppies, and there are three of them.",
+        "This is why training on all three senses together helps. Each sense fills gaps that the others leave."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture19-p019",
      "page": 19,
      "title": "Talking back, and what is new",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**For the model to speak, sound is compressed into discrete codes.** A **code** is one item from a fixed set that stands for a short piece of sound. Each code works like a new word added to the vocabulary of the model.",
+       "children": [
+        "The model predicts the next code exactly as it predicts the next word. Producing speech is therefore the same guessing game again.",
+        "A **decoder** then turns the codes back into a sound wave that can be heard."
+       ]
+      },
+      {
+       "text": "**Three things are new when a model is trained on words, sounds and images.** The first is a shared currency, in which everything becomes vectors in one row. The second is data in which the senses appear together. The third is a schedule that protects what was already learned.",
+       "children": [
+        "**The learning rule stays the same.** The model still finds the dependencies in the signal.",
+        "The signal has become wider, because it now holds words, sounds and images."
+       ]
+      }
+     ]
     }
    ]
   },
@@ -390,112 +577,363 @@
      "page": 2,
      "title": "Three ideas behind a voice assistant",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**A voice assistant is a group of LLMs (large language models) put together to converse with humans.** A voice assistant is a system that a person talks with in speech. It is built from three ideas about LLMs.",
+       "children": [
+        "The first idea is that **LLMs learn the regularity of sequences**. A sequence is a row of pieces in order, and its **regularity** is what tends to come next, given what has come so far.",
+        "The second idea is that **an LLM is many neural networks working together**. Each network does a small part of the job, and no single network does all of it.",
+        "The third idea is that **they are trained by SGD** (stochastic gradient descent). SGD makes a small correction, and it repeats that correction a very great number of times."
+       ]
+      },
+      {
+       "text": "**A voice assistant is built from these three ideas, and the only new thing is the kind of sequence.** The sequence is now a conversation in sound.",
+       "children": [
+        "The learning stays the same, so the model still learns what tends to come next."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p003",
      "page": 3,
      "title": "How people really talk",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**A conversation is two streams of sound, running side by side.** A **stream** is one voice over time. Two people, Ana and Ben, are talking, and each of them has a stream.",
+       "children": [
+        "**Ben says \"mm-hm\" while Ana is still talking.** This is listening out loud. It tells Ana that Ben is listening, and it does not take the turn away from her.",
+        "**Ben starts before Ana has finished.** For a moment both of them are talking, so one turn does not end cleanly before the next turn begins.",
+        "**The gap between turns is very short.** It is only about 0.2 seconds on average, and often there is no gap at all."
+       ]
+      },
+      {
+       "text": "**Real conversation is therefore not a tidy alternation.** In a tidy alternation, one person would finish and only then would the other person begin.",
+       "children": [
+        "In real conversation both people can make sound at the same time, so the two streams overlap."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p004",
      "page": 4,
      "title": "Half-duplex and full-duplex",
      "kind": "comparison",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Duplex describes sound traveling in two directions between two sides.** **Duplex** is an old word from telephone engineering. The two kinds of duplex differ in when each direction is open.",
+       "children": [
+        "**In half-duplex, one direction is open at a time.** A walkie-talkie works this way. One person talks, and the other person waits for the word \"over\" before answering.",
+        "**In full-duplex, both directions are open all the time.** A telephone works this way. Both people can talk and hear at the same moment, so nobody has to wait."
+       ]
+      },
+      {
+       "text": "**The two kinds are alike in one way and different in another.** Both carry speech in two directions between two people. In half-duplex the two directions take turns, and in full-duplex they are open together.",
+       "children": [
+        "People talk in full-duplex, because Ben can say \"mm-hm\" or start early while Ana is still talking."
+       ]
+      },
+      {
+       "text": "**A duplex conversation system listens and speaks at the same time.** There is never a moment when it is not listening, and there is never a moment when it is not producing something.",
+       "children": [
+        "Silence counts as something that the system produces. So a system that is quiet is still producing, and it is still listening."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p005",
      "page": 5,
      "title": "The older voice assistant as a relay of four systems",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Before 2024, most voice assistants were a relay of four systems.** A **relay** means that each system finishes its job and then passes the result to the next system, like passing a baton. The four systems are separate, and they work one after another.",
+       "children": [
+        "First, **voice activity detection** decides whether the person has stopped talking.",
+        "Next, **speech recognition** turns the speech into text.",
+        "Then **a text LLM writes a reply**. It is the only part that reasons.",
+        "Last, **speech synthesis** turns the reply into speech."
+       ]
+      },
+      {
+       "text": "**Each system waits for the one before it to finish.** The reply is heard only after all four systems have done their jobs.",
+       "children": []
+      }
+     ]
     },
     {
      "id": "lecture21-p006",
      "page": 6,
      "title": "What the relay loses",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**The relay loses three things that real conversation has, which are time, tone and overlap.** Each loss comes from how the relay is built.",
+       "children": [
+        "**The relay loses time because each system adds its own delay.** The delays add up to seconds. People answer in a fraction of a second, so the relay answers much more slowly than a person does.",
+        "**The relay loses tone because text carries the words only.** Once the speech has become text, everything that is not a word has vanished. A sigh, a laugh and a worried voice are gone.",
+        "**The relay loses overlap because it needs clean turns.** It has to know whose turn it is, and real conversation does not work that way."
+       ]
+      },
+      {
+       "text": "**Without overlap, the relay cannot do what a human listener does.** It cannot say \"mm-hm\" while the person is talking, and it cannot be interrupted gracefully.",
+       "children": []
+      }
+     ]
     },
     {
      "id": "lecture21-p007",
      "page": 7,
      "title": "Moshi as one model with sound in and sound out",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Moshi is one model, with sound going in and sound coming out.** It takes the place of the four systems of the relay. What it hears goes in as sound, and what it says comes out as sound.",
+       "children": [
+        "Both happen all the time. Sound goes into Moshi while sound comes out of it."
+       ]
+      },
+      {
+       "text": "**The idea behind Moshi is that a conversation is a sequence.** LLMs learn the regularity of sequences. So one LLM can learn the regularity of a conversation directly, in sound, with both voices in it.",
+       "children": [
+        "Several things had to be built before one LLM could learn a conversation in sound. Moshi has four parts that do this.",
+        "Moshi was made by Kyutai, a research lab in Paris, and it was released openly in 2024 (Défossez et al. 2024)."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p008",
      "page": 8,
      "title": "Four parts of Moshi",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Moshi has four parts, and each part answers one question.** The question that a part answers matters more than its name.",
+       "children": [
+        "**The first part is Mimi.** It answers how sound becomes **tokens**, which are the vectors that go into an LLM.",
+        "**The second part is the two streams.** It answers how Moshi can listen and speak at once.",
+        "**The third part is the inner monologue.** It answers how Moshi keeps its words sensible.",
+        "**The fourth part is the two LLMs.** It answers how Moshi can be fast enough. The two LLMs are also called the two transformers, and they are named the Temporal Transformer and the Depth Transformer."
+       ]
+      },
+      {
+       "text": "**These four questions are the difficulties of building an LLM that can hold a duplex conversation.** Sound has to become tokens, the system has to listen and speak at once, its words have to stay sensible, and it has to be fast enough.",
+       "children": [
+        "After the four parts comes the way the whole system is trained."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p009",
      "page": 9,
      "title": "Sound does not come as tokens",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**An LLM learns sequences of symbols.** It wants a few symbols per second, and each symbol has to be taken from a fixed list. A symbol taken from a fixed list is a **token**.",
+       "children": [
+        "**Text already comes as tokens.** The words \"the,\" \"cat,\" \"sat\" and \"down\" are already symbols, and each one is taken from a fixed list.",
+        "**Sound does not come as tokens.** A microphone gives 24,000 numbers every second, and each number is a measurement of air pressure. The numbers are not taken from a list, so sound has no list and no symbols."
+       ]
+      },
+      {
+       "text": "**The first job is therefore to turn sound into tokens.** Something has to stand between the microphone and the LLM.",
+       "children": [
+        "Text and sound are alike because both are sequences. They are different because text arrives as symbols from a fixed list and sound arrives as 24,000 numbers per second."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p010",
      "page": 10,
      "title": "Mimi turns sound into tokens",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Mimi is two neural networks with a narrow gate between them.** Mimi is the ear and the mouth of Moshi.",
+       "children": [
+        "**The encoder listens.** The **encoder** takes the sound that comes in and turns it into tokens.",
+        "**Only tokens may pass through the gate.** Nothing else from the sound gets through.",
+        "**The decoder speaks.** The **decoder** takes the tokens and turns them back into sound."
+       ]
+      },
+      {
+       "text": "**SGD trains both networks with one main goal, which is that what comes out should sound like what went in.** Only tokens can pass through the gate, so the decoder has only the tokens to work with.",
+       "children": [
+        "To succeed, the tokens in the middle must therefore carry everything that matters about the sound."
+       ]
+      },
+      {
+       "text": "**Mimi cuts the sound into slices of 80 milliseconds.** That makes 12.5 slices per second.",
+       "children": []
+      }
+     ]
     },
     {
      "id": "lecture21-p011",
      "page": 11,
      "title": "One second of speech becomes 100 tokens",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**After Mimi, one second of speech is 100 tokens.** Before Mimi, one second of speech is 24,000 numbers.",
+       "children": [
+        "Mimi cuts each second into 12.5 slices, and each slice gives 8 tokens. So one second gives 12.5 times 8, which is 100 tokens.",
+        "Each of the 100 tokens is taken from a fixed list, which is the form that an LLM wants."
+       ]
+      },
+      {
+       "text": "**Speech is now a sequence of tokens, so an LLM can begin to learn its regularity.** Mimi can also turn the tokens back into sound.",
+       "children": [
+        "From this point on, the LLM never touches raw sound. It only reads and writes the tokens that Mimi makes."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p012",
      "page": 12,
      "title": "Two streams on one clock",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Moshi listens and speaks at once by keeping two streams on one clock.** One stream is what Moshi hears, which comes in from the microphone. The other stream is what Moshi says, which goes out to the loudspeaker.",
+       "children": [
+        "The clock ticks every 80 milliseconds. A **tick** is one step of the clock.",
+        "Both streams move forward together, one step at every tick."
+       ]
+      },
+      {
+       "text": "**Both streams run all the time, so nobody is handed the turn.** At every tick each stream holds tokens, whether that voice is speaking or quiet.",
+       "children": [
+        "**Silence is not a gap in the sequence, because silence is tokens too.** When someone is quiet, the stream does not stop, because quiet has its own tokens."
+       ]
+      },
+      {
+       "text": "**The two streams make Moshi a duplex system.** There is never a moment when Moshi is not listening, and there is never a moment when it is not producing something.",
+       "children": []
+      }
+     ]
     },
     {
      "id": "lecture21-p013",
      "page": 13,
      "title": "When to speak is learned",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Moshi learns when to speak, and no rule in the program tells it.** Three situations make this clear.",
+       "children": [
+        "**When the user pauses in mid-thought, Moshi stays quiet and waits.** This is because, in real conversations, a short pause in the middle of a sentence is usually followed by more speech from the same person. A relay system would jump in at the pause.",
+        "**When the user finishes a question, Moshi answers almost at once.** The user's question is complete, so an answer follows.",
+        "**When the user cuts in, Moshi stops talking.** Moshi falls silent because that is what people do when someone speaks over them."
+       ]
+      },
+      {
+       "text": "**Nobody wrote these rules.** They are regularities of real conversations, and SGD found them in sequences with two streams.",
+       "children": [
+        "LLMs learn the regularity of sequences. So a model trained on conversations learns when people wait, when they answer and when they stop."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p014",
      "page": 14,
      "title": "Sound tokens alone are a hard way to learn language",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**One second of talk has far more tokens as sound than as text.** As text, \"how are you\" is about 3 or 4 tokens. As sound, the same second is 100 tokens.",
+       "children": [
+        "**The words are spread thinly over many sound tokens.** The sound tokens also hold the voice of the speaker and the sound of the room.",
+        "To learn that one word follows another, the model must look across hundreds of sound tokens. So the regularity of language is diluted, which means it is thinned out among many tokens."
+       ]
+      },
+      {
+       "text": "**A model that learns from sound alone talks smoothly, but what it says makes less sense.**",
+       "children": [
+        "Text LLMs already handle words very well, so Moshi borrows that skill. The makers of Moshi report that adding a text stream clearly improves the linguistic quality of what the model says."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p015",
      "page": 15,
      "title": "Inner monologue",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**In the inner monologue, Moshi writes its words as it speaks them.** The **inner monologue** is a third row, added to the row for the sound Moshi makes and the row for the sound of the user. It holds the text of what Moshi itself is saying.",
+       "children": [
+        "Each word is written at the tick where Moshi begins to say it.",
+        "Between words there is nothing new to write, so the row is filled with **padding**, which is a token that means nothing new. About 65 percent of the row is padding."
+       ]
+      },
+      {
+       "text": "**Inside each tick the word comes first, then its sound.** Moshi first settles the word, and then it produces the sound of that word.",
+       "children": [
+        "So the choice of words is made in text, where LLMs are strong, and the sound follows. This is how Moshi keeps its words sensible.",
+        "Only the words of Moshi itself are written. The speech of the user stays as sound."
+       ]
+      },
+      {
+       "text": "**It is called an inner monologue because Moshi is silently writing what it is saying aloud.**",
+       "children": []
+      }
+     ]
     },
     {
      "id": "lecture21-p016",
      "page": 16,
      "title": "Training in four steps",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Moshi is trained with the same SGD in four steps, and each step builds on the one before.**",
+       "children": [
+        "**Step 1 is text only.** Helium, a text LLM with 7 billion weights, learns language. Helium becomes the large transformer.",
+        "**Step 2 is a lot of speech.** The data is 7 million hours of audio as a single stream. The model learns to speak, and to line words up with sound.",
+        "**Step 3 is two speakers.** The audio is separated by speaker. Then come 2,000 hours of phone calls with each side on its own **channel**, which is a separate recording for each person. The model learns overlap and interruption.",
+        "**Step 4 is an assistant.** The data is over 20,000 hours of scripted dialogues, spoken by a speech synthesizer. The model learns to help, in one steady voice."
+       ]
+      },
+      {
+       "text": "**At every step the job is the same, which is to predict the next tokens.** Only the training data changes from step to step.",
+       "children": [
+        "The audio in step 2 has only one row. To learn two rows, the model needs recordings in which each person has a separate row, and step 3 supplies them."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p017",
      "page": 17,
      "title": "What the three ideas became",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Each of the three ideas about LLMs became something specific in Moshi.**",
+       "children": [
+        "The idea that LLMs learn sequence regularity became a conversation as the sequence. The sequence has 17 tokens every 80 milliseconds, with both voices in it.",
+        "The idea of many neural networks became the encoder and the decoder of Mimi, the Temporal Transformer and the Depth Transformer.",
+        "The idea of training by SGD became all of them trained step by step, always predicting what comes next."
+       ]
+      },
+      {
+       "text": "**Duplex is not an extra feature added on top.** It is what the sequence looks like when both voices are in it.",
+       "children": [
+        "Listening and speaking at the same time did not need a special mechanism. It came from putting both voices into the sequence and letting the model learn it."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture21-p018",
@@ -806,79 +1244,321 @@
      "page": 9,
      "title": "What an LLM learns",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**An LLM (large language model) learns by guessing a hidden word and then changing its weights a little.** In the sentence \"The chef cracks the,\" the last word is hidden. The model reads the four words before the gap, and then it has to predict the word that fills the gap.",
+       "children": [
+        "Each of the four words gives a clue about the hidden word. These clue relationships are called **interdependencies**, because one part of a sequence helps to predict another part.",
+        "The model does not know the answer, so it spreads its bets. A **bet** is the probability that the model gives to one possible word.",
+        "The largest bet goes to \"egg,\" a smaller bet goes to \"nut,\" and the smallest bet goes to \"code.\" The words before the gap make \"egg\" the most likely word, so it receives the most probability."
+       ]
+      },
+      {
+       "text": "**Learning means nudging the weights so that these guesses get better.** A **nudge** is a small change to a weight. After the true word is revealed, the weights change a little, so the right word receives a bigger bet the next time.",
+       "children": [
+        "The same idea still holds when the signal contains more than words. The **signal** is the sequence that the model reads, and it can hold words, sounds and images together.",
+        "Nothing about the learning changes when sounds and images are added. The only change is what the signal holds."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p010",
      "page": 10,
      "title": "Text, speech and images in three different forms",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**An LLM can read only a row of vectors, and not everything arrives in that form.** A **vector** is a list of numbers. Text, speech and images reach the system in three different forms, so two of them have to be converted before the model can read them.",
+       "children": [
+        "**Text is the easy case because it is already a row of pieces.** The sentence \"Now crack the egg\" separates into \"Now,\" \"crack,\" \"the\" and \"egg.\" Each piece can become one vector, so text fits what the model reads.",
+        "**Speech is air pressure changing in time.** The pressure goes up and down without stopping, and there are no words in the sound itself. Nothing in the sound says where one word ends and the next word begins.",
+        "**An image is a grid of light.** The image of an egg in a pan contains no words either, and its parts are not arranged in a row."
+       ]
+      },
+      {
+       "text": "**The first job is therefore a conversion.** Text, speech and images all have to become rows of vectors, because a row of vectors is all that the LLM can read.",
+       "children": [
+        "Speech and images are alike in one way, because neither one contains words. They are different in another way, because speech changes in time and an image is spread across a grid.",
+        "Once all three are rows of vectors, one model can read them together."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p011",
      "page": 11,
      "title": "Speech becomes a row of frame vectors",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Speech is converted by slicing time into short frames.** A **frame** is one short slice of the sound. The speech is cut at regular points in time, and each slice is about 20 milliseconds long.",
+       "children": [
+        "The slices then go through a **speech encoder**. A speech encoder is a neural network that was trained on a large amount of audio.",
+        "One vector comes out for each slice. Different slices contain different sounds, so their vectors hold different numbers.",
+        "The vectors stay in time order, so the vector for the first slice comes first in the row."
+       ]
+      },
+      {
+       "text": "**One second of speech becomes 50 vectors.** Each slice lasts about 20 milliseconds, and 50 slices of that length fill one second.",
+       "children": [
+        "The speech is now a row, just like a sentence. A sentence is a row of word vectors, and the sliced speech is a row of frame vectors, so the LLM can read both in the same way."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p012",
      "page": 12,
      "title": "Images become a row of patch vectors",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**An image is converted by cutting it into patches.** A **patch** is one small square piece of the image. The image of an egg in a pan is cut into 16 patches, which is 4 across and 4 down.",
+       "children": [
+        "The patches are then laid out in a row, in **reading order**. Reading order means left to right along the top line, and then left to right along each line below it, the way a page is read.",
+        "Laying the patches in a row turns the image into a sequence. An image has no order of its own, so reading order gives it one."
+       ]
+      },
+      {
+       "text": "**A vision encoder gives one vector for each patch.** The patches go through the **vision encoder**, and the 16 patches come out as 16 vectors in the same order.",
+       "children": [
+        "The image is now a row of vectors, like a sentence, so the LLM can read it.",
+        "The grid of 4 by 4 keeps the example simple. Real systems use much smaller patches of 14 to 16 pixels, so one image gives hundreds of vectors."
+       ]
+      },
+      {
+       "text": "**Converting speech and converting an image follow the same plan.** Both are cut into small pieces that stay in order, and an encoder gives one vector for each piece.",
+       "children": [
+        "The difference is what the cutting follows. Speech is cut along time into frames, and an image is cut across space into patches."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p013",
      "page": 13,
      "title": "One row with three senses",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Image patches, speech frames and words are placed in one row.** The image patches come first, the speech frames come next, and the words come last. The words are \"Now,\" \"crack\" and \"the,\" and the word after them is hidden.",
+       "children": [
+        "The old clues are still there. The words before the gap each help the model to guess the hidden word, exactly as they do when the row holds only text.",
+        "New clues now come from the other senses. A patch that contains an egg helps to predict the hidden word, and so does the sound of cracking."
+       ]
+      },
+      {
+       "text": "**A clue that crosses from one sense to another is a cross-modal dependency.** A **cross-modal dependency** is a link in which a piece from one sense helps to predict a piece from a different sense. An image patch that helps to predict a word is one example.",
+       "children": [
+        "The game is exactly the same as before. The model guesses the hidden piece from the pieces it can read, and then it learns from how good the guess was.",
+        "What changes is where the clues come from. With text alone, every clue is a word. In the combined row, a clue can also be an image patch or a speech frame."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p014",
      "page": 14,
      "title": "Three cute puppies as an image, speech and words",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**One event can be given to the model in three forms.** The example is \"three cute puppies.\" It appears as an image of three puppies, as the phrase spoken aloud, and as the three written words.",
+       "children": [
+        "The image is cut into 18 patches, in 3 rows of 6. Each patch is one piece of the image, as with the egg.",
+        "The spoken phrase appears as a **spectrogram**, which is a display of sound over time. Time runs from left to right, a higher position means a higher frequency, and a darker area means more energy.",
+        "Each word sits in its own stretch of time, so \"three\" comes first, \"cute\" comes second and \"puppies\" comes last. Each thin column of the spectrogram is one frame."
+       ]
+      },
+      {
+       "text": "**The image, the sound and the words are three views of one event.** In training, all three go into one row. The model then plays the hide and guess game on that row, in which one piece is hidden and the model guesses it.",
+       "children": [
+        "The speech in this example was made with a speech synthesizer. It is not a recording of a person."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p015",
      "page": 15,
      "title": "Training example 1 predicts the next word",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**In the first training example, the hidden piece is a word.** The row holds the image first, then the sound, then the words. The words are \"three\" and \"cute,\" and the last word is hidden.",
+       "children": [
+        "With the words alone, many endings fit. \"Kittens,\" \"puppies\" and \"babies\" can all follow \"three cute,\" so the bets are spread out and no word is far ahead.",
+        "The image and the sound add clues. The image contains puppies, and the sound contains the spoken word \"puppies.\"",
+        "With these clues, the bet piles up on \"puppies,\" and \"kittens\" and \"babies\" receive very little."
+       ]
+      },
+      {
+       "text": "**The true word is then revealed, and the model is graded on how much it bet on the truth.** The true word is \"puppies,\" and the model bet 0.85 on it.",
+       "children": [
+        "A large bet on the true word means a small error. Because the error is small, the nudge to the weights is small.",
+        "If the model had bet only a little on \"puppies,\" the error would have been larger. A larger error gives a larger nudge to the weights."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p016",
      "page": 16,
      "title": "Training example 2 predicts a sound frame",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**In the second training example, the hidden piece is a frame of sound.** The row is put in a new order, with the image first, then the words, then the sound. This is like teaching the model to speak a sentence that it was given.",
+       "children": [
+        "The sound is predicted one frame at a time, from left to right. The frames that come later have not been heard yet.",
+        "The frame is a column of numbers. Each number says how much energy there is in one frequency band, and there are 16 bands."
+       ]
+      },
+      {
+       "text": "**Three clues help the model to guess the hidden frame.** The first clue comes from the frames already heard. The speaker's voice and the **formants** (frequency regions with strong energy) change smoothly, so the last few frames say a lot about the next one.",
+       "children": [
+        "The second clue comes from the words. The words say which sound should come next, and here it is the vowel in \"pup.\"",
+        "The third clue comes from the image. The image contains puppies, so it backs up the words. It is the weaker clue in this example."
+       ]
+      },
+      {
+       "text": "**The error is how far each number in the guess is from the true number.** The guess is close to the true frame, but it is not exact. That error nudges the weights.",
+       "children": [
+        "Some systems predict a code for each frame instead of the raw numbers. This is the idea that lets the model talk back."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p017",
      "page": 17,
      "title": "Training example 3 predicts an image patch",
      "kind": "mechanism",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**In the third training example, the hidden piece is a patch of the image.** The row is put in a new order again, with the words first, then the sound, then the image. This is like teaching the model to draw what it was told.",
+       "children": [
+        "The patches are predicted in reading order. The patches that come later have not been drawn yet."
+       ]
+      },
+      {
+       "text": "**Three clues help the model to guess the hidden patch.** The first clue comes from the patches already drawn. Above the hidden patch is background, and to its left are two puppies, so the model has seen what a puppy in this image looks like.",
+       "children": [
+        "The second clue comes from the words. \"Three\" says that a third puppy must appear, because only two have been drawn. \"Puppies\" says to expect dog ears.",
+        "The third clue comes from the sound. The sound carries the same words, so it is a backup for the text."
+       ]
+      },
+      {
+       "text": "**The guess is a blurry puppy ear in the average colour of the first two puppies.** The true patch belongs to a dark puppy, so the biggest error is the colour.",
+       "children": [
+        "The colour is wrong because no clue said that the third puppy is dark. Nothing in the words, the sound or the patches already drawn gave that information.",
+        "That error nudges the weights. Only systems that also produce images are trained in this way, and systems that only read images usually skip this step."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p018",
      "page": 18,
      "title": "Every piece can be the hidden one",
      "kind": "comparison",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**Any piece of the row can be the hidden one, and each sense gives a clue in every case.** The hidden piece can be a word, a sound frame or an image patch.",
+       "children": [
+        "For a hidden word, the words \"three cute\" call for a plural noun. The sound helps because the word was just spoken, and the image helps because it contains puppies.",
+        "For a hidden frame, the words say which sound comes next. The voice and the formants carry on from the frames before it, and the image backs up which word is being said.",
+        "For a hidden patch, the word \"three\" says that one more puppy is coming. The sound gives the same words, heard, and the fur and the background carry on from the patches before it."
+       ]
+      },
+      {
+       "text": "**A clue from the same sense and a clue from another sense do different jobs.** A clue from the same sense mostly says how the signal continues. Grammar, smooth formants, and fur and background are clues of this kind.",
+       "children": [
+        "A clue from another sense mostly says what the thing is. Here the thing is puppies, and there are three of them.",
+        "This is why training on all three senses together helps. Each sense fills gaps that the others leave."
+       ]
+      }
+     ]
     },
     {
      "id": "lecture20-p019",
      "page": 19,
      "title": "Talking back, and what is new",
      "kind": "concept",
-     "teaching": []
+     "teaching": [
+      {
+       "text": "**For the model to speak, sound is compressed into discrete codes.** A **code** is one item from a fixed set that stands for a short piece of sound. Each code works like a new word added to the vocabulary of the model.",
+       "children": [
+        "The model predicts the next code exactly as it predicts the next word. Producing speech is therefore the same guessing game again.",
+        "A **decoder** then turns the codes back into a sound wave that can be heard."
+       ]
+      },
+      {
+       "text": "**Three things are new when a model is trained on words, sounds and images.** The first is a shared currency, in which everything becomes vectors in one row. The second is data in which the senses appear together. The third is a schedule that protects what was already learned.",
+       "children": [
+        "**The learning rule stays the same.** The model still finds the dependencies in the signal.",
+        "The signal has become wider, because it now holds words, sounds and images."
+       ]
+      }
+     ]
     }
    ]
+  }
+ },
+ "availableModules": [
+  "module1",
+  "module2",
+  "module3"
+ ],
+ "pdfNotes": {
+  "20": {
+   "file": "sources/notes-v7-lecture20.pdf",
+   "sha256": "7849697f90b7138804b528dafb4ad0c2fb0a8310cf517a91bb15ad714d7e3f82",
+   "source": "authoring/notes-v7-module3/20.md",
+   "lectures": [
+    "lecture19",
+    "lecture20"
+   ],
+   "sectionToPage": {
+    "10": 9,
+    "11": 10,
+    "12": 11,
+    "13": 12,
+    "14": 13,
+    "15": 14,
+    "16": 15,
+    "17": 16,
+    "18": 17,
+    "19": 18,
+    "20": 19
+   }
+  },
+  "21": {
+   "file": "sources/notes-v7-lecture21.pdf",
+   "sha256": "c9151ffac0f2e8660a38e5236209e57bb6d91a3b5e75ff2b757cca8cbd0aef3e",
+   "source": "authoring/notes-v7-module3/21.md",
+   "lectures": [
+    "lecture21"
+   ],
+   "sectionToPage": {
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 5,
+    "5": 6,
+    "6": 7,
+    "7": 8,
+    "8": 9,
+    "9": 10,
+    "10": 11,
+    "11": 12,
+    "12": 13,
+    "13": 14,
+    "14": 15,
+    "15": 16,
+    "16": 17
+   }
   }
  }
 }

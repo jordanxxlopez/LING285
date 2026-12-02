@@ -34,6 +34,17 @@ images, and their rendered pages are byte for byte the same. Lecture 20 is still
 - **v2 versions.** The v2 versions belong to the Lecture 19 class of November 17. On Lecture 21 they show the base version's text. When a Lecture 21 class transcript exists, a v2 can be added the same way (`lecture19_transcript.py` and `lecture19_v2.py` are the model).
 - **What the slides leave unexplained, and the notes leave unexplained too.** Part four is called "Two LLMs" on page 8 and "Two transformers" on the strip of pages 9 to 15, and page 17 names the Temporal Transformer and the Depth Transformer. No slide says what they do. Page 17 gives "17 tokens every 80 ms" with no breakdown. The page 4 speaker notes mention a dark box with a definition that is not on the slide, so the definition of duplex is built from pages 4 and 12.
 
+## Version 7 · Your PDF notes for Lectures 19, 20 and 21
+
+The notes PDFs for Lectures 20 and 21 were written on December 2, 2026 in the Version 7 format (four header lines, numbered sections, bullets with sub-bullets) and built with the Version 7 notes builder in `~/Documents/ChatGPT/392 Revisions/ling285-notes-v7/notes/` (`manifest_20_21.json`).
+
+- **Files.** `sources/notes-v7-lecture20.pdf` and `sources/notes-v7-lecture21.pdf`, with the markdown they were built from in `authoring/notes-v7-module3/20.md` and `21.md`.
+- **Lecture 20.** Sections 1 to 9 are the Lecture 18 Version 7 notes for the slides that Lecture 20 repeats (pages 2 to 8), with "picture" changed to "image" in six places. Sections 10 to 20 are new, one for each of pages 9 to 19.
+- **Lecture 21.** Sections 1 to 16, one for each of pages 2 to 17.
+- **Lecture 19** has the same slides as Lecture 20, so its pages 9 to 19 show the Lecture 20 notes. There is no separate Lecture 19 PDF.
+- **In the studio.** `add_pdf_notes.py` reads each section from the markdown, checks that every block is in the PDF in order, and writes the blocks to `module3/modern/transcripts-notes-v7.json`. Pages 2 to 8 of Lectures 19 and 20 keep the Lecture 18 Version 7 text they already reused, so those pages still say "picture" where the old PDF does.
+- **Not from a class transcript.** The Lectures 11 to 18 Version 7 notes used the class transcripts. These are written from the slides and speaker notes only.
+
 ## The v2 versions (Lecture 19 with the class of November 17)
 
 The first Lecture 19 text was written before a class transcript existed. Every version keeps that text. Each version also
@@ -81,7 +92,7 @@ There is no class transcript for November 17. The new pages are written from the
 | Modern notes 9.2, 9.3, 9.4, 10.1 | Derived by the edit lists in `authoring/lecture19_notes_derive.py` |
 | Modern notes 8, 8.1, 8.2 | The 9.1 and 9.4 text in the Version 8 section layout |
 | Modern Version 7 Version 2 | The Version 16 text with two added sub-bullets a page |
-| Modern Version 7 · Your PDF notes | Empty for the new pages. No PDF notes exist for Lecture 19 yet |
+| Modern Version 7 · Your PDF notes | The notes PDFs, added by `module3/add_pdf_notes.py` (see above) |
 | Study this first, Notes by topic, review guide | `authoring/module3/make_module3.py` |
 | Practice (25 multiple-choice, 25 written) | `authoring/lecture19_practice.py` |
 

@@ -160,3 +160,35 @@ lecture, and the studio rule that existing versions and saved study state are ne
 **Sign-off (Margaret).** Every page is present in source order, every version teaches pages 2 to 17 in its own wording,
 the quiz and study pages are complete, and the older lectures are unchanged. Signed off with the items above.
 
+---
+
+# Board report · Notes PDFs for Lectures 20 and 21 (2026-12-02)
+
+**Goal (Margaret).** Write the notes for Lectures 20 and 21 as PDFs in the Version 7 format, then add them to the studio
+as Version 7 · Your PDF notes.
+**Rules in force.** The 25-section teaching notes prompt (header lines, numbered sections, bullets and sub-bullets, source
+order, visible content only), the writing style guide, the picture rule and source-only content.
+
+| Member | Where | Problem | Fix |
+|---|---|---|---|
+| Gideon | Lecture 20, reused Lecture 18 sections | The Lecture 18 Version 7 notes say "picture" six times | Changed to "image" in the new PDF. The older PDF and the studio text for Lecture 18 are not touched |
+| Gideon | Lecture 21, section 12 | "The question is complete" matched a banned opener | "The user's question is complete" |
+| Vera | Lecture 20, section 10 | "The model is not told a rule about chefs or eggs" is not on the slide | Removed |
+| Vera | Lecture 20, section 12 | "If each slice were longer there would be fewer vectors" is an inference that was already removed from the Lecture 19 notes | Removed |
+| Vera | Studio text against the PDF | "Your PDF notes" must be the PDF's words | `add_pdf_notes.py` checks every block against the PDF text in order, and a test checks every block against the notes file |
+| Sage | Lecture 20 | Formants needed the usual gloss | "Formants (frequency regions with strong energy)" |
+| Rook | Lecture 21 length | About 2,600 words, shorter than the Lectures 11 to 18 notes | Those notes drew on class transcripts. This deck is light and has no transcript, and nothing was added to reach a length |
+| Flint | Lecture 19 | It has no PDF of its own | Its slides are Lecture 20's slides, so its Version 7 pages show the Lecture 20 notes |
+| Ada | Order of sections | One section for each slide keeps the notes beside the right slide in the studio | Done for all new sections |
+| Cato | Process | One writer played every role | Flagged. The PDF builder verifies that all text reached the PDF, and the studio step verifies the text against the PDF |
+
+## For Jordan (kept out of the notes)
+
+1. **The date on the Lecture 20 PDF, Thursday, November 19, is my inference.** The deck gives no date. Lecture 19 was Tuesday, November 17, the week of November 24 was canceled and Lecture 21 was December 1. Tell me if it should be different.
+2. **The Lecture 20 PDF repeats your Lecture 18 notes for slides 2 to 8**, because those slides are the same. Only "picture" was changed to "image".
+3. **One sentence goes a step past the slide.** "An image has no order of its own, so reading order gives it one" explains why reading order is used.
+4. **Only the Version 7 set was made.** The Version 8, 8.1, 9 and 10 PDF sets in the outputs folder still stop at Lecture 18. Their text for Lectures 19 to 21 already exists in the studio and can be built into PDFs.
+
+**Sign-off (Margaret).** Both PDFs follow the Version 7 format, every block is verified in the PDF, and the studio shows
+them beside the right slides. Signed off with the items above.
+
