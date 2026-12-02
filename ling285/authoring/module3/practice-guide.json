@@ -71,6 +71,101 @@
     }
    ],
    "kind": "readiness"
+  },
+  {
+   "title": "Explain what a duplex conversation system is",
+   "explanation": "Describe how people really talk, with listening out loud, early starts and almost no gap between turns. Explain half-duplex and full-duplex, and say why a duplex system is always listening and always producing something, with silence as tokens.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    },
+    {
+     "collection": "lecture21",
+     "page": 4
+    },
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "kind": "readiness"
+  },
+  {
+   "title": "Explain what the relay of four systems loses",
+   "explanation": "Give the four systems in order and say which one reasons. Explain why the relay loses time, tone and overlap, and how one model with sound in and sound out differs from it.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    },
+    {
+     "collection": "lecture21",
+     "page": 6
+    },
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ],
+   "kind": "readiness"
+  },
+  {
+   "title": "Turn sound into tokens with Mimi",
+   "explanation": "Explain why sound does not come as tokens. Describe the encoder, the narrow gate and the decoder, the goal that what comes out should sound like what went in, and why one second of speech becomes 100 tokens.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 9
+    },
+    {
+     "collection": "lecture21",
+     "page": 10
+    },
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ],
+   "kind": "readiness"
+  },
+  {
+   "title": "Explain two streams and the inner monologue",
+   "explanation": "Explain how two streams on one clock let Moshi listen and speak at once, and why when to speak is learned. Explain why sound tokens alone are a hard way to learn language and how writing the word before its sound keeps the words sensible.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    },
+    {
+     "collection": "lecture21",
+     "page": 13
+    },
+    {
+     "collection": "lecture21",
+     "page": 14
+    },
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "kind": "readiness"
+  },
+  {
+   "title": "Follow the four training steps",
+   "explanation": "Give the four training steps in order with what is learned at each one, and say what stays the same at every step. Say what each of the three ideas about LLMs became in Moshi.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    },
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "kind": "readiness"
   }
  ],
  "coreReview": [
@@ -93,6 +188,41 @@
    "collection": "lecture19",
    "page": 19,
    "reason": "Explain how sound codes and a decoder let the model speak, and state what is new and what stays the same."
+  },
+  {
+   "collection": "lecture21",
+   "page": 4,
+   "reason": "Compare half-duplex with full-duplex and say which one real conversation is."
+  },
+  {
+   "collection": "lecture21",
+   "page": 6,
+   "reason": "Explain why the relay loses time, tone and overlap."
+  },
+  {
+   "collection": "lecture21",
+   "page": 10,
+   "reason": "Explain how Mimi turns sound into tokens and why the tokens must carry everything that matters."
+  },
+  {
+   "collection": "lecture21",
+   "page": 12,
+   "reason": "Explain how two streams on one clock let Moshi listen and speak at once, with silence as tokens."
+  },
+  {
+   "collection": "lecture21",
+   "page": 13,
+   "reason": "Explain why when to speak is learned from real conversations and not programmed."
+  },
+  {
+   "collection": "lecture21",
+   "page": 15,
+   "reason": "Explain how the inner monologue keeps the words sensible by settling each word before its sound."
+  },
+  {
+   "collection": "lecture21",
+   "page": 17,
+   "reason": "Say what each of the three ideas became and why duplex is not an extra feature."
   }
  ]
 }

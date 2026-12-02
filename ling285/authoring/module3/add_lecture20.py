@@ -56,14 +56,15 @@ def collection(pages):
     taken={q['prompt'] for q in questions}
     assert not [q['prompt'] for q in bank if q['prompt'] in taken],'a Lecture 20 question repeats a Lecture 19 question'
     questions+=[dict(q,edition=questions[0]['edition'],priority=1.0) for q in bank]
-    lectures=[x for x in module['lectureIds'] if x!=KEY]+[KEY]
-    module.update(lectureIds=lectures,lectureRange='Lectures 17–20 so far',
-        description='The LLM part kept for the final · Lectures 17 and 18, then Lectures 19 and 20 from after Exam 2. Later lectures will be added here.',
+    lectures=sorted(set(module['lectureIds'])|{KEY});last=int(lectures[-1][7:])
+    module.update(lectureIds=lectures,lectureRange=f'Lectures 17–{last} so far',
+        description=f'The LLM part kept for the final · Lectures 17 and 18, then Lectures 19 to {last} from after Exam 2. Later lectures will be added here.',
         questionCount=len(questions),mcqCount=sum(q['type']=='mcq' for q in questions),writtenCount=sum(q['type']!='mcq' for q in questions))
     for g in data['guide']:
         g['refs']=[r for r in g['refs'] if r['collection']!=KEY]
         g['refs']+=[dict(collection=KEY,page=r['page']) for r in g['refs'] if r['collection']==SRC]
-    data['collections']=[x for x in data['collections'] if x['id']!=KEY]+[c];data['questions']=questions
+    others=[x for x in data['collections'] if x['id']!=KEY];at=next(i for i,x in enumerate(others) if x['id']==SRC)+1
+    data['collections']=others[:at]+[c]+others[at:];data['questions']=questions
     dump(OUT/'data.json',data)
     return c,bank
 
@@ -104,9 +105,10 @@ def content(c,bank):
             edition='ling285-modern-1',bankKey=f'written-{KEY}-{h}'))
         add['writing'].append(dict(id='modern-writing-'+stable('writing'+p1)+'20',lectureId=KEY,moduleId='module3',concept=concept,prompt=p1,answer=answer,
             sources=[dict(collection=KEY,page=page)],type='written',topic=topic.lower(),kind='Generated practice',image='',wordings=dict(original=p1,college=p1,simple=p2),priority=1.0))
-    assert len({q['id'] for q in add['questions']})==len(add['questions'])==100 and len({w['id'] for w in add['writing']})==len(add['writing'])==50
-    pages=add['coverage']['modulePages'];before=pages.get('module3',0);pages['module3']=19*2
-    add['coverage']['sourcePages']=add['coverage']['sourcePages']-before+pages['module3']
+    assert len({q['id'] for q in add['questions']})==len(add['questions']) and len({w['id'] for w in add['writing']})==len(add['writing'])
+    # extract_overlay.py writes the coverage without Lecture 20, so its 19 pages are added once per build.
+    if not add['coverage'].get('lecture20Counted'):
+        add['coverage']['modulePages']['module3']+=19;add['coverage']['sourcePages']+=19;add['coverage']['lecture20Counted']=True
     path.write_text(raw[:start]+json.dumps(add,ensure_ascii=False,indent=1)+raw[end:])
 
 def manifest():

@@ -1,0 +1,3578 @@
+[
+  {
+    "page": 1,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Ling 285\u000bHuman Language and Technology\u000bLecture 21\u000b\u000bMoshi, a Voice Assistant\u000b",
+        "bounds": [
+          1524000,
+          1831023,
+          9144000,
+          2387600
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Khalil Iskarous\nDepartment of Linguistics\nUniversity of Southern California",
+        "bounds": [
+          1409700,
+          4459288,
+          9144000,
+          1655762
+        ]
+      }
+    ],
+    "speakerNotes": ""
+  },
+  {
+    "page": 2,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Three things you already know",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          548640,
+          1645920,
+          3474720,
+          2834640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          822960,
+          1874520,
+          731520,
+          731520
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "LLMs learn the regularity of sequences",
+        "bounds": [
+          822960,
+          2788920,
+          2926080,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Given what has come so far, what tends to come next?",
+        "bounds": [
+          822960,
+          3611880,
+          2926080,
+          731520
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4361688,
+          1645920,
+          3474720,
+          2834640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4636008,
+          1874520,
+          731520,
+          731520
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "An LLM is many neural networks working together",
+        "bounds": [
+          4636008,
+          2788920,
+          2926080,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Each one does a small part of the job.",
+        "bounds": [
+          4636008,
+          3611880,
+          2926080,
+          731520
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8174736,
+          1645920,
+          3474720,
+          2834640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8449056,
+          1874520,
+          731520,
+          731520
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "They are trained by SGD",
+        "bounds": [
+          8449056,
+          2788920,
+          2926080,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "A small correction, repeated a very great number of times.",
+        "bounds": [
+          8449056,
+          3611880,
+          2926080,
+          731520
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Today you will see a group of LLMs put together to converse with humans, the voice assistant.",
+        "bounds": [
+          548640,
+          5029200,
+          11064240,
+          548640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Start from what the room already has. Reveal the three cards one at a time and let people nod. Then the last line: everything we see today is built from these three ideas. The only new thing is the kind of sequence."
+  },
+  {
+    "page": 3,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "How people really talk",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Ana",
+        "bounds": [
+          548640,
+          2011680,
+          1371600,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          2103120,
+          2011680,
+          2743200,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6309360,
+          2011680,
+          2377440,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10332720,
+          2011680,
+          1005840,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Ben",
+        "bounds": [
+          548640,
+          2834640,
+          1371600,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3566160,
+          2834640,
+          320040,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4480560,
+          2834640,
+          1920240,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8732520,
+          2834640,
+          1828800,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          2103120,
+          4343400,
+          9326880,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "time",
+        "bounds": [
+          10607040,
+          4389120,
+          822960,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3474720,
+          2743200,
+          502920,
+          685800
+        ]
+      },
+      {
+        "type": "text",
+        "text": "“mm-hm”: listening out loud",
+        "bounds": [
+          1280160,
+          3611880,
+          3017520,
+          320040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4480560,
+          1874520,
+          365760,
+          1600200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Ben starts before Ana has finished",
+        "bounds": [
+          4617720,
+          3611880,
+          3840480,
+          320040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Between turns, the gap is only about 0.2 seconds on average. Often there is no gap at all.",
+        "bounds": [
+          548640,
+          4754880,
+          11064240,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "A conversation is two streams of sound, running side by side.",
+        "bounds": [
+          548640,
+          5440680,
+          11064240,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Draw attention to the picture before any machine appears. Ana speaks. Ben speaks. Notice the small bar inside Ana's turn: Ben says mm-hm while she is still talking. Notice the amber band: Ben begins before Ana has ended. The Moshi paper quotes about 230 milliseconds as the average gap between human turns. The last line is the idea to keep: two streams, side by side, not a tidy alternation."
+  },
+  {
+    "page": 4,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Half-duplex and full-duplex",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          548640,
+          1554480,
+          5394960,
+          2926080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Half-duplex: a walkie-talkie",
+        "bounds": [
+          868680,
+          1737360,
+          4754880,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          1097280,
+          2514600,
+          822960,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4572000,
+          2514600,
+          822960,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          2057400,
+          2788920,
+          2377440,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          2057400,
+          3108960,
+          2377440,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "later",
+        "bounds": [
+          2880360,
+          3154680,
+          731520,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "One direction at a time. You wait for the other to say “over”.",
+        "bounds": [
+          868680,
+          3703320,
+          4754880,
+          640080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6245352,
+          1554480,
+          5394960,
+          2926080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Full-duplex: a telephone",
+        "bounds": [
+          6565392,
+          1737360,
+          4754880,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6793992,
+          2514600,
+          822960,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10268712,
+          2514600,
+          822960,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          7754112,
+          2788920,
+          2377440,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          7754112,
+          3108960,
+          2377440,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Both directions are open all the time.",
+        "bounds": [
+          6565392,
+          3703320,
+          4754880,
+          640080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Duplex is an old word from telephone engineering. Half-duplex: the line carries one direction at a time, as on a walkie-talkie. Full-duplex: both directions at once, as on a telephone. The dark box is our working definition for the rest of the talk. The surprising part is the last sentence: silence counts as something the machine produces."
+  },
+  {
+    "page": 5,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Pre 2024: A voice assistant is a relay of four systems",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Has the person stopped talking?",
+        "bounds": [
+          548640,
+          2103120,
+          2377440,
+          1188720
+        ]
+      },
+      {
+        "type": "text",
+        "text": "voice activity detection",
+        "bounds": [
+          548640,
+          3429000,
+          2377440,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          2990088,
+          2697480,
+          393192,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Turn the speech into text",
+        "bounds": [
+          3447288,
+          2103120,
+          2377440,
+          1188720
+        ]
+      },
+      {
+        "type": "text",
+        "text": "speech recognition",
+        "bounds": [
+          3447288,
+          3429000,
+          2377440,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5888736,
+          2697480,
+          393192,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "A text LLM writes a reply",
+        "bounds": [
+          6345936,
+          2103120,
+          2377440,
+          1188720
+        ]
+      },
+      {
+        "type": "text",
+        "text": "the only part that reasons",
+        "bounds": [
+          6345936,
+          3429000,
+          2377440,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8787384,
+          2697480,
+          393192,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Turn the reply into speech",
+        "bounds": [
+          9244584,
+          2103120,
+          2377440,
+          1188720
+        ]
+      },
+      {
+        "type": "text",
+        "text": "speech synthesis",
+        "bounds": [
+          9244584,
+          3429000,
+          2377440,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Each system waits for the one before it to finish.",
+        "bounds": [
+          548640,
+          4572000,
+          11064240,
+          548640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "5",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "This is how most voice assistants were built. Go through the boxes slowly. First, something decides that the person has stopped. Then the sound is turned into text. Then a text LLM writes an answer. Then the answer is turned back into sound. Four separate systems, passing a baton."
+  },
+  {
+    "page": 6,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "What the relay loses",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          548640,
+          1737360,
+          914400,
+          914400
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "Time",
+        "bounds": [
+          1691640,
+          1737360,
+          2286000,
+          914400
+        ]
+      },
+      {
+        "type": "text",
+        "text": "The delays add up to seconds. People answer in a fraction of a second.",
+        "bounds": [
+          548640,
+          3017520,
+          3291840,
+          1463040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4361688,
+          1737360,
+          914400,
+          914400
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "Tone",
+        "bounds": [
+          5504688,
+          1737360,
+          2286000,
+          914400
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Text carries the words only. A sigh, a laugh, a worried voice are gone.",
+        "bounds": [
+          4361688,
+          3017520,
+          3291840,
+          1463040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8174736,
+          1737360,
+          914400,
+          914400
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "Overlap",
+        "bounds": [
+          9317736,
+          1737360,
+          2286000,
+          914400
+        ]
+      },
+      {
+        "type": "text",
+        "text": "It needs clean turns. It cannot say “mm-hm”, and it cannot be interrupted gracefully.",
+        "bounds": [
+          8174736,
+          3017520,
+          3291840,
+          1463040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "6",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Three things are lost, one per click. Time: every stage adds its delay. Tone: once speech is text, everything that is not a word has vanished. Overlap: the relay needs to know whose turn it is, and real conversation does not work that way."
+  },
+  {
+    "page": 7,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Moshi (Défossez et al. 2024): one model, sound in, sound out",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi",
+        "bounds": [
+          4572000,
+          1737360,
+          3044952,
+          1554480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "what it hears",
+        "bounds": [
+          731520,
+          1737360,
+          3108960,
+          320040
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3931920,
+          2514600,
+          566928,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          7690104,
+          2514600,
+          566928,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "what it says",
+        "bounds": [
+          8348472,
+          1737360,
+          3108960,
+          320040
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "A conversation is a sequence.",
+        "bounds": [
+          731520,
+          3840480,
+          10698480,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "So let one LLM learn its regularity directly, in sound, with both voices in it.",
+        "bounds": [
+          731520,
+          4434840,
+          10698480,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi was made by Kyutai, a research lab in Paris, and released openly in 2024.",
+        "bounds": [
+          731520,
+          5394960,
+          10698480,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "7",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Now the turn. Instead of four systems, one. Sound goes in, sound comes out, and both happen all the time. The bet is simple to state with what we already know: a conversation is a sequence, so an LLM should be able to learn its regularity. The rest of the talk is about what had to be built to make that sentence come true."
+  },
+  {
+    "page": 8,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Four parts to understand",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          548640,
+          1645920,
+          2601468,
+          2743200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "1",
+        "bounds": [
+          822960,
+          1874520,
+          640080,
+          640080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Mimi",
+        "bounds": [
+          822960,
+          2697480,
+          2103120,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "How does sound become tokens (x vector input to LLMs)?",
+        "bounds": [
+          822960,
+          3200400,
+          2103120,
+          1005840
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3378708,
+          1645920,
+          2601468,
+          2743200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2",
+        "bounds": [
+          3653028,
+          1874520,
+          640080,
+          640080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Two streams",
+        "bounds": [
+          3653028,
+          2697480,
+          2103120,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "How can it listen and speak at once?",
+        "bounds": [
+          3653028,
+          3200400,
+          2103120,
+          1005840
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6208776,
+          1645920,
+          2601468,
+          2743200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3",
+        "bounds": [
+          6483096,
+          1874520,
+          640080,
+          640080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Inner monologue",
+        "bounds": [
+          6483096,
+          2697480,
+          2103120,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "How does it keep its words sensible?",
+        "bounds": [
+          6483096,
+          3200400,
+          2103120,
+          1005840
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9038844,
+          1645920,
+          2601468,
+          2743200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4",
+        "bounds": [
+          9313164,
+          1874520,
+          640080,
+          640080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Two LLMs",
+        "bounds": [
+          9313164,
+          2697480,
+          2103120,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "How can it be fast enough?",
+        "bounds": [
+          9313164,
+          3200400,
+          2103120,
+          1005840
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Each part answers one question. After the four, we look at how the whole thing is trained.",
+        "bounds": [
+          548640,
+          4937760,
+          11064240,
+          548640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "8",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "This is the map. Each part exists because of one question, and the question is more important than the name. The small strip at the bottom of the coming slides shows where we are."
+  },
+  {
+    "page": 9,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "The first problem: sound does not come as tokens",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "1  Mimi",
+        "bounds": [
+          548640,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2  Two streams",
+        "bounds": [
+          2331720,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3  Inner monologue",
+        "bounds": [
+          4114800,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4  Two transformers",
+        "bounds": [
+          5897880,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          548640,
+          1554480,
+          5349240,
+          2743200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Text",
+        "bounds": [
+          868680,
+          1737360,
+          4572000,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "the",
+        "bounds": [
+          868680,
+          2377440,
+          1051560,
+          548640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "cat",
+        "bounds": [
+          2057400,
+          2377440,
+          1051560,
+          548640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "sat",
+        "bounds": [
+          3246120,
+          2377440,
+          1051560,
+          548640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "down",
+        "bounds": [
+          4434840,
+          2377440,
+          1051560,
+          548640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Already symbols, taken from a fixed list.",
+        "bounds": [
+          868680,
+          3291840,
+          4754880,
+          731520
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6291072,
+          1554480,
+          5349240,
+          2743200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Sound",
+        "bounds": [
+          6611112,
+          1737360,
+          4572000,
+          411480
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "24,000 numbers every second. No list, no symbols.",
+        "bounds": [
+          6611112,
+          3291840,
+          4754880,
+          731520
+        ]
+      },
+      {
+        "type": "text",
+        "text": "An LLM wants a few symbols per second, each one taken from a fixed list.",
+        "bounds": [
+          548640,
+          4663440,
+          11064240,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "So the first job is to turn sound into tokens.",
+        "bounds": [
+          548640,
+          5303520,
+          11064240,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "9",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Why do we need the first part at all? Because an LLM learns sequences of symbols. Text arrives that way for free. Sound does not: a microphone gives 24,000 measurements of air pressure each second, and no two are from a list. Something has to stand between the microphone and the LLM."
+  },
+  {
+    "page": 10,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Mimi squeezes sound through a narrow gate",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "1  Mimi",
+        "bounds": [
+          548640,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2  Two streams",
+        "bounds": [
+          2331720,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3  Inner monologue",
+        "bounds": [
+          4114800,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4  Two transformers",
+        "bounds": [
+          5897880,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "sound in",
+        "bounds": [
+          548640,
+          2880360,
+          2103120,
+          320040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          2724912,
+          2377440,
+          310896,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Encoder",
+        "bounds": [
+          3108960,
+          1828800,
+          1828800,
+          1097280
+        ]
+      },
+      {
+        "type": "text",
+        "text": "a neural network",
+        "bounds": [
+          3108960,
+          3017520,
+          1828800,
+          320040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5010912,
+          2377440,
+          310896,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5413248,
+          2212848,
+          292608,
+          329184
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5779008,
+          2212848,
+          292608,
+          329184
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6144768,
+          2212848,
+          292608,
+          329184
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6510528,
+          2212848,
+          292608,
+          329184
+        ]
+      },
+      {
+        "type": "text",
+        "text": "only tokens may pass",
+        "bounds": [
+          4956048,
+          3017520,
+          2286000,
+          320040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6931152,
+          2377440,
+          310896,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Decoder",
+        "bounds": [
+          7315200,
+          1828800,
+          1828800,
+          1097280
+        ]
+      },
+      {
+        "type": "text",
+        "text": "a neural network",
+        "bounds": [
+          7315200,
+          3017520,
+          1828800,
+          320040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9217152,
+          2377440,
+          310896,
+          0
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "sound out",
+        "bounds": [
+          9601200,
+          2880360,
+          2039112,
+          320040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "SGD trains both networks with one main goal: what comes out should sound like what went in.",
+        "bounds": [
+          548640,
+          3931920,
+          11064240,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "To succeed, the tokens in the middle must carry everything that matters about the sound.",
+        "bounds": [
+          548640,
+          4572000,
+          11064240,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Mimi cuts the sound into slices of 80 milliseconds. That makes 12.5 slices per second.",
+        "bounds": [
+          548640,
+          5212080,
+          11064240,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "10",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Mimi is Moshi's ear and mouth. It is two neural networks with a narrow gate between them. The encoder listens. The decoder speaks. In the middle, only tokens are allowed through. Ask the room: if the output must sound like the input, and only tokens can pass, what must the tokens contain? Everything that matters. That is the whole purpose. Then the one number to remember: one slice is 80 milliseconds."
+  },
+  {
+    "page": 11,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "One second of speech is now 100 tokens",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "1  Mimi",
+        "bounds": [
+          548640,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2  Two streams",
+        "bounds": [
+          2331720,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3  Inner monologue",
+        "bounds": [
+          4114800,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4  Two transformers",
+        "bounds": [
+          5897880,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "24,000",
+        "bounds": [
+          548640,
+          1828800,
+          4206240,
+          1188720
+        ]
+      },
+      {
+        "type": "text",
+        "text": "numbers per second, before Mimi",
+        "bounds": [
+          548640,
+          3108960,
+          4206240,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5029200,
+          2423160,
+          1280160,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "100",
+        "bounds": [
+          6766560,
+          1828800,
+          4572000,
+          1188720
+        ]
+      },
+      {
+        "type": "text",
+        "text": "tokens per second, after Mimi",
+        "bounds": [
+          6766560,
+          3108960,
+          4572000,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "12.5 slices × 8 tokens",
+        "bounds": [
+          6766560,
+          3520440,
+          4572000,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Speech is now a sequence of tokens. An LLM can begin to learn its regularity.",
+        "bounds": [
+          548640,
+          4754880,
+          11064240,
+          548640
+        ]
+      },
+      {
+        "type": "text",
+        "text": "11",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Pause here. The first question is answered. Sound has become tokens, a hundred per second, each from a fixed list. And Mimi can turn them back into sound. From this point on, the LLM never touches raw sound. It only reads and writes Mimi's tokens."
+  },
+  {
+    "page": 12,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Two streams on one clock",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "1  Mimi",
+        "bounds": [
+          548640,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2  Two streams",
+        "bounds": [
+          2331720,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3  Inner monologue",
+        "bounds": [
+          4114800,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4  Two transformers",
+        "bounds": [
+          5897880,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3017520,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3730752,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4443984,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5157216,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5870448,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6583680,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          7296912,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8010144,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8723376,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9436608,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10149840,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10863072,
+          2103120,
+          658368,
+          73152
+        ]
+      },
+      {
+        "type": "text",
+        "text": "The clock ticks every 80 ms",
+        "bounds": [
+          548640,
+          1572768,
+          2286000,
+          594360
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3017520,
+          1874520,
+          8503920,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "What Moshi hears",
+        "bounds": [
+          548640,
+          2377440,
+          2377440,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3017520,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3730752,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4443984,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5157216,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5870448,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6583680,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          7296912,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8010144,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8723376,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9436608,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10149840,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10863072,
+          2331720,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "What Moshi says",
+        "bounds": [
+          548640,
+          3383280,
+          2377440,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3017520,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3730752,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4443984,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5157216,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5870448,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6583680,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          7296912,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8010144,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8723376,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9436608,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10149840,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10863072,
+          3337560,
+          658368,
+          822960
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Both streams run all the time. Nobody is handed the turn.",
+        "bounds": [
+          548640,
+          4892040,
+          11064240,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Silence is not a gap in the sequence. Silence is tokens too.",
+        "bounds": [
+          548640,
+          5486400,
+          11064240,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "12",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Second question: how can it listen and speak at once? The answer is almost embarrassingly simple. Keep two rows. One row is what comes in from the microphone. The other row is what Moshi sends to the loudspeaker. Both rows advance together, one column per tick. Look at the pale cells: when someone is quiet, the row does not stop. Quiet has its own tokens. So there is never a moment when the machine is not listening, and never a moment when it is not producing something. That is our definition of duplex from earlier, now as a picture."
+  },
+  {
+    "page": 13,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "When to speak is learned, not programmed",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "1  Mimi",
+        "bounds": [
+          548640,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2  Two streams",
+        "bounds": [
+          2331720,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3  Inner monologue",
+        "bounds": [
+          4114800,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4  Two transformers",
+        "bounds": [
+          5897880,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          548640,
+          1554480,
+          3474720,
+          2926080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "The user pauses in mid-thought",
+        "bounds": [
+          777240,
+          1691640,
+          3017520,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "user",
+        "bounds": [
+          777240,
+          2331720,
+          594360,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi",
+        "bounds": [
+          777240,
+          2788920,
+          594360,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          1417320,
+          2468880,
+          2423160,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          1417320,
+          2926080,
+          2423160,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          1417320,
+          2331720,
+          997772,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          2842708,
+          2331720,
+          926502,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi stays quiet and waits.",
+        "bounds": [
+          777240,
+          3520440,
+          3017520,
+          731520
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4361688,
+          1554480,
+          3474720,
+          2926080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "The user finishes a question",
+        "bounds": [
+          4590288,
+          1691640,
+          3017520,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "user",
+        "bounds": [
+          4590288,
+          2331720,
+          594360,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi",
+        "bounds": [
+          4590288,
+          2788920,
+          594360,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5230368,
+          2468880,
+          2423160,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5230368,
+          2926080,
+          2423160,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5230368,
+          2331720,
+          1354119,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6691391,
+          2788920,
+          962137,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi answers almost at once.",
+        "bounds": [
+          4590288,
+          3520440,
+          3017520,
+          731520
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8174736,
+          1554480,
+          3474720,
+          2926080
+        ]
+      },
+      {
+        "type": "text",
+        "text": "The user cuts in",
+        "bounds": [
+          8403336,
+          1691640,
+          3017520,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "user",
+        "bounds": [
+          8403336,
+          2331720,
+          594360,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi",
+        "bounds": [
+          8403336,
+          2788920,
+          594360,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9043416,
+          2468880,
+          2423160,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9043416,
+          2926080,
+          2423160,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10326265,
+          2331720,
+          1140311,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9043416,
+          2788920,
+          1567927,
+          274320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi stops talking.",
+        "bounds": [
+          8403336,
+          3520440,
+          3017520,
+          731520
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Nobody wrote these rules. They are regularities of real conversations, and SGD found them.",
+        "bounds": [
+          548640,
+          4754880,
+          11091672,
+          1097280
+        ]
+      },
+      {
+        "type": "text",
+        "text": "13",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Three small situations. In the first, the user stops for a moment in the middle of a sentence. A relay system would jump in. Moshi usually waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. In the second, the question is complete, and an answer follows. In the third, the user speaks over Moshi, and Moshi falls silent, because that is what people do. None of this is a rule in the program. It is the regularity of two-stream sequences. This is the slide where the first thing the audience knew, that LLMs learn sequence regularity, pays off."
+  },
+  {
+    "page": 14,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Sound tokens alone are a hard way to learn language",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "1  Mimi",
+        "bounds": [
+          548640,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2  Two streams",
+        "bounds": [
+          2331720,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3  Inner monologue",
+        "bounds": [
+          4114800,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4  Two transformers",
+        "bounds": [
+          5897880,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "One second of talk",
+        "bounds": [
+          548640,
+          1554480,
+          5486400,
+          365760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "as text",
+        "bounds": [
+          548640,
+          2194560,
+          1097280,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "how",
+        "bounds": [
+          1737360,
+          2194560,
+          896112,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "are",
+        "bounds": [
+          2743200,
+          2194560,
+          896112,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "you",
+        "bounds": [
+          3749040,
+          2194560,
+          896112,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "about 3 or 4 tokens",
+        "bounds": [
+          4846320,
+          2194560,
+          1828800,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "as sound",
+        "bounds": [
+          548640,
+          3200400,
+          1097280,
+          502920
+        ]
+      },
+      {
+        "type": "accessibility-descr",
+        "text": "preencoded.png"
+      },
+      {
+        "type": "text",
+        "text": "100 tokens",
+        "bounds": [
+          1737360,
+          4462826,
+          2743200,
+          320040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "The words are spread thinly over many sound tokens.",
+        "bounds": [
+          7223760,
+          1645920,
+          4389120,
+          1188720
+        ]
+      },
+      {
+        "type": "text",
+        "text": "A model that learns from sound alone talks smoothly, but what it says makes less sense.",
+        "bounds": [
+          7223760,
+          3017520,
+          4389120,
+          1188720
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Text LLMs already handle words very well. Moshi borrows that skill.",
+        "bounds": [
+          7223760,
+          4389120,
+          4389120,
+          1188720
+        ]
+      },
+      {
+        "type": "text",
+        "text": "14",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Third question: how does Moshi keep its words sensible? First see the difficulty. One second of talk is three or four text tokens. The same second is a hundred sound tokens. So in the sound sequence, the regularity of language is diluted: to learn that one word follows another, the model must look across hundreds of tokens of voice and room. The makers of Moshi report that adding a text stream clearly improves the linguistic quality of what the model says. That is the next slide."
+  },
+  {
+    "page": 15,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Inner monologue: Moshi writes its words as it speaks them",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "1  Mimi",
+        "bounds": [
+          548640,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2  Two streams",
+        "bounds": [
+          2331720,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3  Inner monologue",
+        "bounds": [
+          4114800,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4  Two transformers",
+        "bounds": [
+          5897880,
+          6309360,
+          1691640,
+          292608
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi’s words",
+        "bounds": [
+          548640,
+          1645920,
+          2377440,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Moshi’s sound",
+        "bounds": [
+          548640,
+          2331720,
+          2377440,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "User’s sound",
+        "bounds": [
+          548640,
+          3017520,
+          2377440,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "·",
+        "bounds": [
+          3017520,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3017520,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3017520,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Hello",
+        "bounds": [
+          3730752,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3730752,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3730752,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "·",
+        "bounds": [
+          4443984,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4443984,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4443984,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "·",
+        "bounds": [
+          5157216,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5157216,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5157216,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "how",
+        "bounds": [
+          5870448,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5870448,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          5870448,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "·",
+        "bounds": [
+          6583680,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6583680,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6583680,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "are",
+        "bounds": [
+          7296912,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          7296912,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          7296912,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "you",
+        "bounds": [
+          8010144,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8010144,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8010144,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "·",
+        "bounds": [
+          8723376,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8723376,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          8723376,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "·",
+        "bounds": [
+          9436608,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9436608,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9436608,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "·",
+        "bounds": [
+          10149840,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10149840,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10149840,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "·",
+        "bounds": [
+          10863072,
+          1645920,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10863072,
+          2331720,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          10863072,
+          3017520,
+          658368,
+          566928
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Each word is written at the tick where Moshi begins to say it.",
+        "bounds": [
+          548640,
+          3931920,
+          11064240,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "The dots are padding: nothing new to write. About 65% of this row is padding.",
+        "bounds": [
+          548640,
+          4526280,
+          11064240,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Inside each tick the word comes first, then its sound.",
+        "bounds": [
+          548640,
+          5120640,
+          11064240,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Only Moshi’s own words are written. The user’s speech stays as sound.",
+        "bounds": [
+          548640,
+          5687568,
+          11064240,
+          411480
+        ]
+      },
+      {
+        "type": "text",
+        "text": "15",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "Here are the two rows we had. Now add a third row on top: the text of what Moshi itself is saying. Each word sits at the tick where its sound begins. Between words there is nothing new to write, so the row is filled with a padding token, shown as a dot. The order inside a tick matters: Moshi first settles the word, then produces the sound of it. So the choice of words is made in text, where LLMs are strong, and the sound follows. This is why the makers call it an inner monologue: Moshi is silently writing what it is saying aloud. (For the curious: there is also a small marker token just before each new word. We leave it out of the picture.)"
+  },
+  {
+    "page": 16,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Training: the same SGD, in four steps",
+        "bounds": [
+          548640,
+          365760,
+          11064240,
+          868680
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          548640,
+          3154680,
+          2601468,
+          2286000
+        ]
+      },
+      {
+        "type": "text",
+        "text": "1",
+        "bounds": [
+          777240,
+          3355848,
+          457200,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Text only",
+        "bounds": [
+          1371600,
+          3355848,
+          1691640,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Helium, a text LLM with 7 billion weights. It learns language.",
+        "bounds": [
+          777240,
+          3977640,
+          2194560,
+          1463040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          3378708,
+          2651760,
+          2601468,
+          2788920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "2",
+        "bounds": [
+          3607308,
+          2852928,
+          457200,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "A lot of speech",
+        "bounds": [
+          4201668,
+          2852928,
+          1691640,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "7 million hours of audio, as a single stream. It learns to speak, and to line words up with sound.",
+        "bounds": [
+          3607308,
+          3474720,
+          2194560,
+          1463040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          6208776,
+          2148840,
+          2601468,
+          3291840
+        ]
+      },
+      {
+        "type": "text",
+        "text": "3",
+        "bounds": [
+          6437376,
+          2350008,
+          457200,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Two speakers",
+        "bounds": [
+          7031736,
+          2350008,
+          1691640,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Audio separated by speaker. Then 2,000 hours of phone calls, each side on its own channel. It learns overlap.",
+        "bounds": [
+          6437376,
+          2971800,
+          2194560,
+          1463040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          9038844,
+          1645920,
+          2601468,
+          3794760
+        ]
+      },
+      {
+        "type": "text",
+        "text": "4",
+        "bounds": [
+          9267444,
+          1847088,
+          457200,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "An assistant",
+        "bounds": [
+          9861804,
+          1847088,
+          1691640,
+          457200
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Over 20,000 hours of scripted dialogues, spoken by a speech synthesizer. It learns to help, in one steady voice.",
+        "bounds": [
+          9267444,
+          2468880,
+          2194560,
+          1463040
+        ]
+      },
+      {
+        "type": "text",
+        "text": "At every step the job is the same: predict the next tokens.",
+        "bounds": [
+          548640,
+          5669280,
+          10424160,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "16",
+        "bounds": [
+          11064240,
+          6327648,
+          594360,
+          274320
+        ]
+      }
+    ],
+    "speakerNotes": "How do you train such a thing? In steps, each one building on the last. First a plain text LLM, called Helium. It becomes the large transformer. Then enormous amounts of recorded speech, with the words placed in time, so the model learns to talk. That audio has only one row. To learn two rows, the recordings are split by speaker, and then come 2,000 hours of telephone calls where each person was recorded on a separate channel. That is where overlap and interruption are learned. Finally, scripted dialogues in a single consistent voice teach it to behave as a helpful assistant. Throughout, the method is the third thing the audience knew: SGD."
+  },
+  {
+    "page": 17,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "The whole picture",
+        "bounds": [
+          731520,
+          457200,
+          10698480,
+          914400
+        ]
+      },
+      {
+        "type": "text",
+        "text": "LLMs learn sequence regularity",
+        "bounds": [
+          731520,
+          1691640,
+          3566160,
+          777240
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4434840,
+          2080260,
+          548640,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "The sequence is a conversation: 17 tokens every 80 ms, with both voices in it.",
+        "bounds": [
+          5166360,
+          1691640,
+          6309360,
+          777240
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Many neural networks",
+        "bounds": [
+          731520,
+          2743200,
+          3566160,
+          777240
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4434840,
+          3131820,
+          548640,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Mimi’s encoder and decoder, the Temporal Transformer, the Depth Transformer.",
+        "bounds": [
+          5166360,
+          2743200,
+          6309360,
+          777240
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Trained by SGD",
+        "bounds": [
+          731520,
+          3794760,
+          3566160,
+          777240
+        ]
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bounds": [
+          4434840,
+          4183380,
+          548640,
+          0
+        ]
+      },
+      {
+        "type": "text",
+        "text": "All of them, step by step, always predicting what comes next.",
+        "bounds": [
+          5166360,
+          3794760,
+          6309360,
+          777240
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Duplex is not an extra feature added on top.",
+        "bounds": [
+          731520,
+          5029200,
+          10698480,
+          502920
+        ]
+      },
+      {
+        "type": "text",
+        "text": "It is what the sequence looks like when both voices are in it.",
+        "bounds": [
+          731520,
+          5577840,
+          10698480,
+          502920
+        ]
+      }
+    ],
+    "speakerNotes": "Return to the three things from the start, and show what each one turned into. Nothing was added to the list. The sequence became a conversation. The many networks got names. SGD did the rest. Then the two closing lines. Listening and speaking at the same time did not need a special mechanism. It followed from putting both voices into the sequence and letting the model learn it."
+  },
+  {
+    "page": 18,
+    "shapes": [
+      {
+        "type": "text",
+        "text": "Let’s try it out",
+        "bounds": [
+          731520,
+          457200,
+          10698480,
+          914400
+        ]
+      },
+      {
+        "type": "text",
+        "text": "https://www.sesame.com/journal/crossing-the-uncanny-valley-of-voice",
+        "bounds": [
+          3174274,
+          2808514,
+          7302640,
+          369332
+        ]
+      }
+    ],
+    "speakerNotes": ""
+  }
+]

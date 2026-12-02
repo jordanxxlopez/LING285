@@ -6,11 +6,11 @@ BANNED=re.compile(r"\b(slides?|the lecture|in this lecture|the professor|he said
 # Lecture keys match the authoring file stems and the collection ids (lecture01 ... lecture05-06 ... lecture18).
 LECTURES=['01','02','03','04','05-06','07','08','09','10','11','12','13','14','15','16','17','18']
 # Module III lectures are published from ling285/module3/ and are linted here, but the locked editions do not hold them.
-MODULE3_LECTURES=['19']
+MODULE3_LECTURES=['19','21']
 MODULE={k:('module1' if int(k[:2])<=10 else 'module2' if int(k[:2])<=18 else 'module3') for k in LECTURES+MODULE3_LECTURES}
 # Pages that may stay empty: title, blank, exam-logistics and prompt-only pages.
 EMPTY_OK={'01':{1},'02':{1,2},'03':{1,2},'04':{1,2,5,17},'05-06':{1,2,8,9,14,17,20},'07':{1},'08':{1,2,12,13},'09':{1,2,5,6,7,8,9},'10':{1,2,11},
-          '11':{1},'12':{1,17},'13':{1,26},'14':{1},'15':{1,5},'16':{1,6},'17':{1},'18':{1},'19':{1}}
+          '11':{1},'12':{1,17},'13':{1,26},'14':{1},'15':{1,5},'16':{1,6},'17':{1},'18':{1},'19':{1},'21':{1,18}}
 for _k in list(EMPTY_OK):
   if _k.isdigit() and int(_k)>=11:EMPTY_OK[int(_k)]=EMPTY_OK[_k]  # older builders index by int
 def parse(path):

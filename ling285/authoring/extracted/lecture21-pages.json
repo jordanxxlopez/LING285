@@ -1,0 +1,236 @@
+[
+  {
+    "page": 1,
+    "text": "           Ling 285\nHuman Language and Technology\n           Lecture 21\n\n    Moshi, a Voice Assistant\n\n\n              Khalil Iskarous\n       Department of Linguistics\n    University of Southern California",
+    "ocr": "",
+    "image": "assets/slides/lecture21/001.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 2,
+    "text": "Three things you already know\n\n\n\n\n\n  LLMs learn the            An LLM is many neural        They are trained by SGD\n  regularity of sequences        networks working\n                                 together\n   Given what has come so far, what          Each one does a small part of the        A small correction, repeated a very\n   tends to come next?                             job.                                          great number of times.\n\n\n\nToday you will see a group of LLMs put together to converse with humans, the voice\nassistant.\n\n\n\n\n                                                                                                                                                                         2",
+    "ocr": "",
+    "image": "assets/slides/lecture21/002.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 3,
+    "text": "How people really talk\n\n\n\nAna\n\n\nBen\n\n\n               “mm-hm”: listening out loud   Ben starts before Ana has fin ished\n\n\n\n                                                                                                                                                         time\n\nBetween turns, the gap is only about 0.2 seconds on average. Ofte n there is no gap at all.\n\nA conversation is two streams of sound, running side by side.\n\n\n\n\n                                                                                                                                                                         3",
+    "ocr": "",
+    "image": "assets/slides/lecture21/003.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 4,
+    "text": "Half-duplex and full-duplex\n\n\n  Half-duplex: a walkie-talkie                Full-duplex: a telephone\n\n\n\n\n\n                                             later\n\n\n   One direction at a time. You wait for the other to say              Both directions are open all the time.\n    “over”.\n\n\n\n\n\n                                                                                                                                                                         4",
+    "ocr": "",
+    "image": "assets/slides/lecture21/004.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 5,
+    "text": "Pre 2024: A voice assistant is a relay of four systems\n\n\n\n\n\n   Has the person          Turn the speech       A text LLM writes a       Turn the reply into\n   stopped talking?               into text                    reply                   speech\n\n\n    voice activity detection              speech recognition              the only part that reasons              speech synthesis\n\n\n\nEach system waits for the one before it to fin  ish.\n\n\n\n\n\n                                                                                                                                                                         5",
+    "ocr": "",
+    "image": "assets/slides/lecture21/005.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 6,
+    "text": "What the relay loses\n\n    Time         Tone          Overlap\n\n\nThe  delays add up to seconds.       Text carries the words only. A         It needs clean turns. It cannot\nPeople answer in a fraction of a     sigh, a laugh, a worried voice       say “mm-hm”, and it cannot be\nsecond.                            are gone.                           interrupted gracefully.\n\n\n\n\n\n                                                                                                                                                                         6",
+    "ocr": "",
+    "image": "assets/slides/lecture21/006.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 7,
+    "text": "Moshi (Défossez et al. 2024): one model, sound in, sound\nout\n\n\n  what it hears                                                          what it says\n                   Moshi\n\n\n A conversation is a sequence.\n So let one LLM learn its regularity directly, in sound, with both voices in it.\n\n\n\n  Moshi was made by Kyutai, a research lab in Paris, and released openly in 2024.\n\n\n\n\n\n                                                                                                                                                                         7",
+    "ocr": "",
+    "image": "assets/slides/lecture21/007.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 8,
+    "text": "Four parts to understand\n\n\n   1               2                3                4\n\n  Mimi             Two streams         Inner            Two LLMs\n                                     monologue  How does sound          How can it listen and       How does it keep its       How can it be fast\n  become tokens (x             speak at once?              words sensible?             enough?\n   vector input to LLMs)?\n\n\n\nEach part answers one question. Afte r the four, we look at how the whole thing is trained.\n\n\n\n\n\n                                                                                                                                                                         8",
+    "ocr": "",
+    "image": "assets/slides/lecture21/008.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 9,
+    "text": "The first problem: sound does not come as tokens\n\n\n  Text                                Sound\n\n      the        cat         sat     down\n\n\n   Already symbols, taken from a fix ed list.                    24,000 numbers every second. No list, no symbols.\n\n\n\n\nAn LLM wants a few symbols per second, each one taken from a fix ed list.\n\nSo the first job is to turn sound into tokens.\n\n\n\n\n         1 Mimi                 2 Two streams            3 Inner monologue          4 Two transformers                                                                 9",
+    "ocr": "",
+    "image": "assets/slides/lecture21/009.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 10,
+    "text": "Mimi squeezes sound through a narrow gate\n\n\n\n\n                     Encoder                       Decoder\n\n\n        sound in                                                                                        sound out\n                                a neural network     only tokens may pass      a neural network\n\n\nSGD trains both networks with one main goal: what comes out should sound like what went in.\n\nTo succeed, the tokens in the middle must carry everything that matte rs about the sound.\n\nMimi cuts the sound into slices of 80 milliseconds. That makes 12.5 slices per second.\n\n\n\n\n\n         1 Mimi                 2 Two streams            3 Inner monologue          4 Two transformers                                                               10",
+    "ocr": "",
+    "image": "assets/slides/lecture21/010.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 11,
+    "text": "One second of speech is now 100 tokens\n\n24,000         100numbers per second, before Mimi                              tokens per second, afte r Mimi\n                                                         12.5 slices × 8 tokens\n\n\n\nSpeech is now a sequence of tokens. An LLM can begin to learn its regularity.\n\n\n\n\n\n         1 Mimi                 2 Two streams            3 Inner monologue          4 Two transformers                                                               11",
+    "ocr": "",
+    "image": "assets/slides/lecture21/011.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 12,
+    "text": "Two streams on one clock\n\n\nThe clock ticks every 80\nms\n\nWhat Moshi hears\n\n\nWhat Moshi says\n\n\n\n\nBoth streams run all the time. Nobody is handed the turn.\n\nSilence is not a gap in the sequence. Silence is tokens too.\n\n\n\n          1 Mimi              2 Two streams            3 Inner monologue          4 Two transformers                                                               12",
+    "ocr": "",
+    "image": "assets/slides/lecture21/012.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 13,
+    "text": "When to speak is learned, not programmed\n\n\n  The user pauses in mid-          The user finishes a question       The user cuts in\n  thought\n\n   user                                             user                                             user\n\n   Moshi                                        Moshi                                        Moshi\n\n\n  Moshi stays quiet and waits.          Moshi answers almost at once.        Moshi stops talking.\n\n\n\n\n  Nobody wrote these rules. The y are regularities of real conversations, and SGD found\n   them.\n\n\n\n\n          1 Mimi              2 Two streams            3 Inner monologue          4 Two transformers                                                               13",
+    "ocr": "",
+    "image": "assets/slides/lecture21/013.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 14,
+    "text": "Sound tokens alone are a hard way to learn language\n\n\nOne second of talk                                                                           The words are spread thinly over many\n                                                     sound tokens.\nas text      how      are      you     about 3 or 4 tokens\n\n                                      A model that learns from sound alone\nas sound                                                           talks smoothly, but what it says makes\n                                                                       less sense.\n\n             100 tokens                                     Text LLMs already handle words very\n                                                             well. Moshi borrows that skill.\n\n\n\n\n\n          1 Mimi                 2 Two streams         3 Inner monologue         4 Two transformers                                                               14",
+    "ocr": "",
+    "image": "assets/slides/lecture21/014.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 15,
+    "text": "Inner monologue: Moshi writes its words as it speaks them\n\n\nMoshi’s words                    ·     Hello       ·          ·     how        ·      are    you        ·          ·          ·          ·\n\nMoshi’s sound\n\nUser’s sound\n\n\nEach word is writte n at the tick where Moshi begins to say it.\n\nThe  dots are padding: nothing new to write. About 65% of this row is padding.\n\nInside each tick the word comes first, then its sound.\n\nOnly Moshi’s own words are writte n. The  user’s speech stays as sound.\n\n\n          1 Mimi                 2 Two streams         3 Inner monologue         4 Two transformers                                                               15",
+    "ocr": "",
+    "image": "assets/slides/lecture21/015.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 16,
+    "text": "Training: the same SGD, in four steps\n\n\n\n                                                                              4  An assistant\n\n                                                                                           Over 20,000 hours of                                                     3  Two speakers\n                                                                                                                 scripted dialogues, spoken\n                                                               Audio separated by speaker.                            2  A lot of speech                                    by a speech synthesizer. It\n                                                                                                               learns to help, in one steady                                                                                         The n 2,000 hours of phone\n                                                                                                                     voice.                                   7 million hours of audio, as    1   Text only                                                               calls, each side on its own\n                                                                        channel. It learns overlap.                                   a single stream. It learns to\n                                      speak, and to line words up   Helium, a text LLM with 7\n                                  with sound.   billion weights. It learns\n   language.\n\n\n\nAt every step the job is the same: predict the next tokens.\n\n\n                                                                                                                                                                        16",
+    "ocr": "",
+    "image": "assets/slides/lecture21/016.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 17,
+    "text": "The whole picture\n\n\n                                                  The sequence is a conversation: 17 tokens every 80 ms, with\n LLMs learn sequence regularity\n                                      both voices in it.\n\n\n                                     Mimi’s encoder and decoder, the Temporal Transformer, the\n    Many neural networks\n                                   Depth Transformer.\n\n\n                                           All of them, step by step, always predicting what comes\n        Trained by SGD\n                                           next.\n\nDuplex is not an extra feature added on top.\nIt is what the sequence looks like when both voices are in it.",
+    "ocr": "",
+    "image": "assets/slides/lecture21/017.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  },
+  {
+    "page": 18,
+    "text": "Let’s try it out\n\n\n\n\n\n                                     http s://www.sesame.com/journal/crossing-the-uncanny-valley-of-voice",
+    "ocr": "",
+    "image": "assets/slides/lecture21/018.webp",
+    "links": [],
+    "annotations": [],
+    "size": [
+      960.0094604492188,
+      540.0
+    ],
+    "visualReviewed": false
+  }
+]

@@ -1,21 +1,25 @@
 {
  "moduleId": "module3",
  "title": "Module III",
- "range": "Lectures 17 to 20",
+ "range": "Lectures 17 to 21",
  "study": {
   "title": "Study this first · Module III",
-  "lead": "If you study only one page of Module III, study this one. It covers the LLM part of the course in order. Lectures 17 and 18 come first, because he said the LLM part is kept for the final. Lecture 19, the first lecture after Exam 2, comes next. Lecture 20 uses the same slides as Lecture 19, so each of those slides is taught once and names both lectures. Each topic has what to know, the slide beside the notes, and questions with their answers.",
-  "askLead": "Questions on Lectures 17 to 20 in the way he asks them, with answers. His own Lab 9 questions are marked. The questions marked Predicted are written from the slides. They are predictions, not confirmed exam questions.",
+  "lead": "If you study only one page of Module III, study this one. It covers the LLM part of the course in order. Lectures 17 and 18 come first, because he said the LLM part is kept for the final. Lecture 19, the first lecture after Exam 2, comes next. Lecture 20 uses the same slides as Lecture 19, so each of those slides is taught once and names both lectures. Lecture 21, on the voice assistant Moshi, comes last. Each topic has what to know, the slide beside the notes, and questions with their answers.",
+  "askLead": "Questions on Lectures 17 to 21 in the way he asks them, with answers. His own Lab 9 questions and his two Final Review questions on Lecture 21 are marked. The questions marked Predicted are written from the slides. They are predictions, not confirmed exam questions.",
   "focusLabel": "Module III focus (predicted questions, with answers)"
  },
  "scope": {
   "label": "On the final",
-  "covers": "Module III is the LLM part of the course. It holds Lectures 17 and 18, which also stay in Module II, and Lecture 19 from November 17, the first lecture after Exam 2. It also holds Lecture 20, which repeats the Lecture 19 slides. The final exam is cumulative, so Modules I and II come back too.",
+  "covers": "Module III is the LLM part of the course. It holds Lectures 17 and 18, which also stay in Module II, and Lecture 19 from November 17, the first lecture after Exam 2. It also holds Lecture 20, which repeats the Lecture 19 slides, and Lecture 21, on the voice assistant Moshi. The final exam is cumulative, so Modules I and II come back too.",
   "final": "",
-  "evidence": "On November 10 he said the review and homework questions go up to right before LLMs, and that the LLM part is kept for the final. That part is Lectures 17 and 18. Lecture 19 repeats seven Lecture 18 slides and then adds eleven new slides on training an LLM with words, sounds and images. Lecture 20 is the same deck with a new last line on its title slide, LLMs to Multimodal Systems. Every question on the new slides is marked Predicted. They are predictions, not confirmed exam questions."
+  "evidence": "On November 10 he said the review and homework questions go up to right before LLMs, and that the LLM part is kept for the final. That part is Lectures 17 and 18. Lecture 19 repeats seven Lecture 18 slides and then adds eleven new slides on training an LLM with words, sounds and images. Lecture 20 is the same deck with a new last line on its title slide, LLMs to Multimodal Systems. Lecture 21 has sixteen new slides on Moshi, a voice assistant that listens and speaks at the same time. His Final Review sheet asks two questions on Lecture 21, which are what a duplex conversation system is and what makes one difficult to build. Every other question on the new slides is marked Predicted. They are predictions, not confirmed exam questions."
  },
  "flags": [
   "Lecture 20 has the same slides as Lecture 19. Only its title slide differs, and that slide still says Lecture 19. The notes for those slides are shown once and name both lectures. Lecture 20 has its own quiz of 50 questions, which are different from the Lecture 19 questions.",
+  "The notes for Lecture 21 are written from the slides and their speaker notes. There is no class transcript for it. His Final Review gives no answers, so the answers to his two questions here are written from the slides.",
+  "The Lecture 21 slides name the fourth part of Moshi in two ways, Two LLMs and Two transformers, and name the Temporal Transformer and the Depth Transformer. No slide explains what they do, so these notes do not explain it either.",
+  "One Lecture 21 slide says the conversation is 17 tokens every 80 milliseconds and does not break that number down. These notes repeat it as given.",
+  "The last Lecture 21 slide holds only a web link to a voice demo. It is kept in the lecture and has no notes.",
   "The notes for Lectures 17 and 18 are the same notes as on the Module II study page, shown here again and not rewritten.",
   "On November 17 he said the final exam is cumulative, with material from all three exams, and that at least half of it will be the new LLM material. He called the basic structure of an LLM, which is heads and layers, exam questions.",
   "He also said that agentic systems are not being covered in this course, although he described how they work. They are kept here because the slides teach them.",
@@ -28,26 +32,26 @@
  "versions": [
   {
    "key": "module3-v1",
-   "label": "Module III · Study this first (Lectures 17–20, notes with the slides beside them)",
+   "label": "Module III · Study this first (Lectures 17–21, notes with the slides beside them)",
    "overlay": false,
    "notes": true
   },
   {
    "key": "module3-v2",
-   "label": "Module III · Study this first (Lectures 17–20, with a My notes box under each block)",
+   "label": "Module III · Study this first (Lectures 17–21, with a My notes box under each block)",
    "overlay": true,
    "notes": true
   },
   {
    "key": "module3-v3",
-   "label": "Module III · Study this first · v2 (Lectures 17–20, with the Nov 17 class added)",
+   "label": "Module III · Study this first · v2 (Lectures 17–21, with the Nov 17 class added)",
    "overlay": true,
    "notes": true,
    "add": "class_nov17.json"
   }
  ],
  "bytopic": {
-  "title": "Notes by topic · Lectures 17–20",
-  "lead": "Each topic brings together every slide that teaches it, from Lectures 17, 18, 19 and 20, said once. Read the notes with their slide beside them, then answer the questions."
+  "title": "Notes by topic · Lectures 17–21",
+  "lead": "Each topic brings together every slide that teaches it, from Lectures 17 to 21, said once. Read the notes with their slide beside them, then answer the questions."
  }
 }

@@ -67,6 +67,102 @@
    "mechanism": "The model predicts the next code exactly as it predicts the next word. The decoder then takes the row of codes and produces a sound wave.",
    "consequence": "Three things are new, which are a shared currency of vectors in one row, data where the senses appear together, and a schedule that protects what was already learned. What stays the same is finding the dependencies in the signal.",
    "plain": "Sound is changed into codes, and the model guesses the next code the same way it guesses the next word. A decoder then changes the codes back into sound."
+  },
+  "three-ideas": {
+   "opening": "**A voice assistant is built from three ideas about LLMs**, and none of the three is new. LLMs learn the regularity of sequences, an LLM is many neural networks working together, and those networks are trained by SGD.",
+   "mechanism": "Learning the regularity of a sequence is learning what tends to come next, given what has come so far. Each neural network does a small part of the job, and SGD makes a small correction to the weights a very great number of times.",
+   "consequence": "A voice assistant is a group of LLMs put together to converse with humans. The three ideas stay the same, and the only new thing is the kind of sequence.",
+   "plain": "An LLM learns what tends to come next in a sequence. It is made of many neural networks that each do a small part of the job, and SGD trains them with a small correction repeated a very great number of times."
+  },
+  "real-talk": {
+   "opening": "**People in a conversation do not take tidy turns**. Ana speaks three times and Ben speaks twice, and their speech overlaps in two places.",
+   "mechanism": "Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts one of his turns before Ana has finished, and between turns the gap is only about 0.2 seconds on average and often there is no gap at all.",
+   "consequence": "A conversation is therefore two streams of sound running side by side. A **stream** is one continuous run of sound over time, and each person has one.",
+   "plain": "Ana talks and Ben talks, but they do not wait neatly for each other. Ben says “mm-hm” while Ana is speaking and starts talking before she has finished, so their voices overlap."
+  },
+  "duplex": {
+   "opening": "**Duplex** is an old word from telephone engineering for a line that carries sound in two directions. **In half-duplex only one direction is open at a time, and in full-duplex both directions are open all the time**.",
+   "mechanism": "A walkie-talkie is half-duplex, so one person talks and the other waits to hear “over” before answering later. A telephone is full-duplex, so both people can talk and hear at the same moment.",
+   "consequence": "A duplex conversation system keeps both directions open all the time, so it is never not listening and never not producing something. Silence counts as something it produces.",
+   "plain": "On a walkie-talkie only one person can talk at a time, and the other waits for “over.” On a telephone both people can talk and listen at once, and a duplex conversation system works like the telephone."
+  },
+  "relay": {
+   "opening": "**Before 2024, a voice assistant was a relay of four systems**. A **relay** is a chain in which each system does its job and then passes the result to the next, like runners passing a baton.",
+   "mechanism": "**Voice activity detection** decides whether the person has stopped talking. **Speech recognition** then turns the speech into text, a text LLM writes a reply, and **speech synthesis** turns the reply into speech.",
+   "consequence": "Each system waits for the one before it to finish. The text LLM is the only part that reasons, and what reaches it is text.",
+   "plain": "Four separate systems work one after another. The first decides that the person has stopped talking, the second turns the speech into text, the third is a text LLM that writes a reply, and the fourth turns the reply into speech."
+  },
+  "relay-loss": {
+   "opening": "**The relay loses time, tone and overlap**. Each loss comes from passing speech through four separate systems with text in the middle.",
+   "mechanism": "Every system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. Text carries the words only, so a sigh, a laugh or a worried voice is gone once speech becomes text.",
+   "consequence": "The relay also needs clean turns because it has to know whose turn it is. It cannot say “mm-hm” and it cannot be interrupted gracefully, so it cannot overlap the way people do.",
+   "plain": "The relay is slow because four delays add up to seconds. It also drops everything that is not a word, such as a sigh or a laugh, and it cannot deal with two voices at once."
+  },
+  "moshi-one-model": {
+   "opening": "**Moshi is one model with sound going in and sound coming out**. It takes the place of the four systems of the relay, and the hearing and the speaking both happen all the time.",
+   "mechanism": "A conversation is a sequence, and an LLM learns the regularity of sequences. So one LLM can learn the regularity of a conversation directly in sound, with both voices in the sequence.",
+   "consequence": "What Moshi hears is sound and what Moshi says is sound, so the speech does not have to become text in between. Moshi was made by Kyutai, a research lab in Paris, and was released openly in 2024 (Défossez et al. 2024).",
+   "plain": "Moshi does not pass speech through four systems. It is one model that takes sound in and gives sound out, and it learns the regularity of a conversation with both voices in it."
+  },
+  "four-parts": {
+   "opening": "**Moshi has four parts, and each part answers one question**. The parts are Mimi, the two streams, the inner monologue and the two LLMs.",
+   "mechanism": "Mimi answers how sound becomes **tokens** (symbols taken from a fixed list, which become the vector input to an LLM). The two streams answer how Moshi can listen and speak at once, and the inner monologue answers how it keeps its words sensible.",
+   "consequence": "The two LLMs, which are also called the two transformers, answer how Moshi can be fast enough. Each question is a difficulty that had to be solved before one model could hold a conversation in sound.",
+   "plain": "Each part of Moshi is there to answer one question. Mimi turns sound into tokens, the two streams let Moshi listen and speak at once, the inner monologue keeps its words sensible, and the two LLMs make it fast enough."
+  },
+  "sound-not-tokens": {
+   "opening": "**Sound does not come as tokens, and an LLM learns sequences of tokens**. A token is one symbol taken from a fixed list.",
+   "mechanism": "Text such as “the cat sat down” is already symbols taken from a fixed list. Sound from a microphone is 24,000 measurements of air pressure every second, with no list and no symbols.",
+   "consequence": "An LLM wants a few symbols per second, each one taken from a fixed list. So the first job is to turn sound into tokens, and something has to stand between the microphone and the LLM.",
+   "plain": "Words are already symbols from a fixed list, so text is ready for an LLM. Sound is 24,000 numbers every second with no list behind them, so it has to be turned into tokens first."
+  },
+  "mimi": {
+   "opening": "**Mimi turns sound into tokens and turns tokens back into sound**. It is two neural networks with a narrow gate between them, and only tokens may pass through the gate.",
+   "mechanism": "The **encoder** is the network that takes sound in and gives tokens, and the **decoder** is the network that takes tokens and gives sound out. SGD trains both networks with one main goal, which is that what comes out should sound like what went in.",
+   "consequence": "Only tokens pass the gate, so the tokens must carry everything that matters about the sound. Mimi cuts the sound into slices of 80 milliseconds, which makes 12.5 slices per second.",
+   "plain": "Mimi is Moshi’s ear and mouth. Its encoder listens and turns sound into tokens, and its decoder turns tokens back into sound, so the tokens have to hold everything that matters about the sound."
+  },
+  "hundred-tokens": {
+   "opening": "**After Mimi, one second of speech is 100 tokens**. Before Mimi, the same second was 24,000 numbers.",
+   "mechanism": "One slice lasts 80 milliseconds, so there are 12.5 slices in one second. Each slice gives 8 tokens, so 12.5 slices times 8 tokens is 100 tokens per second.",
+   "consequence": "Speech is now a sequence of tokens, each from a fixed list, so an LLM can begin to learn its regularity. From here on the LLM never touches raw sound and only reads and writes Mimi’s tokens.",
+   "plain": "Mimi cuts each second into 12.5 slices and gives 8 tokens for each slice. That makes 100 tokens for one second of speech, in place of 24,000 numbers."
+  },
+  "two-streams": {
+   "opening": "**Moshi listens and speaks at once by keeping two streams on one clock**. One stream is what Moshi hears from the microphone, and the other is what Moshi says to the loudspeaker.",
+   "mechanism": "The clock ticks every 80 milliseconds, and a **tick** is one step of the clock. At every tick each stream gets its tokens, so both streams move forward together and nobody is handed the turn.",
+   "consequence": "When someone is quiet the stream does not stop, because silence is tokens too. So Moshi is never not listening and never not producing something, which is what makes it a duplex system.",
+   "plain": "Moshi keeps two rows of tokens, one for what it hears and one for what it says. Both rows get new tokens every 80 milliseconds, even when someone is quiet, so Moshi is always listening and always producing something."
+  },
+  "learned-timing": {
+   "opening": "**Moshi learns when to speak, and nobody programs it**. It handles a pause in mid-thought, a finished question and an interruption in three different ways.",
+   "mechanism": "When the user pauses in mid-thought, Moshi stays quiet and waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, Moshi answers almost at once, and when the user cuts in, Moshi stops talking because that is what people do.",
+   "consequence": "None of this is a rule in the program. These are regularities of real conversations with two streams, and SGD found them, while a relay system would jump in at the pause.",
+   "plain": "Moshi waits when the user pauses in the middle of a thought, answers almost at once when a question is finished, and stops talking when the user cuts in. Nobody wrote these as rules, because Moshi learned them from real conversations."
+  },
+  "sound-alone": {
+   "opening": "**Sound tokens alone are a hard way to learn language**, because the words are spread thinly over many sound tokens. One second of talk is about 3 or 4 tokens as text and 100 tokens as sound.",
+   "mechanism": "As text, “how are you” is about 3 or 4 tokens. As sound, the same second is 100 tokens that also hold voice and room, so to learn that one word follows another the model must look across hundreds of sound tokens.",
+   "consequence": "A model that learns from sound alone talks smoothly, but what it says makes less sense. Text LLMs already handle words very well, so Moshi borrows that skill by adding a text stream.",
+   "plain": "One second of talk is 3 or 4 tokens as text but 100 tokens as sound. The words are spread thinly over the sound tokens, so a model that learns from sound alone talks smoothly but makes less sense."
+  },
+  "inner-monologue": {
+   "opening": "**Moshi writes its own words as text while it speaks them**, and this third stream is the **inner monologue**. It runs on the same clock as the two sound streams.",
+   "mechanism": "Each word is written at the tick where Moshi begins to say it. Between words there is nothing new to write, so the stream is filled with **padding** (a token that stands for nothing new), and about 65 percent of the stream is padding.",
+   "consequence": "Inside each tick the word comes first and its sound comes after. So the choice of words is made in text, where LLMs are strong, and the sound follows. Only Moshi’s own words are written, and the user’s speech stays as sound.",
+   "plain": "Moshi silently writes each word at the moment it starts to say it. It settles the word first and then makes the sound of it, so its words stay sensible."
+  },
+  "training-steps": {
+   "opening": "**Moshi is trained by the same SGD in four steps**, and each step builds on the one before. At every step the job is the same, which is to predict the next tokens.",
+   "mechanism": "First Helium, a text LLM with 7 billion weights, learns language from text only, and it becomes the large transformer. Then 7 million hours of audio as a single stream teach the model to speak and to line words up with sound.",
+   "consequence": "Next the audio is separated by speaker, followed by 2,000 hours of phone calls with each side on its own **channel** (its own separate recording), so the model learns overlap and interruption. Last, over 20,000 hours of scripted dialogues spoken by a speech synthesizer teach it to help in one steady voice.",
+   "plain": "Moshi learns in four steps. It learns language from text, then learns to speak from a great deal of audio, then learns overlap from recordings that keep the two speakers apart, and last learns to help from scripted dialogues."
+  },
+  "ideas-became": {
+   "opening": "**Each of the three ideas became a part of Moshi**, and nothing was added to the list. The sequence became a conversation, the many networks got names, and SGD trained all of them.",
+   "mechanism": "The sequence is a conversation of 17 tokens every 80 milliseconds, with both voices in it. The many neural networks are Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer, and SGD trains all of them step by step, always predicting what comes next.",
+   "consequence": "Duplex is not an extra feature added on top. It is what the sequence looks like when both voices are in it, so listening and speaking at the same time did not need a special mechanism.",
+   "plain": "Moshi learns a sequence, and the sequence is a conversation with both voices in it. Moshi is many neural networks, and SGD trains all of them to predict what comes next."
   }
  },
  "guides": [
@@ -182,6 +278,170 @@
    ],
    "question": "Why does training on words, sound and images together help?",
    "answer": "A clue from the same sense says how the signal continues, and clues from the other senses say what the thing is. **Each sense fills gaps the others leave**."
+  },
+  {
+   "id": "modern-guide-m3-l21-duplex",
+   "moduleId": "module3",
+   "title": "Explain what a duplex conversation system is.",
+   "points": [
+    {
+     "concept": "real-talk",
+     "collection": "lecture21",
+     "pages": [
+      3
+     ]
+    },
+    {
+     "concept": "duplex",
+     "collection": "lecture21",
+     "pages": [
+      4
+     ]
+    },
+    {
+     "concept": "two-streams",
+     "collection": "lecture21",
+     "pages": [
+      12
+     ]
+    }
+   ],
+   "question": "What is a Duplex Conversation System?",
+   "answer": "A duplex conversation system keeps both directions open all the time, as a telephone does. **It is never not listening and never not producing something**, and silence counts as something it produces. Moshi does this with two streams that both get tokens at every tick."
+  },
+  {
+   "id": "modern-guide-m3-l21-relay",
+   "moduleId": "module3",
+   "title": "Explain how the older relay of four systems works and what it loses.",
+   "points": [
+    {
+     "concept": "relay",
+     "collection": "lecture21",
+     "pages": [
+      5
+     ]
+    },
+    {
+     "concept": "relay-loss",
+     "collection": "lecture21",
+     "pages": [
+      6
+     ]
+    },
+    {
+     "concept": "moshi-one-model",
+     "collection": "lecture21",
+     "pages": [
+      7
+     ]
+    }
+   ],
+   "question": "What happens to a conversation when it is passed through a relay of four systems?",
+   "answer": "The conversation loses time, tone and overlap. **The delays of four systems add up to seconds, text carries the words only, and the relay needs clean turns**. Moshi is one model with sound in and sound out, so the speech does not pass through four systems."
+  },
+  {
+   "id": "modern-guide-m3-l21-difficulties",
+   "moduleId": "module3",
+   "title": "Name the difficulties of constructing an LLM for duplex conversation and the part of Moshi that answers each.",
+   "points": [
+    {
+     "concept": "four-parts",
+     "collection": "lecture21",
+     "pages": [
+      8
+     ]
+    },
+    {
+     "concept": "sound-not-tokens",
+     "collection": "lecture21",
+     "pages": [
+      9
+     ]
+    },
+    {
+     "concept": "two-streams",
+     "collection": "lecture21",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "concept": "sound-alone",
+     "collection": "lecture21",
+     "pages": [
+      14
+     ]
+    }
+   ],
+   "question": "Name some of the difficulties involved in constructing an LLM for duplex conversation?",
+   "answer": "One difficulty is that sound does not come as tokens, so Mimi has to turn sound into tokens. **The model also has to listen and speak at once, keep its words sensible and be fast enough**. Two streams on one clock, the inner monologue and the two LLMs answer these three."
+  },
+  {
+   "id": "modern-guide-m3-l21-tokens",
+   "moduleId": "module3",
+   "title": "Follow sound through Mimi until one second of speech is 100 tokens.",
+   "points": [
+    {
+     "concept": "mimi",
+     "collection": "lecture21",
+     "pages": [
+      10
+     ]
+    },
+    {
+     "concept": "hundred-tokens",
+     "collection": "lecture21",
+     "pages": [
+      11
+     ]
+    }
+   ],
+   "question": "Why can an LLM learn from speech after Mimi but not before?",
+   "answer": "An LLM can learn from speech after Mimi because the speech is then a sequence of tokens from a fixed list. **Before Mimi one second is 24,000 numbers with no list, and after Mimi it is 100 tokens**. Mimi’s decoder can also turn the tokens back into sound."
+  },
+  {
+   "id": "modern-guide-m3-l21-learning",
+   "moduleId": "module3",
+   "title": "Explain what Moshi learns from data, from when to speak to how to help.",
+   "points": [
+    {
+     "concept": "three-ideas",
+     "collection": "lecture21",
+     "pages": [
+      2
+     ]
+    },
+    {
+     "concept": "learned-timing",
+     "collection": "lecture21",
+     "pages": [
+      13
+     ]
+    },
+    {
+     "concept": "inner-monologue",
+     "collection": "lecture21",
+     "pages": [
+      15
+     ]
+    },
+    {
+     "concept": "training-steps",
+     "collection": "lecture21",
+     "pages": [
+      16
+     ]
+    },
+    {
+     "concept": "ideas-became",
+     "collection": "lecture21",
+     "pages": [
+      17
+     ]
+    }
+   ],
+   "question": "Why does Moshi have no written rule for when to speak?",
+   "answer": "Moshi has no written rule because when to speak is a regularity of real conversations. **SGD found these regularities in sequences with two streams**, so Moshi waits at a pause in mid-thought, answers a finished question and stops when the user cuts in."
   }
  ],
  "asked": [
@@ -257,6 +517,108 @@
     {
      "question": "What stays the same when the signal holds words, sounds and images?",
      "answer": "The learning rule stays the same. **The model still finds the dependencies in the signal** by guessing a hidden piece and nudging its weights."
+    }
+   ]
+  },
+  {
+   "concept": "duplex",
+   "collection": "lecture21",
+   "pages": [
+    3,
+    4,
+    12
+   ],
+   "title": "Explain duplex and how two streams make a system duplex.",
+   "moduleId": "module3",
+   "items": [
+    {
+     "question": "What is a Duplex Conversation System?",
+     "answer": "A duplex conversation system is a system in which both directions are open all the time. **It is never not listening and never not producing something**. Silence counts as something it produces, because silence is tokens too."
+    },
+    {
+     "question": "What is a similarity and a difference between a walkie-talkie and a telephone?",
+     "answer": "Both carry speech between two people in two directions. **The walkie-talkie is half-duplex, so one direction is open at a time, while the telephone is full-duplex, so both directions are open all the time**."
+    },
+    {
+     "question": "What happens to Moshi’s two streams when nobody is speaking?",
+     "answer": "Both streams keep running. This is because silence is not a gap in the sequence. **Silence is tokens too, so each stream still gets tokens at every tick**."
+    }
+   ]
+  },
+  {
+   "concept": "sound-not-tokens",
+   "collection": "lecture21",
+   "pages": [
+    8,
+    9,
+    12,
+    14
+   ],
+   "title": "Name the difficulties of constructing an LLM for duplex conversation.",
+   "moduleId": "module3",
+   "items": [
+    {
+     "question": "Name some of the difficulties involved in constructing an LLM for duplex conversation?",
+     "answer": "Sound does not come as tokens, so it has to be turned into tokens first. **The model must also listen and speak at once, keep its words sensible when the words are spread thinly over sound tokens, and be fast enough**. The older relay could not do this, because it loses time, tone and overlap."
+    },
+    {
+     "question": "Why is sound harder for an LLM to read than text?",
+     "answer": "Sound is harder to read because it does not come as tokens. **Text is already symbols from a fixed list, while sound is 24,000 numbers every second with no list and no symbols**, and an LLM wants a few symbols per second."
+    },
+    {
+     "question": "Why is it hard to learn language from sound tokens alone?",
+     "answer": "It is hard because one second of talk is 100 sound tokens and only about 3 or 4 text tokens. **The words are spread thinly over the sound tokens**, so the model must look across hundreds of tokens to learn that one word follows another."
+    }
+   ]
+  },
+  {
+   "concept": "relay-loss",
+   "collection": "lecture21",
+   "pages": [
+    5,
+    6,
+    7
+   ],
+   "title": "Explain the relay of four systems and what it loses.",
+   "moduleId": "module3",
+   "items": [
+    {
+     "question": "Which of the four systems in the relay reasons?",
+     "answer": "The text LLM is the only part that reasons. **It writes the reply after speech recognition has turned the speech into text**, and the other three systems detect the end of speech, write the speech as text and speak the reply."
+    },
+    {
+     "question": "Why does the relay answer more slowly than a person?",
+     "answer": "The relay answers more slowly because each system waits for the one before it to finish. **Every system adds a delay, so the delays add up to seconds**, while people answer in a fraction of a second."
+    },
+    {
+     "question": "What does Moshi do differently from the relay?",
+     "answer": "Moshi is one model with sound in and sound out. **The relay passes speech through four systems with text in the middle, while Moshi learns the conversation directly in sound with both voices in it**."
+    }
+   ]
+  },
+  {
+   "concept": "inner-monologue",
+   "collection": "lecture21",
+   "pages": [
+    13,
+    15,
+    16,
+    17
+   ],
+   "title": "Explain what Moshi learns and how its words stay sensible.",
+   "moduleId": "module3",
+   "items": [
+    {
+     "question": "What happens if the user pauses in the middle of a sentence?",
+     "answer": "Moshi stays quiet and waits. This is because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. **Moshi learned that regularity, while a relay system would jump in**."
+    },
+    {
+     "question": "Why does the word come before its sound inside each tick?",
+     "answer": "The word comes first so that the choice of words is made in text. **LLMs are strong in text**, so Moshi settles the word first and the sound of the word follows."
+    },
+    {
+     "question": "What does Moshi learn at each of the four steps of training?",
+     "answer": "Moshi learns language first, from text only. **It then learns to speak, then learns overlap between two speakers, and last learns to help in one steady voice**. At every step the job is to predict the next tokens."
     }
    ]
   }
@@ -1043,6 +1405,747 @@
    ]
   },
   {
+   "id": "modern-qa-lecture21-three-ideas-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "three-ideas",
+   "kind": "slides",
+   "question": "Why can a voice assistant be built from the same ideas as a text LLM?",
+   "answer": [
+    "A voice assistant can be built from the same ideas because it is a group of LLMs put together to converse with humans. **The only new thing is the kind of sequence the LLMs learn**.",
+    "Learning the regularity of a sequence is learning what tends to come next, given what has come so far. Each neural network does a small part of the job, and SGD makes a small correction to the weights a very great number of times.",
+    "A voice assistant is a group of LLMs put together to converse with humans. The three ideas stay the same, and the only new thing is the kind of sequence."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-three-ideas-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "three-ideas",
+   "kind": "slides",
+   "question": "Describe in your own words what it means for an LLM to learn the regularity of a sequence.",
+   "answer": [
+    "Learning the regularity of a sequence is learning what tends to come next, given what has come so far. **The LLM goes by what is already in the sequence to predict what follows**.",
+    "Learning the regularity of a sequence is learning what tends to come next, given what has come so far. Each neural network does a small part of the job, and SGD makes a small correction to the weights a very great number of times.",
+    "A voice assistant is a group of LLMs put together to converse with humans. The three ideas stay the same, and the only new thing is the kind of sequence."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-real-talk-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "real-talk",
+   "kind": "slides",
+   "question": "Why is a conversation two streams of sound and not one speaker after another?",
+   "answer": [
+    "A conversation is two streams of sound because both people can make sound at the same time. **Ben says “mm-hm” while Ana is talking and starts before she has finished**, so the two voices run side by side.",
+    "Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts one of his turns before Ana has finished, and between turns the gap is only about 0.2 seconds on average and often there is no gap at all.",
+    "A conversation is therefore two streams of sound running side by side. A **stream** is one continuous run of sound over time, and each person has one."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-real-talk-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "real-talk",
+   "kind": "slides",
+   "question": "Describe in your own words how people really take turns in a conversation.",
+   "answer": [
+    "People do not take clean turns. **The gap between turns is only about 0.2 seconds on average, and often there is no gap at all**, because one person can start before the other has finished or say “mm-hm” while listening.",
+    "Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts one of his turns before Ana has finished, and between turns the gap is only about 0.2 seconds on average and often there is no gap at all.",
+    "A conversation is therefore two streams of sound running side by side. A **stream** is one continuous run of sound over time, and each person has one."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-duplex-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "duplex",
+   "kind": "slides",
+   "question": "What is a similarity and a difference between half-duplex and full-duplex?",
+   "answer": [
+    "Both carry sound in two directions between two sides. **Half-duplex opens one direction at a time, while full-duplex keeps both directions open all the time**, so only full-duplex lets both sides talk and hear at once.",
+    "A walkie-talkie is half-duplex, so one person talks and the other waits to hear “over” before answering later. A telephone is full-duplex, so both people can talk and hear at the same moment.",
+    "A duplex conversation system keeps both directions open all the time, so it is never not listening and never not producing something. Silence counts as something it produces."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-duplex-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "duplex",
+   "kind": "slides",
+   "question": "What is a Duplex Conversation System?",
+   "answer": [
+    "A duplex conversation system is a system in which both directions are open all the time. **It is never not listening and never not producing something**, and silence counts as something it produces.",
+    "A walkie-talkie is half-duplex, so one person talks and the other waits to hear “over” before answering later. A telephone is full-duplex, so both people can talk and hear at the same moment.",
+    "A duplex conversation system keeps both directions open all the time, so it is never not listening and never not producing something. Silence counts as something it produces."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-relay-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "relay",
+   "kind": "slides",
+   "question": "Describe in your own words how the older voice assistant produces a spoken reply.",
+   "answer": [
+    "The older voice assistant produces a spoken reply by passing the work through four systems in order. **Voice activity detection decides the person has stopped, speech recognition turns the speech into text, a text LLM writes a reply, and speech synthesis turns the reply into speech**.",
+    "**Voice activity detection** decides whether the person has stopped talking. **Speech recognition** then turns the speech into text, a text LLM writes a reply, and **speech synthesis** turns the reply into speech.",
+    "Each system waits for the one before it to finish. The text LLM is the only part that reasons, and what reaches it is text."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-relay-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "relay",
+   "kind": "slides",
+   "question": "Why does nothing else in the relay start until the person has stopped talking?",
+   "answer": [
+    "Nothing else starts because each system waits for the one before it to finish. **The first system is voice activity detection, and its job is to decide whether the person has stopped talking**, so the other three systems wait for that decision.",
+    "**Voice activity detection** decides whether the person has stopped talking. **Speech recognition** then turns the speech into text, a text LLM writes a reply, and **speech synthesis** turns the reply into speech.",
+    "Each system waits for the one before it to finish. The text LLM is the only part that reasons, and what reaches it is text."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-relay-loss-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "relay-loss",
+   "kind": "slides",
+   "question": "Why does the relay lose the tone of a voice?",
+   "answer": [
+    "The relay loses the tone of a voice because it turns the speech into text. **Text carries the words only**, so a sigh, a laugh or a worried voice is gone.",
+    "Every system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. Text carries the words only, so a sigh, a laugh or a worried voice is gone once speech becomes text.",
+    "The relay also needs clean turns because it has to know whose turn it is. It cannot say “mm-hm” and it cannot be interrupted gracefully, so it cannot overlap the way people do."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-relay-loss-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "relay-loss",
+   "kind": "slides",
+   "question": "What happens if a person says “mm-hm” or cuts in while a relay system is working?",
+   "answer": [
+    "The relay cannot deal with it gracefully. This is because the relay needs clean turns and has to know whose turn it is. **Overlap is lost, so the relay cannot say “mm-hm” and cannot be interrupted gracefully**.",
+    "Every system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. Text carries the words only, so a sigh, a laugh or a worried voice is gone once speech becomes text.",
+    "The relay also needs clean turns because it has to know whose turn it is. It cannot say “mm-hm” and it cannot be interrupted gracefully, so it cannot overlap the way people do."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-moshi-one-model-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "moshi-one-model",
+   "kind": "slides",
+   "question": "What is a similarity and a difference between the relay and Moshi?",
+   "answer": [
+    "Both take in a person’s speech and answer in speech. **The relay passes the speech through four separate systems with text in the middle, while Moshi is one model with sound in and sound out**, so Moshi learns the conversation directly in sound.",
+    "A conversation is a sequence, and an LLM learns the regularity of sequences. So one LLM can learn the regularity of a conversation directly in sound, with both voices in the sequence.",
+    "What Moshi hears is sound and what Moshi says is sound, so the speech does not have to become text in between. Moshi was made by Kyutai, a research lab in Paris, and was released openly in 2024 (Défossez et al. 2024)."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-moshi-one-model-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "moshi-one-model",
+   "kind": "slides",
+   "question": "Why can one LLM learn a conversation?",
+   "answer": [
+    "One LLM can learn a conversation because a conversation is a sequence. **LLMs learn the regularity of sequences**, so an LLM can learn what tends to come next when both voices are in the sequence.",
+    "A conversation is a sequence, and an LLM learns the regularity of sequences. So one LLM can learn the regularity of a conversation directly in sound, with both voices in the sequence.",
+    "What Moshi hears is sound and what Moshi says is sound, so the speech does not have to become text in between. Moshi was made by Kyutai, a research lab in Paris, and was released openly in 2024 (Défossez et al. 2024)."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-four-parts-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "four-parts",
+   "kind": "slides",
+   "question": "Why does Moshi need four parts?",
+   "answer": [
+    "Moshi needs four parts because four questions had to be answered. **Sound has to become tokens, the model has to listen and speak at once, its words have to stay sensible, and it has to be fast enough**.",
+    "Mimi answers how sound becomes **tokens** (symbols taken from a fixed list, which become the vector input to an LLM). The two streams answer how Moshi can listen and speak at once, and the inner monologue answers how it keeps its words sensible.",
+    "The two LLMs, which are also called the two transformers, answer how Moshi can be fast enough. Each question is a difficulty that had to be solved before one model could hold a conversation in sound."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-four-parts-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "four-parts",
+   "kind": "slides",
+   "question": "Describe in your own words what part four of Moshi is for.",
+   "answer": [
+    "Part four answers how Moshi can be fast enough. **Its answer is two LLMs, which are also called the two transformers**, and they are named the Temporal Transformer and the Depth Transformer.",
+    "Mimi answers how sound becomes **tokens** (symbols taken from a fixed list, which become the vector input to an LLM). The two streams answer how Moshi can listen and speak at once, and the inner monologue answers how it keeps its words sensible.",
+    "The two LLMs, which are also called the two transformers, answer how Moshi can be fast enough. Each question is a difficulty that had to be solved before one model could hold a conversation in sound."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-sound-not-tokens-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "sound-not-tokens",
+   "kind": "slides",
+   "question": "What is a similarity and a difference between text and sound as input for an LLM?",
+   "answer": [
+    "Both text and sound can hold the same words. **Text is already symbols taken from a fixed list, while sound is 24,000 numbers every second with no list and no symbols**, so only sound has to be turned into tokens first.",
+    "Text such as “the cat sat down” is already symbols taken from a fixed list. Sound from a microphone is 24,000 measurements of air pressure every second, with no list and no symbols.",
+    "An LLM wants a few symbols per second, each one taken from a fixed list. So the first job is to turn sound into tokens, and something has to stand between the microphone and the LLM."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-sound-not-tokens-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "sound-not-tokens",
+   "kind": "slides",
+   "question": "Why is turning sound into tokens the first job?",
+   "answer": [
+    "Turning sound into tokens is the first job because an LLM learns sequences of symbols. **Sound gives 24,000 numbers every second and none of them comes from a fixed list**, so the LLM cannot learn from sound until it becomes tokens.",
+    "Text such as “the cat sat down” is already symbols taken from a fixed list. Sound from a microphone is 24,000 measurements of air pressure every second, with no list and no symbols.",
+    "An LLM wants a few symbols per second, each one taken from a fixed list. So the first job is to turn sound into tokens, and something has to stand between the microphone and the LLM."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-mimi-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "mimi",
+   "kind": "slides",
+   "question": "Why must Mimi’s tokens carry everything that matters about the sound?",
+   "answer": [
+    "The tokens must carry everything that matters because only tokens may pass from the encoder to the decoder. **The sound that comes out has to sound like the sound that went in**, so the decoder has to rebuild the sound from the tokens alone.",
+    "The **encoder** is the network that takes sound in and gives tokens, and the **decoder** is the network that takes tokens and gives sound out. SGD trains both networks with one main goal, which is that what comes out should sound like what went in.",
+    "Only tokens pass the gate, so the tokens must carry everything that matters about the sound. Mimi cuts the sound into slices of 80 milliseconds, which makes 12.5 slices per second."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-mimi-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "mimi",
+   "kind": "slides",
+   "question": "What is a similarity and a difference between Mimi’s encoder and decoder?",
+   "answer": [
+    "Both are neural networks, and SGD trains both with the same main goal. **The encoder turns sound into tokens, while the decoder turns tokens back into sound**, so the encoder is the ear and the decoder is the mouth.",
+    "The **encoder** is the network that takes sound in and gives tokens, and the **decoder** is the network that takes tokens and gives sound out. SGD trains both networks with one main goal, which is that what comes out should sound like what went in.",
+    "Only tokens pass the gate, so the tokens must carry everything that matters about the sound. Mimi cuts the sound into slices of 80 milliseconds, which makes 12.5 slices per second."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-hundred-tokens-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "hundred-tokens",
+   "kind": "slides",
+   "question": "Why does one second of speech become 100 tokens?",
+   "answer": [
+    "One second of speech becomes 100 tokens because Mimi cuts it into slices of 80 milliseconds and gives 8 tokens for each slice. A second holds 12.5 slices of that length. **So 12.5 slices times 8 tokens is 100 tokens per second**.",
+    "One slice lasts 80 milliseconds, so there are 12.5 slices in one second. Each slice gives 8 tokens, so 12.5 slices times 8 tokens is 100 tokens per second.",
+    "Speech is now a sequence of tokens, each from a fixed list, so an LLM can begin to learn its regularity. From here on the LLM never touches raw sound and only reads and writes Mimi’s tokens."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-hundred-tokens-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "hundred-tokens",
+   "kind": "slides",
+   "question": "What happens to the LLM’s input once Mimi has turned speech into tokens?",
+   "answer": [
+    "The LLM’s input becomes a sequence of tokens, each from a fixed list. **The LLM never touches raw sound and only reads and writes Mimi’s tokens**, so it can begin to learn the regularity of speech.",
+    "One slice lasts 80 milliseconds, so there are 12.5 slices in one second. Each slice gives 8 tokens, so 12.5 slices times 8 tokens is 100 tokens per second.",
+    "Speech is now a sequence of tokens, each from a fixed list, so an LLM can begin to learn its regularity. From here on the LLM never touches raw sound and only reads and writes Mimi’s tokens."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-two-streams-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "two-streams",
+   "kind": "slides",
+   "question": "Describe in your own words how Moshi can listen and speak at once.",
+   "answer": [
+    "Moshi listens and speaks at once by keeping two streams that move forward on the same clock. **At every tick of 80 milliseconds, one stream gets tokens for what Moshi hears and the other gets tokens for what Moshi says**.",
+    "The clock ticks every 80 milliseconds, and a **tick** is one step of the clock. At every tick each stream gets its tokens, so both streams move forward together and nobody is handed the turn.",
+    "When someone is quiet the stream does not stop, because silence is tokens too. So Moshi is never not listening and never not producing something, which is what makes it a duplex system."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-two-streams-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "two-streams",
+   "kind": "slides",
+   "question": "Why is silence made of tokens too?",
+   "answer": [
+    "Silence is made of tokens because a stream does not stop when someone is quiet. **Quiet has its own tokens, so silence is not a gap in the sequence**, and both streams have tokens at every tick.",
+    "The clock ticks every 80 milliseconds, and a **tick** is one step of the clock. At every tick each stream gets its tokens, so both streams move forward together and nobody is handed the turn.",
+    "When someone is quiet the stream does not stop, because silence is tokens too. So Moshi is never not listening and never not producing something, which is what makes it a duplex system."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-learned-timing-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "learned-timing",
+   "kind": "slides",
+   "question": "Why does Moshi stay quiet when the user pauses in mid-thought?",
+   "answer": [
+    "Moshi stays quiet because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. **Moshi learned this regularity from two-stream sequences**, so it waits, while a relay system would jump in.",
+    "When the user pauses in mid-thought, Moshi stays quiet and waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, Moshi answers almost at once, and when the user cuts in, Moshi stops talking because that is what people do.",
+    "None of this is a rule in the program. These are regularities of real conversations with two streams, and SGD found them, while a relay system would jump in at the pause."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-learned-timing-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "learned-timing",
+   "kind": "slides",
+   "question": "What happens if the user starts talking while Moshi is speaking?",
+   "answer": [
+    "Moshi stops talking. This is because people fall silent when someone speaks over them, and that is a regularity of real conversations. **Nobody wrote it as a rule, and SGD found it**.",
+    "When the user pauses in mid-thought, Moshi stays quiet and waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, Moshi answers almost at once, and when the user cuts in, Moshi stops talking because that is what people do.",
+    "None of this is a rule in the program. These are regularities of real conversations with two streams, and SGD found them, while a relay system would jump in at the pause."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-sound-alone-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "sound-alone",
+   "kind": "slides",
+   "question": "Why does a model that learns from sound alone make less sense?",
+   "answer": [
+    "A model that learns from sound alone makes less sense because the words are spread thinly over many sound tokens. **To learn that one word follows another, the model must look across hundreds of sound tokens of voice and room**, so the regularity of language is hard to find.",
+    "As text, “how are you” is about 3 or 4 tokens. As sound, the same second is 100 tokens that also hold voice and room, so to learn that one word follows another the model must look across hundreds of sound tokens.",
+    "A model that learns from sound alone talks smoothly, but what it says makes less sense. Text LLMs already handle words very well, so Moshi borrows that skill by adding a text stream."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-sound-alone-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "sound-alone",
+   "kind": "slides",
+   "question": "What is a similarity and a difference between one second of talk as text and as sound?",
+   "answer": [
+    "Both hold the same words, such as “how are you.” **As text the second is about 3 or 4 tokens, while as sound it is 100 tokens**, so the words are spread thinly in sound.",
+    "As text, “how are you” is about 3 or 4 tokens. As sound, the same second is 100 tokens that also hold voice and room, so to learn that one word follows another the model must look across hundreds of sound tokens.",
+    "A model that learns from sound alone talks smoothly, but what it says makes less sense. Text LLMs already handle words very well, so Moshi borrows that skill by adding a text stream."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-inner-monologue-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "inner-monologue",
+   "kind": "slides",
+   "question": "Why does the inner monologue keep Moshi’s words sensible?",
+   "answer": [
+    "The inner monologue keeps Moshi’s words sensible because inside each tick the word comes first and its sound comes after. **The choice of words is made in text, where LLMs are strong**, and the sound follows the word.",
+    "Each word is written at the tick where Moshi begins to say it. Between words there is nothing new to write, so the stream is filled with **padding** (a token that stands for nothing new), and about 65 percent of the stream is padding.",
+    "Inside each tick the word comes first and its sound comes after. So the choice of words is made in text, where LLMs are strong, and the sound follows. Only Moshi’s own words are written, and the user’s speech stays as sound."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-inner-monologue-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "inner-monologue",
+   "kind": "slides",
+   "question": "What is a similarity and a difference between how Moshi’s speech and the user’s speech are kept?",
+   "answer": [
+    "Both are kept as sound tokens on the same clock. **Only Moshi’s own words are also written as text, while the user’s speech stays as sound**.",
+    "Each word is written at the tick where Moshi begins to say it. Between words there is nothing new to write, so the stream is filled with **padding** (a token that stands for nothing new), and about 65 percent of the stream is padding.",
+    "Inside each tick the word comes first and its sound comes after. So the choice of words is made in text, where LLMs are strong, and the sound follows. Only Moshi’s own words are written, and the user’s speech stays as sound."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-training-steps-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "training-steps",
+   "kind": "slides",
+   "question": "Why are the phone calls recorded with each side on its own channel?",
+   "answer": [
+    "Each side is on its own channel because the model has to learn two streams. **The 7 million hours of audio are a single stream, while the phone calls keep the two speakers apart**, so the phone calls are where the model learns overlap and interruption.",
+    "First Helium, a text LLM with 7 billion weights, learns language from text only, and it becomes the large transformer. Then 7 million hours of audio as a single stream teach the model to speak and to line words up with sound.",
+    "Next the audio is separated by speaker, followed by 2,000 hours of phone calls with each side on its own **channel** (its own separate recording), so the model learns overlap and interruption. Last, over 20,000 hours of scripted dialogues spoken by a speech synthesizer teach it to help in one steady voice."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-training-steps-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "training-steps",
+   "kind": "slides",
+   "question": "Describe in your own words what stays the same across the four steps of training.",
+   "answer": [
+    "The job and the method stay the same at every step. **The model always predicts the next tokens, and SGD corrects its weights**, while the data changes from text to speech to two speakers to scripted dialogues.",
+    "First Helium, a text LLM with 7 billion weights, learns language from text only, and it becomes the large transformer. Then 7 million hours of audio as a single stream teach the model to speak and to line words up with sound.",
+    "Next the audio is separated by speaker, followed by 2,000 hours of phone calls with each side on its own **channel** (its own separate recording), so the model learns overlap and interruption. Last, over 20,000 hours of scripted dialogues spoken by a speech synthesizer teach it to help in one steady voice."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-ideas-became-1",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "ideas-became",
+   "kind": "slides",
+   "question": "Why is duplex not an extra feature added on top of Moshi?",
+   "answer": [
+    "Duplex is not an extra feature because it is what the sequence looks like when both voices are in it. **Listening and speaking at the same time came from putting both voices into the sequence and letting the model learn it**, so no special mechanism was needed.",
+    "The sequence is a conversation of 17 tokens every 80 milliseconds, with both voices in it. The many neural networks are Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer, and SGD trains all of them step by step, always predicting what comes next.",
+    "Duplex is not an extra feature added on top. It is what the sequence looks like when both voices are in it, so listening and speaking at the same time did not need a special mechanism."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "modern-qa-lecture21-ideas-became-2",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "ideas-became",
+   "kind": "slides",
+   "question": "Describe in your own words what each of the three ideas became in Moshi.",
+   "answer": [
+    "Each idea became a part of Moshi. **The sequence became a conversation with both voices in it, the many neural networks became Mimi’s encoder and decoder and the two transformers, and SGD trained all of them** to predict what comes next.",
+    "The sequence is a conversation of 17 tokens every 80 milliseconds, with both voices in it. The many neural networks are Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer, and SGD trains all of them step by step, always predicting what comes next.",
+    "Duplex is not an extra feature added on top. It is what the sequence looks like when both voices are in it, so listening and speaking at the same time did not need a special mechanism."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "modern-connection-m3-l21-duplex",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "real-talk",
+   "kind": "connections",
+   "question": "What is a Duplex Conversation System?",
+   "answer": [
+    "A duplex conversation system keeps both directions open all the time, as a telephone does. **It is never not listening and never not producing something**, and silence counts as something it produces. Moshi does this with two streams that both get tokens at every tick."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    },
+    {
+     "collection": "lecture21",
+     "page": 4
+    },
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "modern-connection-m3-l21-relay",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "relay",
+   "kind": "connections",
+   "question": "What happens to a conversation when it is passed through a relay of four systems?",
+   "answer": [
+    "The conversation loses time, tone and overlap. **The delays of four systems add up to seconds, text carries the words only, and the relay needs clean turns**. Moshi is one model with sound in and sound out, so the speech does not pass through four systems."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    },
+    {
+     "collection": "lecture21",
+     "page": 6
+    },
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "modern-connection-m3-l21-difficulties",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "four-parts",
+   "kind": "connections",
+   "question": "Name some of the difficulties involved in constructing an LLM for duplex conversation?",
+   "answer": [
+    "One difficulty is that sound does not come as tokens, so Mimi has to turn sound into tokens. **The model also has to listen and speak at once, keep its words sensible and be fast enough**. Two streams on one clock, the inner monologue and the two LLMs answer these three."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    },
+    {
+     "collection": "lecture21",
+     "page": 9
+    },
+    {
+     "collection": "lecture21",
+     "page": 12
+    },
+    {
+     "collection": "lecture21",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "modern-connection-m3-l21-tokens",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "mimi",
+   "kind": "connections",
+   "question": "Why can an LLM learn from speech after Mimi but not before?",
+   "answer": [
+    "An LLM can learn from speech after Mimi because the speech is then a sequence of tokens from a fixed list. **Before Mimi one second is 24,000 numbers with no list, and after Mimi it is 100 tokens**. Mimi’s decoder can also turn the tokens back into sound."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    },
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "modern-connection-m3-l21-learning",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "concept": "three-ideas",
+   "kind": "connections",
+   "question": "Why does Moshi have no written rule for when to speak?",
+   "answer": [
+    "Moshi has no written rule because when to speak is a regularity of real conversations. **SGD found these regularities in sequences with two streams**, so Moshi waits at a pause in mid-thought, answers a finished question and stops when the user cuts in."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    },
+    {
+     "collection": "lecture21",
+     "page": 13
+    },
+    {
+     "collection": "lecture21",
+     "page": 15
+    },
+    {
+     "collection": "lecture21",
+     "page": 16
+    },
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ]
+  },
+  {
    "id": "modern-qa-lecture20-levels-1",
    "moduleId": "module3",
    "lectureId": "lecture20",
@@ -1748,6 +2851,24 @@
    "18": "clue-table",
    "19": "talking-back"
   },
+  "lecture21": {
+   "2": "three-ideas",
+   "3": "real-talk",
+   "4": "duplex",
+   "5": "relay",
+   "6": "relay-loss",
+   "7": "moshi-one-model",
+   "8": "four-parts",
+   "9": "sound-not-tokens",
+   "10": "mimi",
+   "11": "hundred-tokens",
+   "12": "two-streams",
+   "13": "learned-timing",
+   "14": "sound-alone",
+   "15": "inner-monologue",
+   "16": "training-steps",
+   "17": "ideas-became"
+  },
   "lecture20": {
    "2": "levels",
    "3": "heads",
@@ -1811,6 +2932,62 @@
    "explain": "The patches are predicted in reading order. Two puppies are already drawn, “three” calls for one more puppy, and “puppies” calls for dog ears.",
    "outcome": "The model guesses a blurry puppy ear in the average colour of the first two puppies, and the true puppy is dark. **The biggest error is the colour**.",
    "interpret": "The clues gave the content of the patch but not its colour. Only systems that also produce images are trained this way."
+  },
+  {
+   "id": "modern-card-m3-l21-ana-ben",
+   "concept": "real-talk",
+   "collection": "lecture21",
+   "pages": [
+    3
+   ],
+   "moduleId": "module3",
+   "title": "What do Ana and Ben do that tidy turns would not allow?",
+   "kind": "Source example",
+   "explain": "Ana’s speech and Ben’s speech are laid out over time, one row for each. Ana has three turns and Ben has two.",
+   "outcome": "Ben says “mm-hm” inside Ana’s first turn, and he starts one turn before Ana has finished. **The two voices overlap, and the gap between turns is only about 0.2 seconds on average**.",
+   "interpret": "A conversation is two streams of sound running side by side. “Mm-hm” is listening out loud, so Ben is making sound while Ana still has the turn."
+  },
+  {
+   "id": "modern-card-m3-l21-three-cases",
+   "concept": "learned-timing",
+   "collection": "lecture21",
+   "pages": [
+    13
+   ],
+   "moduleId": "module3",
+   "title": "What does Moshi do when the user pauses, finishes a question or cuts in?",
+   "kind": "Source example",
+   "explain": "There are three situations, each with a row for the user and a row for Moshi. The user pauses in mid-thought, the user finishes a question, and the user cuts in.",
+   "outcome": "Moshi stays quiet and waits at the pause, answers almost at once after the question, and stops talking when the user cuts in. **Nobody wrote these rules, and SGD found them**.",
+   "interpret": "The three behaviours are regularities of real conversations. A short pause in mid-sentence is usually followed by more speech from the same person, so waiting is what the sequences taught."
+  },
+  {
+   "id": "modern-card-m3-l21-one-second",
+   "concept": "sound-alone",
+   "collection": "lecture21",
+   "pages": [
+    14
+   ],
+   "moduleId": "module3",
+   "title": "How many tokens is one second of talk as text and as sound?",
+   "kind": "Source example",
+   "explain": "One second of talk is “how are you.” As text it is three words, and as sound it is a block of sound tokens from Mimi.",
+   "outcome": "As text the second is about 3 or 4 tokens, and as sound it is 100 tokens. **The words are spread thinly over many sound tokens**.",
+   "interpret": "A model that learns from sound alone talks smoothly, but what it says makes less sense. Text LLMs already handle words very well, so Moshi borrows that skill."
+  },
+  {
+   "id": "modern-card-m3-l21-hello",
+   "concept": "inner-monologue",
+   "collection": "lecture21",
+   "pages": [
+    15
+   ],
+   "moduleId": "module3",
+   "title": "Where do the words “Hello how are you” sit in Moshi’s text stream?",
+   "kind": "Source example",
+   "explain": "Three rows run over the same 12 ticks, which are Moshi’s words, Moshi’s sound and the user’s sound. The words are “Hello,” “how,” “are” and “you.”",
+   "outcome": "Each word is written at the tick where Moshi begins to say it, and the other ticks hold a dot. **The dots are padding, and about 65 percent of the row is padding**.",
+   "interpret": "Inside each tick the word comes first and its sound comes after, so the words are chosen in text. Only Moshi’s own words are written, and the user’s row stays as sound."
   }
  ],
  "contrasts": [
@@ -1881,6 +3058,99 @@
     "Codes work like new words added to the vocabulary, so the model predicts them in the same way.",
     "The difference comes after the prediction. A decoder has to turn the codes back into a sound wave before anything can be heard."
    ]
+  },
+  {
+   "id": "modern-contrast-m3-l21-half-full",
+   "concept": "duplex",
+   "collection": "lecture21",
+   "pages": [
+    4
+   ],
+   "moduleId": "module3",
+   "title": "Half-duplex opens one direction at a time, and full-duplex opens both all the time.",
+   "left": {
+    "term": "Half-duplex",
+    "text": "In **half-duplex** the line carries one direction at a time. On a walkie-talkie one person talks and the other waits for “over.”"
+   },
+   "right": {
+    "term": "Full-duplex",
+    "text": "In **full-duplex** both directions are open all the time. On a telephone both people can talk and hear at once."
+   },
+   "paragraphs": [
+    "Both carry speech between two sides in two directions. The difference is whether the two directions can be open at the same moment.",
+    "A duplex conversation system is full-duplex, so it is never not listening and never not producing something."
+   ]
+  },
+  {
+   "id": "modern-contrast-m3-l21-relay-moshi",
+   "concept": "moshi-one-model",
+   "collection": "lecture21",
+   "pages": [
+    5,
+    6,
+    7
+   ],
+   "moduleId": "module3",
+   "title": "The relay is four systems with text in the middle, and Moshi is one model in sound.",
+   "left": {
+    "term": "Relay",
+    "text": "The **relay** passes speech through voice activity detection, speech recognition, a text LLM and speech synthesis. Each system waits for the one before it."
+   },
+   "right": {
+    "term": "Moshi",
+    "text": "**Moshi** is one model with sound in and sound out. It learns the regularity of the conversation directly in sound, with both voices in it."
+   },
+   "paragraphs": [
+    "Both hear a person and answer in speech, and both use an LLM. In the relay the LLM reads only text, so time, tone and overlap are lost.",
+    "In Moshi both voices are in the sequence all the time, so Moshi can wait, answer almost at once or stop when the user cuts in."
+   ]
+  },
+  {
+   "id": "modern-contrast-m3-l21-text-sound",
+   "concept": "sound-alone",
+   "collection": "lecture21",
+   "pages": [
+    9,
+    11,
+    14
+   ],
+   "moduleId": "module3",
+   "title": "Text tokens hold the words closely, and sound tokens spread the words thinly.",
+   "left": {
+    "term": "Text tokens",
+    "text": "**Text tokens** are symbols that text already has, taken from a fixed list. One second of talk is about 3 or 4 of them."
+   },
+   "right": {
+    "term": "Sound tokens",
+    "text": "**Sound tokens** are made by Mimi from 24,000 numbers per second. One second of talk is 100 of them, and they also hold voice and room."
+   },
+   "paragraphs": [
+    "Both are symbols from a fixed list, so an LLM can learn the regularity of either one.",
+    "The words are spread thinly over the sound tokens, so language is harder to learn from sound alone. Moshi therefore writes its own words as text while it speaks."
+   ]
+  },
+  {
+   "id": "modern-contrast-m3-l21-one-two-streams",
+   "concept": "two-streams",
+   "collection": "lecture21",
+   "pages": [
+    12,
+    16
+   ],
+   "moduleId": "module3",
+   "title": "A single stream holds all the speech in one row, and two streams give each voice its own row.",
+   "left": {
+    "term": "Single stream",
+    "text": "In a **single stream** all the audio is in one row. The 7 million hours of audio are a single stream, and they teach the model to speak."
+   },
+   "right": {
+    "term": "Two streams",
+    "text": "With **two streams** what Moshi hears and what Moshi says each have a row on the same clock. Phone calls with each side on its own channel teach this."
+   },
+   "paragraphs": [
+    "Both are sequences of sound tokens, and in both the job is to predict the next tokens.",
+    "Only two streams keep the voices apart at every tick, so only they can teach overlap and interruption."
+   ]
   }
  ],
  "hard": [
@@ -1919,6 +3189,63 @@
    ],
    "question": "Which part of the hidden patch did the clues predict well, and which part did they miss?",
    "answer": "The clues predicted the content well, which is a puppy ear. **They missed the colour**, because no clue said the third puppy would be dark."
+  },
+  {
+   "id": "modern-hard-m3-l21-silence",
+   "concept": "two-streams",
+   "collection": "lecture21",
+   "pages": [
+    4,
+    12
+   ],
+   "moduleId": "module3",
+   "title": "Why does silence count as something Moshi produces?",
+   "paragraphs": [
+    "Moshi keeps one stream for what it hears and one for what it says. The clock ticks every 80 milliseconds, and both streams get tokens at every tick.",
+    "When someone is quiet, the stream does not stop. Quiet has its own tokens, so the stream still gets tokens at that tick.",
+    "**Silence is therefore not a gap in the sequence, because silence is tokens too**. When Moshi is quiet, it is still producing tokens, and they are the tokens for quiet.",
+    "So there is never a moment when Moshi is not listening, and never a moment when it is not producing something. That is what makes Moshi a duplex system."
+   ],
+   "question": "What happens in the stream of what Moshi says while the user is talking and Moshi is quiet?",
+   "answer": "The stream keeps getting tokens at every tick. **The tokens are the ones for quiet, because silence is tokens too**, so Moshi is still producing something while it listens."
+  },
+  {
+   "id": "modern-hard-m3-l21-thin-words",
+   "concept": "sound-alone",
+   "collection": "lecture21",
+   "pages": [
+    14,
+    15
+   ],
+   "moduleId": "module3",
+   "title": "Why does a model that learns from sound alone talk smoothly but make less sense?",
+   "paragraphs": [
+    "One second of talk is about 3 or 4 tokens as text. The same second is 100 tokens as sound, and those tokens also hold voice and room.",
+    "The words are spread thinly over the sound tokens. To learn that one word follows another, the model must look across hundreds of sound tokens.",
+    "**The regularity of language is diluted in sound, so it is hard to learn from sound tokens alone**. The model still learns how speech sounds, so it talks smoothly.",
+    "Moshi adds a text stream of its own words. Inside each tick the word comes first and its sound comes after, so the words are chosen in text, where LLMs are strong."
+   ],
+   "question": "Why does adding a text stream make what Moshi says more sensible?",
+   "answer": "Adding a text stream makes the words more sensible because the choice of words is then made in text. **Text LLMs already handle words very well**, and inside each tick the word comes first and the sound follows."
+  },
+  {
+   "id": "modern-hard-m3-l21-no-rules",
+   "concept": "learned-timing",
+   "collection": "lecture21",
+   "pages": [
+    13,
+    17
+   ],
+   "moduleId": "module3",
+   "title": "Why does Moshi have no special mechanism for taking turns?",
+   "paragraphs": [
+    "An LLM learns the regularity of sequences, which is what tends to come next. Moshi’s sequence is a conversation with both voices in it.",
+    "Real conversations have regularities of timing. A short pause in mid-sentence is usually followed by more speech from the same person, an answer follows a finished question, and people fall silent when someone speaks over them.",
+    "**SGD found these regularities in two-stream sequences, so nobody had to write them as rules**. Moshi waits, answers or stops because that is what tends to come next.",
+    "Duplex is therefore not an extra feature added on top. It is what the sequence looks like when both voices are in it."
+   ],
+   "question": "What is a similarity and a difference between how a relay and Moshi decide when to speak?",
+   "answer": "Both have to settle when the assistant speaks. **The relay has a separate system that decides the person has stopped, while Moshi learned when to speak from real conversations**, so the relay would jump in at a pause in mid-thought and Moshi waits."
   }
  ],
  "core": {
@@ -1927,6 +3254,15 @@
    15,
    18,
    19
+  ],
+  "lecture21": [
+   4,
+   6,
+   10,
+   12,
+   13,
+   15,
+   17
   ],
   "lecture20": [
    13,
@@ -1991,6 +3327,88 @@
    ],
    "question": "What stays the same across all of these guessing tasks?",
    "answer": "The learning rule stays the same. **The model finds the dependencies in the signal** by guessing a hidden piece and nudging its weights."
+  },
+  {
+   "id": "modern-link-m3-l21-ideas",
+   "moduleId": "module3",
+   "title": "The three ideas about LLMs come back as the three parts of what Moshi is.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    },
+    {
+     "collection": "lecture21",
+     "page": 16
+    },
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "paragraphs": [
+    "LLMs learn the regularity of sequences, an LLM is many neural networks working together, and the networks are trained by SGD.",
+    "In Moshi the sequence is a conversation of 17 tokens every 80 milliseconds, with both voices in it. The many networks are Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer.",
+    "**SGD trains all of them in four steps, and at every step the job is to predict the next tokens**. Nothing was added to the three ideas."
+   ],
+   "question": "What is new in Moshi compared with a text LLM, and what stays the same?",
+   "answer": "The kind of sequence is new, because it is a conversation in sound with both voices in it. **Learning the regularity of the sequence, many neural networks and training by SGD stay the same**."
+  },
+  {
+   "id": "modern-link-m3-l21-overlap",
+   "moduleId": "module3",
+   "title": "How people really talk, full-duplex and two streams on one clock are the same idea.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    },
+    {
+     "collection": "lecture21",
+     "page": 4
+    },
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "paragraphs": [
+    "Ana and Ben overlap, so a conversation is two streams of sound running side by side.",
+    "A full-duplex line has both directions open all the time, which is what two people who overlap are doing.",
+    "**Moshi keeps a stream for what it hears and a stream for what it says, and both get tokens at every tick**. So the machine has the same two streams that a human conversation has."
+   ],
+   "question": "Why does a voice assistant have to be full-duplex to talk the way people do?",
+   "answer": "It has to be full-duplex because people overlap. **Ben says “mm-hm” and starts before Ana has finished, so both directions must be open all the time**, and a half-duplex system opens only one direction at a time."
+  },
+  {
+   "id": "modern-link-m3-l21-losses",
+   "moduleId": "module3",
+   "title": "Each thing the relay loses is kept by a part of Moshi.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    },
+    {
+     "collection": "lecture21",
+     "page": 7
+    },
+    {
+     "collection": "lecture21",
+     "page": 12
+    },
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "paragraphs": [
+    "The relay loses time because the delays of four systems add up to seconds. It loses tone because text carries the words only, and it loses overlap because it needs clean turns.",
+    "Moshi is one model with sound in and sound out, so the speech it hears stays as sound.",
+    "**Moshi’s two streams run all the time, so overlap is part of the sequence**. Moshi answers a finished question almost at once and stops talking when the user cuts in."
+   ],
+   "question": "What happens to overlap in the relay and in Moshi?",
+   "answer": "Overlap is lost in the relay and kept in Moshi. **The relay needs clean turns, while Moshi’s two streams both run all the time**, so Moshi can be interrupted and the relay cannot be interrupted gracefully."
   }
  ],
  "figures": [
@@ -2026,6 +3444,72 @@
    "moduleId": "module3",
    "title": "Read the table of clues for a hidden word, frame and patch.",
    "takeaway": "**The outlined clues come from the same sense and say how the signal continues**. The other clues come from the other senses and say what the thing is."
+  },
+  {
+   "id": "modern-figure-m3-l21-ana-ben",
+   "concept": "real-talk",
+   "collection": "lecture21",
+   "pages": [
+    3
+   ],
+   "moduleId": "module3",
+   "title": "Read the two rows of Ana’s and Ben’s speech over time.",
+   "takeaway": "**The small boxed bar is Ben’s “mm-hm” inside Ana’s turn, and the shaded band is where Ben starts before Ana has finished**. Both mark overlap, so the conversation is two streams side by side."
+  },
+  {
+   "id": "modern-figure-m3-l21-arrows",
+   "concept": "duplex",
+   "collection": "lecture21",
+   "pages": [
+    4
+   ],
+   "moduleId": "module3",
+   "title": "Compare the arrows for half-duplex and full-duplex.",
+   "takeaway": "**Half-duplex has one solid arrow and one dashed arrow marked “later,” and full-duplex has two solid arrows**. A solid arrow is a direction that is open now."
+  },
+  {
+   "id": "modern-figure-m3-l21-relay",
+   "concept": "relay",
+   "collection": "lecture21",
+   "pages": [
+    5
+   ],
+   "moduleId": "module3",
+   "title": "Read the four boxes of the relay in order.",
+   "takeaway": "**The speech passes through voice activity detection, speech recognition, a text LLM and speech synthesis**. The dark third box is the text LLM, the only part that reasons."
+  },
+  {
+   "id": "modern-figure-m3-l21-gate",
+   "concept": "mimi",
+   "collection": "lecture21",
+   "pages": [
+    10
+   ],
+   "moduleId": "module3",
+   "title": "Follow sound through Mimi’s encoder, gate and decoder.",
+   "takeaway": "**Only tokens may pass between the encoder and the decoder**. The sound coming out has to sound like the sound going in, so the tokens must carry everything that matters."
+  },
+  {
+   "id": "modern-figure-m3-l21-clock",
+   "concept": "two-streams",
+   "collection": "lecture21",
+   "pages": [
+    12
+   ],
+   "moduleId": "module3",
+   "title": "Read the clock and the two streams under it.",
+   "takeaway": "**Both rows have a cell at every tick, dark for speech and pale for quiet**. The pale cells are tokens too, so neither stream ever stops."
+  },
+  {
+   "id": "modern-figure-m3-l21-monologue",
+   "concept": "inner-monologue",
+   "collection": "lecture21",
+   "pages": [
+    15
+   ],
+   "moduleId": "module3",
+   "title": "Read the three rows of Moshi’s words, Moshi’s sound and the user’s sound.",
+   "takeaway": "**Each word sits at the tick where Moshi begins to say it, and each dot is padding**. Only Moshi has a row of words, and the user’s speech stays as sound."
   }
  ],
  "questions": [
@@ -3928,6 +5412,1906 @@
    "priority": 1.0,
    "edition": "ling285-modern-1",
    "bankKey": "written-lecture19-9dcd4ddf2c3f38"
+  },
+  {
+   "id": "modern-lecture21-mcq-three-ideas-f460d1062e",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "sequence regularity",
+   "concept": "three-ideas",
+   "prompt": "What does an LLM learn about a sequence?",
+   "wordings": {
+    "original": "What does an LLM learn about a sequence?",
+    "college": "What does an LLM learn about a sequence?",
+    "simple": "Which description fits what an LLM learns?"
+   },
+   "answer": "**Its regularity, which is what tends to come next given what has come so far**. Learning the regularity of a sequence is learning what tends to come next, given what has come so far. Each neural network does a small part of the job, and SGD makes a small correction to the weights a very great number of times.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Its regularity, which is what tends to come next given what has come so far.",
+     "feedback": "**Its regularity, which is what tends to come next given what has come so far**. Learning the regularity of a sequence is learning what tends to come next, given what has come so far. Each neural network does a small part of the job, and SGD makes a small correction to the weights a very great number of times."
+    },
+    {
+     "id": "alt-1",
+     "text": "A fixed list of rules that a person wrote for it.",
+     "feedback": "Nobody writes the rules. The LLM learns what tends to come next from the sequences it is trained on."
+    },
+    {
+     "id": "alt-2",
+     "text": "Only the first item of each sequence.",
+     "feedback": "The LLM uses everything that has come so far to predict what tends to come next."
+    },
+    {
+     "id": "alt-3",
+     "text": "The meaning of each word, one word at a time, with no order.",
+     "feedback": "Order is the point. The LLM learns what tends to come next in the sequence."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-f460d1062e77b9",
+   "image": "assets/slides/lecture21/002.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-three-ideas-74fac120ee",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "voice assistant",
+   "concept": "three-ideas",
+   "prompt": "In terms of LLMs, what is a voice assistant?",
+   "wordings": {
+    "original": "In terms of LLMs, what is a voice assistant?",
+    "college": "In terms of LLMs, what is a voice assistant?",
+    "simple": "How is a voice assistant described in terms of LLMs?"
+   },
+   "answer": "**A group of LLMs put together to converse with humans**. Learning the regularity of a sequence is learning what tends to come next, given what has come so far. Each neural network does a small part of the job, and SGD makes a small correction to the weights a very great number of times.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "A group of LLMs put together to converse with humans.",
+     "feedback": "**A group of LLMs put together to converse with humans**. Learning the regularity of a sequence is learning what tends to come next, given what has come so far. Each neural network does a small part of the job, and SGD makes a small correction to the weights a very great number of times."
+    },
+    {
+     "id": "alt-1",
+     "text": "One neuron with a very large number of weights.",
+     "feedback": "A voice assistant is a group of LLMs, and each LLM is many neural networks working together."
+    },
+    {
+     "id": "alt-2",
+     "text": "A list of recorded answers that are played back.",
+     "feedback": "Nothing is played back from a list. A group of LLMs produces the conversation."
+    },
+    {
+     "id": "alt-3",
+     "text": "A text LLM with no sound in it.",
+     "feedback": "A voice assistant converses with humans in sound. It is a group of LLMs put together for that job."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-74fac120eeec58",
+   "image": "assets/slides/lecture21/002.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-real-talk-0040649ef5",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "listening out loud",
+   "concept": "real-talk",
+   "prompt": "Ben says “mm-hm” while Ana is still talking. What is Ben doing?",
+   "wordings": {
+    "original": "Ben says “mm-hm” while Ana is still talking. What is Ben doing?",
+    "college": "Ben says “mm-hm” while Ana is still talking. What is Ben doing?",
+    "simple": "What does a short “mm-hm” inside the other person’s turn do?"
+   },
+   "answer": "**He is listening out loud**. Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts one of his turns before Ana has finished, and between turns the gap is only about 0.2 seconds on average and often there is no gap at all.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "He is listening out loud.",
+     "feedback": "**He is listening out loud**. Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts one of his turns before Ana has finished, and between turns the gap is only about 0.2 seconds on average and often there is no gap at all."
+    },
+    {
+     "id": "alt-1",
+     "text": "He is taking the turn away from Ana.",
+     "feedback": "Ana keeps talking. The “mm-hm” only tells her that Ben is listening."
+    },
+    {
+     "id": "alt-2",
+     "text": "He is waiting for Ana to say “over.”",
+     "feedback": "Saying “over” belongs to a walkie-talkie. In real talk Ben can make a sound while Ana is speaking."
+    },
+    {
+     "id": "alt-3",
+     "text": "He has stopped listening.",
+     "feedback": "The “mm-hm” means the opposite. Ben is listening, and he says so out loud."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-0040649ef511d3",
+   "image": "assets/slides/lecture21/003.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-real-talk-daa4ff7661",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "gap between turns",
+   "concept": "real-talk",
+   "prompt": "About how long is the gap between turns when people talk?",
+   "wordings": {
+    "original": "About how long is the gap between turns when people talk?",
+    "college": "About how long is the gap between turns when people talk?",
+    "simple": "How much silence is there, on average, between one person’s turn and the next?"
+   },
+   "answer": "**About 0.2 seconds on average, and often there is no gap at all**. Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts one of his turns before Ana has finished, and between turns the gap is only about 0.2 seconds on average and often there is no gap at all.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "About 0.2 seconds on average, and often there is no gap at all.",
+     "feedback": "**About 0.2 seconds on average, and often there is no gap at all**. Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts one of his turns before Ana has finished, and between turns the gap is only about 0.2 seconds on average and often there is no gap at all."
+    },
+    {
+     "id": "alt-1",
+     "text": "About 2 seconds on average.",
+     "feedback": "People answer in a fraction of a second. The average gap is about 0.2 seconds."
+    },
+    {
+     "id": "alt-2",
+     "text": "About 80 milliseconds, every time.",
+     "feedback": "The number 80 milliseconds is the length of one of Mimi’s slices. The average gap between turns is about 0.2 seconds."
+    },
+    {
+     "id": "alt-3",
+     "text": "There is always a long, clean gap.",
+     "feedback": "Often there is no gap at all, and one person can start before the other has finished."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-daa4ff76619089",
+   "image": "assets/slides/lecture21/003.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-duplex-3701e730ed",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "half-duplex",
+   "concept": "duplex",
+   "prompt": "What does half-duplex mean?",
+   "wordings": {
+    "original": "What does half-duplex mean?",
+    "college": "What does half-duplex mean?",
+    "simple": "Which description fits a half-duplex line?"
+   },
+   "answer": "**One direction is open at a time, as on a walkie-talkie**. A walkie-talkie is half-duplex, so one person talks and the other waits to hear “over” before answering later. A telephone is full-duplex, so both people can talk and hear at the same moment.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 4
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "One direction is open at a time, as on a walkie-talkie.",
+     "feedback": "**One direction is open at a time, as on a walkie-talkie**. A walkie-talkie is half-duplex, so one person talks and the other waits to hear “over” before answering later. A telephone is full-duplex, so both people can talk and hear at the same moment."
+    },
+    {
+     "id": "alt-1",
+     "text": "Both directions are open all the time.",
+     "feedback": "That is full-duplex, as on a telephone. Half-duplex carries one direction at a time."
+    },
+    {
+     "id": "alt-2",
+     "text": "Half of the words are lost.",
+     "feedback": "Half-duplex is about direction. One direction is open at a time, and the other waits."
+    },
+    {
+     "id": "alt-3",
+     "text": "Two people share one voice.",
+     "feedback": "Each person has a voice. They take turns because only one direction is open at a time."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-3701e730ed2ce0",
+   "image": "assets/slides/lecture21/004.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-duplex-3e978ec796",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "full-duplex",
+   "concept": "duplex",
+   "prompt": "What does full-duplex mean?",
+   "wordings": {
+    "original": "What does full-duplex mean?",
+    "college": "What does full-duplex mean?",
+    "simple": "Which description fits a full-duplex line?"
+   },
+   "answer": "**Both directions are open all the time, as on a telephone**. A walkie-talkie is half-duplex, so one person talks and the other waits to hear “over” before answering later. A telephone is full-duplex, so both people can talk and hear at the same moment.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 4
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Both directions are open all the time, as on a telephone.",
+     "feedback": "**Both directions are open all the time, as on a telephone**. A walkie-talkie is half-duplex, so one person talks and the other waits to hear “over” before answering later. A telephone is full-duplex, so both people can talk and hear at the same moment."
+    },
+    {
+     "id": "alt-1",
+     "text": "One direction is open at a time.",
+     "feedback": "That is half-duplex, as on a walkie-talkie. In full-duplex both directions are open all the time."
+    },
+    {
+     "id": "alt-2",
+     "text": "Each person waits for the other to say “over.”",
+     "feedback": "Waiting for “over” belongs to half-duplex. In full-duplex nobody has to wait."
+    },
+    {
+     "id": "alt-3",
+     "text": "The line is open only while someone is silent.",
+     "feedback": "Both directions stay open all the time, whether a person is talking or silent."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-3e978ec79678e8",
+   "image": "assets/slides/lecture21/004.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-relay-eec3f083df",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "order of the relay",
+   "concept": "relay",
+   "prompt": "In the relay of four systems, which order do the systems work in?",
+   "wordings": {
+    "original": "In the relay of four systems, which order do the systems work in?",
+    "college": "In the relay of four systems, which order do the systems work in?",
+    "simple": "What is the order of the four systems in the older voice assistant?"
+   },
+   "answer": "**Voice activity detection, then speech recognition, then a text LLM, then speech synthesis**. **Voice activity detection** decides whether the person has stopped talking. **Speech recognition** then turns the speech into text, a text LLM writes a reply, and **speech synthesis** turns the reply into speech.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Voice activity detection, then speech recognition, then a text LLM, then speech synthesis.",
+     "feedback": "**Voice activity detection, then speech recognition, then a text LLM, then speech synthesis**. **Voice activity detection** decides whether the person has stopped talking. **Speech recognition** then turns the speech into text, a text LLM writes a reply, and **speech synthesis** turns the reply into speech."
+    },
+    {
+     "id": "alt-1",
+     "text": "Speech synthesis, then a text LLM, then speech recognition, then voice activity detection.",
+     "feedback": "That is the order backward. The relay starts by deciding that the person has stopped talking and ends by turning the reply into speech."
+    },
+    {
+     "id": "alt-2",
+     "text": "Speech recognition, then voice activity detection, then speech synthesis, then a text LLM.",
+     "feedback": "The relay first decides that the person has stopped talking. The text LLM writes the reply before it is turned into speech."
+    },
+    {
+     "id": "alt-3",
+     "text": "All four systems work at the same time.",
+     "feedback": "Each system waits for the one before it to finish, so they work one after another."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-eec3f083df9bde",
+   "image": "assets/slides/lecture21/005.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-relay-a74e6faf7e",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "the part that reasons",
+   "concept": "relay",
+   "prompt": "In the relay of four systems, which part reasons?",
+   "wordings": {
+    "original": "In the relay of four systems, which part reasons?",
+    "college": "In the relay of four systems, which part reasons?",
+    "simple": "Which of the four systems in the relay does the reasoning?"
+   },
+   "answer": "**The text LLM that writes the reply**. **Voice activity detection** decides whether the person has stopped talking. **Speech recognition** then turns the speech into text, a text LLM writes a reply, and **speech synthesis** turns the reply into speech.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "The text LLM that writes the reply.",
+     "feedback": "**The text LLM that writes the reply**. **Voice activity detection** decides whether the person has stopped talking. **Speech recognition** then turns the speech into text, a text LLM writes a reply, and **speech synthesis** turns the reply into speech."
+    },
+    {
+     "id": "alt-1",
+     "text": "Voice activity detection.",
+     "feedback": "Voice activity detection only decides whether the person has stopped talking."
+    },
+    {
+     "id": "alt-2",
+     "text": "Speech recognition.",
+     "feedback": "Speech recognition only turns the speech into text."
+    },
+    {
+     "id": "alt-3",
+     "text": "Speech synthesis.",
+     "feedback": "Speech synthesis only turns the reply into speech."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-a74e6faf7ef1c9",
+   "image": "assets/slides/lecture21/005.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-relay-loss-295ecf4e5a",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "tone",
+   "concept": "relay-loss",
+   "prompt": "Why does the relay lose the tone of a voice?",
+   "wordings": {
+    "original": "Why does the relay lose the tone of a voice?",
+    "college": "Why does the relay lose the tone of a voice?",
+    "simple": "What makes a sigh, a laugh or a worried voice disappear in the relay?"
+   },
+   "answer": "**The speech is turned into text, and text carries the words only**. Every system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. Text carries the words only, so a sigh, a laugh or a worried voice is gone once speech becomes text.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "The speech is turned into text, and text carries the words only.",
+     "feedback": "**The speech is turned into text, and text carries the words only**. Every system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. Text carries the words only, so a sigh, a laugh or a worried voice is gone once speech becomes text."
+    },
+    {
+     "id": "alt-1",
+     "text": "The microphone cannot pick up a sigh or a laugh.",
+     "feedback": "The sound is picked up. The tone is lost at the step where speech becomes text."
+    },
+    {
+     "id": "alt-2",
+     "text": "The text LLM removes the tone on purpose.",
+     "feedback": "The text LLM never receives the tone. Text carries the words only."
+    },
+    {
+     "id": "alt-3",
+     "text": "The delays between the systems add up.",
+     "feedback": "The delays explain the loss of time. Tone is lost because text carries the words only."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-295ecf4e5a5b3e",
+   "image": "assets/slides/lecture21/006.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-relay-loss-461fb5a2ec",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "time",
+   "concept": "relay-loss",
+   "prompt": "Why does the relay answer more slowly than a person?",
+   "wordings": {
+    "original": "Why does the relay answer more slowly than a person?",
+    "college": "Why does the relay answer more slowly than a person?",
+    "simple": "What makes the relay slow to answer?"
+   },
+   "answer": "**Each system waits for the one before it, so the delays add up to seconds**. Every system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. Text carries the words only, so a sigh, a laugh or a worried voice is gone once speech becomes text.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Each system waits for the one before it, so the delays add up to seconds.",
+     "feedback": "**Each system waits for the one before it, so the delays add up to seconds**. Every system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. Text carries the words only, so a sigh, a laugh or a worried voice is gone once speech becomes text."
+    },
+    {
+     "id": "alt-1",
+     "text": "The text LLM needs seconds to choose each word.",
+     "feedback": "The delay does not come from one part. Each of the four systems adds its own delay, and the delays add up."
+    },
+    {
+     "id": "alt-2",
+     "text": "People answer slowly too, so the relay matches them.",
+     "feedback": "People answer in a fraction of a second. The relay takes seconds."
+    },
+    {
+     "id": "alt-3",
+     "text": "The relay waits for the person to say “over.”",
+     "feedback": "The relay waits for its own systems. Each one has to finish before the next one starts."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-461fb5a2ecbf70",
+   "image": "assets/slides/lecture21/006.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-moshi-one-model-bca09a759f",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "one model",
+   "concept": "moshi-one-model",
+   "prompt": "What is the idea behind Moshi?",
+   "wordings": {
+    "original": "What is the idea behind Moshi?",
+    "college": "What is the idea behind Moshi?",
+    "simple": "Which statement gives the idea that Moshi is built on?"
+   },
+   "answer": "**A conversation is a sequence, so one LLM can learn its regularity directly in sound, with both voices in it**. A conversation is a sequence, and an LLM learns the regularity of sequences. So one LLM can learn the regularity of a conversation directly in sound, with both voices in the sequence.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "A conversation is a sequence, so one LLM can learn its regularity directly in sound, with both voices in it.",
+     "feedback": "**A conversation is a sequence, so one LLM can learn its regularity directly in sound, with both voices in it**. A conversation is a sequence, and an LLM learns the regularity of sequences. So one LLM can learn the regularity of a conversation directly in sound, with both voices in the sequence."
+    },
+    {
+     "id": "alt-1",
+     "text": "A conversation is text, so four systems pass it along.",
+     "feedback": "Passing text along four systems is the relay. Moshi is one model with sound in and sound out."
+    },
+    {
+     "id": "alt-2",
+     "text": "A conversation is a set of rules, so a person writes them into the program.",
+     "feedback": "Nobody writes the rules. One LLM learns the regularity of the conversation."
+    },
+    {
+     "id": "alt-3",
+     "text": "A conversation has one voice at a time, so the other voice is left out.",
+     "feedback": "Both voices are in the sequence that Moshi learns."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-bca09a759ff25e",
+   "image": "assets/slides/lecture21/007.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-four-parts-7082f7c111",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "two streams",
+   "concept": "four-parts",
+   "prompt": "Which of the four parts of Moshi answers the question of how it can listen and speak at once?",
+   "wordings": {
+    "original": "Which of the four parts of Moshi answers the question of how it can listen and speak at once?",
+    "college": "Which of the four parts of Moshi answers the question of how it can listen and speak at once?",
+    "simple": "Which part of Moshi lets it listen and speak at the same time?"
+   },
+   "answer": "**The two streams**. Mimi answers how sound becomes **tokens** (symbols taken from a fixed list, which become the vector input to an LLM). The two streams answer how Moshi can listen and speak at once, and the inner monologue answers how it keeps its words sensible.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "The two streams.",
+     "feedback": "**The two streams**. Mimi answers how sound becomes **tokens** (symbols taken from a fixed list, which become the vector input to an LLM). The two streams answer how Moshi can listen and speak at once, and the inner monologue answers how it keeps its words sensible."
+    },
+    {
+     "id": "alt-1",
+     "text": "Mimi.",
+     "feedback": "Mimi answers a different question, which is how sound becomes tokens."
+    },
+    {
+     "id": "alt-2",
+     "text": "The inner monologue.",
+     "feedback": "The inner monologue answers how Moshi keeps its words sensible."
+    },
+    {
+     "id": "alt-3",
+     "text": "The two LLMs.",
+     "feedback": "The two LLMs answer how Moshi can be fast enough."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-7082f7c111e52d",
+   "image": "assets/slides/lecture21/008.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-sound-not-tokens-4a0d3f1d2d",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "sound as numbers",
+   "concept": "sound-not-tokens",
+   "prompt": "Why can an LLM not read sound the way it reads text?",
+   "wordings": {
+    "original": "Why can an LLM not read sound the way it reads text?",
+    "college": "Why can an LLM not read sound the way it reads text?",
+    "simple": "What makes raw sound unready for an LLM?"
+   },
+   "answer": "**Sound is 24,000 numbers every second, with no fixed list and no symbols**. Text such as “the cat sat down” is already symbols taken from a fixed list. Sound from a microphone is 24,000 measurements of air pressure every second, with no list and no symbols.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 9
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Sound is 24,000 numbers every second, with no fixed list and no symbols.",
+     "feedback": "**Sound is 24,000 numbers every second, with no fixed list and no symbols**. Text such as “the cat sat down” is already symbols taken from a fixed list. Sound from a microphone is 24,000 measurements of air pressure every second, with no list and no symbols."
+    },
+    {
+     "id": "alt-1",
+     "text": "Sound has too few numbers for an LLM to use.",
+     "feedback": "Sound has a great many numbers, 24,000 every second, and none of them is taken from a fixed list."
+    },
+    {
+     "id": "alt-2",
+     "text": "Sound is already a short row of symbols.",
+     "feedback": "That describes text. Sound is 24,000 numbers every second, with no list and no symbols."
+    },
+    {
+     "id": "alt-3",
+     "text": "Sound cannot be measured.",
+     "feedback": "A microphone measures it 24,000 times every second. The problem is that the measurements are not symbols."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-4a0d3f1d2dcfa1",
+   "image": "assets/slides/lecture21/009.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-mimi-828539ee95",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "the narrow gate",
+   "concept": "mimi",
+   "prompt": "In Mimi, what may pass between the encoder and the decoder?",
+   "wordings": {
+    "original": "In Mimi, what may pass between the encoder and the decoder?",
+    "college": "In Mimi, what may pass between the encoder and the decoder?",
+    "simple": "What is allowed through the narrow gate in the middle of Mimi?"
+   },
+   "answer": "**Only tokens**. The **encoder** is the network that takes sound in and gives tokens, and the **decoder** is the network that takes tokens and gives sound out. SGD trains both networks with one main goal, which is that what comes out should sound like what went in.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Only tokens.",
+     "feedback": "**Only tokens**. The **encoder** is the network that takes sound in and gives tokens, and the **decoder** is the network that takes tokens and gives sound out. SGD trains both networks with one main goal, which is that what comes out should sound like what went in."
+    },
+    {
+     "id": "alt-1",
+     "text": "The raw sound.",
+     "feedback": "The raw sound stops at the encoder. Only tokens may pass to the decoder."
+    },
+    {
+     "id": "alt-2",
+     "text": "Written words.",
+     "feedback": "Mimi does not pass words. Only tokens may pass."
+    },
+    {
+     "id": "alt-3",
+     "text": "Anything, because the gate is wide.",
+     "feedback": "The gate is narrow. Only tokens may pass through it."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-828539ee95c2af",
+   "image": "assets/slides/lecture21/010.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-mimi-2273f694c3",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "goal of mimi",
+   "concept": "mimi",
+   "prompt": "With what main goal does SGD train Mimi’s two networks?",
+   "wordings": {
+    "original": "With what main goal does SGD train Mimi’s two networks?",
+    "college": "With what main goal does SGD train Mimi’s two networks?",
+    "simple": "What is Mimi trained to do?"
+   },
+   "answer": "**What comes out should sound like what went in**. The **encoder** is the network that takes sound in and gives tokens, and the **decoder** is the network that takes tokens and gives sound out. SGD trains both networks with one main goal, which is that what comes out should sound like what went in.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "What comes out should sound like what went in.",
+     "feedback": "**What comes out should sound like what went in**. The **encoder** is the network that takes sound in and gives tokens, and the **decoder** is the network that takes tokens and gives sound out. SGD trains both networks with one main goal, which is that what comes out should sound like what went in."
+    },
+    {
+     "id": "alt-1",
+     "text": "What comes out should be text.",
+     "feedback": "Mimi gives back sound. The goal is that the sound coming out matches the sound going in."
+    },
+    {
+     "id": "alt-2",
+     "text": "What comes out should be silence.",
+     "feedback": "The goal is a match. The sound coming out should be like the sound going in."
+    },
+    {
+     "id": "alt-3",
+     "text": "What comes out should be louder than what went in.",
+     "feedback": "Loudness is not the goal. The sound coming out should be like the sound going in."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-2273f694c3f945",
+   "image": "assets/slides/lecture21/010.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-hundred-tokens-d4b506c972",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "tokens per second",
+   "concept": "hundred-tokens",
+   "prompt": "After Mimi, how many tokens stand for one second of speech?",
+   "wordings": {
+    "original": "After Mimi, how many tokens stand for one second of speech?",
+    "college": "After Mimi, how many tokens stand for one second of speech?",
+    "simple": "How many tokens does one second of speech become?"
+   },
+   "answer": "**100 tokens, which is 12.5 slices times 8 tokens**. One slice lasts 80 milliseconds, so there are 12.5 slices in one second. Each slice gives 8 tokens, so 12.5 slices times 8 tokens is 100 tokens per second.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "100 tokens, which is 12.5 slices times 8 tokens.",
+     "feedback": "**100 tokens, which is 12.5 slices times 8 tokens**. One slice lasts 80 milliseconds, so there are 12.5 slices in one second. Each slice gives 8 tokens, so 12.5 slices times 8 tokens is 100 tokens per second."
+    },
+    {
+     "id": "alt-1",
+     "text": "24,000 tokens.",
+     "feedback": "The number 24,000 is the count of numbers per second before Mimi. After Mimi there are 100 tokens."
+    },
+    {
+     "id": "alt-2",
+     "text": "12.5 tokens.",
+     "feedback": "There are 12.5 slices per second. Each slice gives 8 tokens, so one second gives 100 tokens."
+    },
+    {
+     "id": "alt-3",
+     "text": "3 or 4 tokens.",
+     "feedback": "That is one second of talk as text. As sound, one second is 100 tokens."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-d4b506c972ecc2",
+   "image": "assets/slides/lecture21/011.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-two-streams-8f4dc86af7",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "silence",
+   "concept": "two-streams",
+   "prompt": "When one voice is quiet, what happens in its stream?",
+   "wordings": {
+    "original": "When one voice is quiet, what happens in its stream?",
+    "college": "When one voice is quiet, what happens in its stream?",
+    "simple": "What does a stream hold while that voice is silent?"
+   },
+   "answer": "**The stream keeps going, because silence is tokens too**. The clock ticks every 80 milliseconds, and a **tick** is one step of the clock. At every tick each stream gets its tokens, so both streams move forward together and nobody is handed the turn.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "The stream keeps going, because silence is tokens too.",
+     "feedback": "**The stream keeps going, because silence is tokens too**. The clock ticks every 80 milliseconds, and a **tick** is one step of the clock. At every tick each stream gets its tokens, so both streams move forward together and nobody is handed the turn."
+    },
+    {
+     "id": "alt-1",
+     "text": "The stream stops until the voice starts again.",
+     "feedback": "The stream does not stop. Quiet has its own tokens."
+    },
+    {
+     "id": "alt-2",
+     "text": "The stream is handed to the other voice.",
+     "feedback": "Nobody is handed the turn. Both streams run all the time."
+    },
+    {
+     "id": "alt-3",
+     "text": "The clock stops ticking.",
+     "feedback": "The clock keeps ticking every 80 milliseconds, and each tick holds tokens for both streams."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-8f4dc86af71002",
+   "image": "assets/slides/lecture21/012.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-two-streams-d02e5f706a",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "the clock",
+   "concept": "two-streams",
+   "prompt": "How often does the clock tick for Moshi’s two streams?",
+   "wordings": {
+    "original": "How often does the clock tick for Moshi’s two streams?",
+    "college": "How often does the clock tick for Moshi’s two streams?",
+    "simple": "What is the length of one tick of the clock?"
+   },
+   "answer": "**Every 80 milliseconds**. The clock ticks every 80 milliseconds, and a **tick** is one step of the clock. At every tick each stream gets its tokens, so both streams move forward together and nobody is handed the turn.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Every 80 milliseconds.",
+     "feedback": "**Every 80 milliseconds**. The clock ticks every 80 milliseconds, and a **tick** is one step of the clock. At every tick each stream gets its tokens, so both streams move forward together and nobody is handed the turn."
+    },
+    {
+     "id": "alt-1",
+     "text": "Every 20 milliseconds.",
+     "feedback": "One tick is 80 milliseconds, the same length as one of Mimi’s slices."
+    },
+    {
+     "id": "alt-2",
+     "text": "Every 0.2 seconds.",
+     "feedback": "About 0.2 seconds is the average gap between human turns. The clock ticks every 80 milliseconds."
+    },
+    {
+     "id": "alt-3",
+     "text": "Once per second.",
+     "feedback": "One second holds 12.5 ticks, because each tick is 80 milliseconds."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-d02e5f706aab2a",
+   "image": "assets/slides/lecture21/012.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-learned-timing-02767f1c77",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "mid-thought pause",
+   "concept": "learned-timing",
+   "prompt": "The user pauses in the middle of a thought. What does Moshi do?",
+   "wordings": {
+    "original": "The user pauses in the middle of a thought. What does Moshi do?",
+    "college": "The user pauses in the middle of a thought. What does Moshi do?",
+    "simple": "What happens when the user stops for a moment in mid-sentence?"
+   },
+   "answer": "**Moshi stays quiet and waits**. When the user pauses in mid-thought, Moshi stays quiet and waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, Moshi answers almost at once, and when the user cuts in, Moshi stops talking because that is what people do.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Moshi stays quiet and waits.",
+     "feedback": "**Moshi stays quiet and waits**. When the user pauses in mid-thought, Moshi stays quiet and waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, Moshi answers almost at once, and when the user cuts in, Moshi stops talking because that is what people do."
+    },
+    {
+     "id": "alt-1",
+     "text": "Moshi answers almost at once.",
+     "feedback": "That is what Moshi does when the user finishes a question. After a pause in mid-thought it waits."
+    },
+    {
+     "id": "alt-2",
+     "text": "Moshi stops talking.",
+     "feedback": "Moshi was not talking. It stays quiet and waits for the user to go on."
+    },
+    {
+     "id": "alt-3",
+     "text": "Moshi asks the user to say “over.”",
+     "feedback": "Nobody has to say “over.” Moshi waits because more speech usually follows a pause in mid-sentence."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-02767f1c771c88",
+   "image": "assets/slides/lecture21/013.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-learned-timing-bbb987547b",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "learned timing",
+   "concept": "learned-timing",
+   "prompt": "Where does Moshi’s sense of when to speak come from?",
+   "wordings": {
+    "original": "Where does Moshi’s sense of when to speak come from?",
+    "college": "Where does Moshi’s sense of when to speak come from?",
+    "simple": "How does Moshi know when to wait, answer or stop?"
+   },
+   "answer": "**From the regularities of real conversations, which SGD found**. When the user pauses in mid-thought, Moshi stays quiet and waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, Moshi answers almost at once, and when the user cuts in, Moshi stops talking because that is what people do.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "From the regularities of real conversations, which SGD found.",
+     "feedback": "**From the regularities of real conversations, which SGD found**. When the user pauses in mid-thought, Moshi stays quiet and waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, Moshi answers almost at once, and when the user cuts in, Moshi stops talking because that is what people do."
+    },
+    {
+     "id": "alt-1",
+     "text": "From rules that the programmers wrote.",
+     "feedback": "Nobody wrote these rules. They are regularities of real conversations, and SGD found them."
+    },
+    {
+     "id": "alt-2",
+     "text": "From voice activity detection.",
+     "feedback": "Voice activity detection belongs to the relay. Moshi learned its timing from real conversations."
+    },
+    {
+     "id": "alt-3",
+     "text": "From a timer that waits a fixed number of seconds.",
+     "feedback": "There is no fixed timer. The timing is a regularity that SGD found in real conversations."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-bbb987547b8611",
+   "image": "assets/slides/lecture21/013.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-sound-alone-06be57d5f4",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "sound alone",
+   "concept": "sound-alone",
+   "prompt": "What happens to a model that learns from sound tokens alone?",
+   "wordings": {
+    "original": "What happens to a model that learns from sound tokens alone?",
+    "college": "What happens to a model that learns from sound tokens alone?",
+    "simple": "How does a model trained only on sound tokens talk?"
+   },
+   "answer": "**It talks smoothly, but what it says makes less sense**. As text, “how are you” is about 3 or 4 tokens. As sound, the same second is 100 tokens that also hold voice and room, so to learn that one word follows another the model must look across hundreds of sound tokens.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 14
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "It talks smoothly, but what it says makes less sense.",
+     "feedback": "**It talks smoothly, but what it says makes less sense**. As text, “how are you” is about 3 or 4 tokens. As sound, the same second is 100 tokens that also hold voice and room, so to learn that one word follows another the model must look across hundreds of sound tokens."
+    },
+    {
+     "id": "alt-1",
+     "text": "It makes good sense, but it talks in a broken way.",
+     "feedback": "It is the other way around. The talk is smooth, and the sense is weaker."
+    },
+    {
+     "id": "alt-2",
+     "text": "It cannot produce any sound.",
+     "feedback": "It does produce smooth talk. What suffers is the sense of the words."
+    },
+    {
+     "id": "alt-3",
+     "text": "It learns language faster than a text LLM.",
+     "feedback": "Sound tokens alone are a hard way to learn language, because the words are spread thinly over many tokens."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-06be57d5f412dc",
+   "image": "assets/slides/lecture21/014.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-inner-monologue-7f9e64014b",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "word first",
+   "concept": "inner-monologue",
+   "prompt": "Inside each tick, which comes first, the word or its sound?",
+   "wordings": {
+    "original": "Inside each tick, which comes first, the word or its sound?",
+    "college": "Inside each tick, which comes first, the word or its sound?",
+    "simple": "In what order does Moshi produce a word and its sound inside one tick?"
+   },
+   "answer": "**The word comes first, then its sound**. Each word is written at the tick where Moshi begins to say it. Between words there is nothing new to write, so the stream is filled with **padding** (a token that stands for nothing new), and about 65 percent of the stream is padding.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "The word comes first, then its sound.",
+     "feedback": "**The word comes first, then its sound**. Each word is written at the tick where Moshi begins to say it. Between words there is nothing new to write, so the stream is filled with **padding** (a token that stands for nothing new), and about 65 percent of the stream is padding."
+    },
+    {
+     "id": "alt-1",
+     "text": "The sound comes first, then the word.",
+     "feedback": "Moshi settles the word first. The sound of the word follows."
+    },
+    {
+     "id": "alt-2",
+     "text": "They come at exactly the same moment, with no order.",
+     "feedback": "There is an order inside the tick. The word comes first, then its sound."
+    },
+    {
+     "id": "alt-3",
+     "text": "Only the sound is produced, and no word is written.",
+     "feedback": "Moshi writes each of its own words at the tick where it begins to say it."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-7f9e64014b3e13",
+   "image": "assets/slides/lecture21/015.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-inner-monologue-0920704d34",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "whose words",
+   "concept": "inner-monologue",
+   "prompt": "In the inner monologue, whose words are written as text?",
+   "wordings": {
+    "original": "In the inner monologue, whose words are written as text?",
+    "college": "In the inner monologue, whose words are written as text?",
+    "simple": "Which voice has a text row in the inner monologue?"
+   },
+   "answer": "**Only Moshi’s own words**. Each word is written at the tick where Moshi begins to say it. Between words there is nothing new to write, so the stream is filled with **padding** (a token that stands for nothing new), and about 65 percent of the stream is padding.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Only Moshi’s own words.",
+     "feedback": "**Only Moshi’s own words**. Each word is written at the tick where Moshi begins to say it. Between words there is nothing new to write, so the stream is filled with **padding** (a token that stands for nothing new), and about 65 percent of the stream is padding."
+    },
+    {
+     "id": "alt-1",
+     "text": "Only the user’s words.",
+     "feedback": "The user’s speech stays as sound. Only Moshi’s own words are written."
+    },
+    {
+     "id": "alt-2",
+     "text": "The words of both voices.",
+     "feedback": "There is one text row, and it holds Moshi’s words. The user’s speech stays as sound."
+    },
+    {
+     "id": "alt-3",
+     "text": "Nobody’s words.",
+     "feedback": "Moshi writes its own words as it speaks them."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-0920704d342c3b",
+   "image": "assets/slides/lecture21/015.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-training-steps-56ec3c2626",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "learning overlap",
+   "concept": "training-steps",
+   "prompt": "Which training step teaches Moshi overlap?",
+   "wordings": {
+    "original": "Which training step teaches Moshi overlap?",
+    "college": "Which training step teaches Moshi overlap?",
+    "simple": "At which of the four training steps does Moshi learn overlap?"
+   },
+   "answer": "**Step 3, with audio separated by speaker and 2,000 hours of phone calls with each side on its own channel**. First Helium, a text LLM with 7 billion weights, learns language from text only, and it becomes the large transformer. Then 7 million hours of audio as a single stream teach the model to speak and to line words up with sound.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "Step 3, with audio separated by speaker and 2,000 hours of phone calls with each side on its own channel.",
+     "feedback": "**Step 3, with audio separated by speaker and 2,000 hours of phone calls with each side on its own channel**. First Helium, a text LLM with 7 billion weights, learns language from text only, and it becomes the large transformer. Then 7 million hours of audio as a single stream teach the model to speak and to line words up with sound."
+    },
+    {
+     "id": "alt-1",
+     "text": "Step 1, with text only.",
+     "feedback": "Step 1 trains Helium, a text LLM. It learns language there, not overlap."
+    },
+    {
+     "id": "alt-2",
+     "text": "Step 2, with 7 million hours of audio as a single stream.",
+     "feedback": "A single stream has one row. Overlap needs two rows, which come in step 3."
+    },
+    {
+     "id": "alt-3",
+     "text": "Step 4, with scripted dialogues.",
+     "feedback": "Step 4 teaches Moshi to help, in one steady voice. Overlap is learned in step 3."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-56ec3c2626a9bf",
+   "image": "assets/slides/lecture21/016.webp"
+  },
+  {
+   "id": "modern-lecture21-mcq-ideas-became-d56661eb19",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "mcq",
+   "topic": "duplex",
+   "concept": "ideas-became",
+   "prompt": "Is duplex an extra feature added on top of Moshi?",
+   "wordings": {
+    "original": "Is duplex an extra feature added on top of Moshi?",
+    "college": "Is duplex an extra feature added on top of Moshi?",
+    "simple": "How does duplex arise in Moshi?"
+   },
+   "answer": "**No. It is what the sequence looks like when both voices are in it**. The sequence is a conversation of 17 tokens every 80 milliseconds, with both voices in it. The many neural networks are Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer, and SGD trains all of them step by step, always predicting what comes next.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "options": [
+    {
+     "id": "correct",
+     "text": "No. It is what the sequence looks like when both voices are in it.",
+     "feedback": "**No. It is what the sequence looks like when both voices are in it**. The sequence is a conversation of 17 tokens every 80 milliseconds, with both voices in it. The many neural networks are Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer, and SGD trains all of them step by step, always predicting what comes next."
+    },
+    {
+     "id": "alt-1",
+     "text": "Yes. A separate system for interruptions was added at the end.",
+     "feedback": "No separate system was added. Duplex follows from having both voices in the sequence."
+    },
+    {
+     "id": "alt-2",
+     "text": "Yes. It comes from voice activity detection.",
+     "feedback": "Voice activity detection belongs to the relay. Moshi has both voices in one sequence."
+    },
+    {
+     "id": "alt-3",
+     "text": "No. Moshi is half-duplex.",
+     "feedback": "Moshi listens and speaks at the same time. That comes from both voices being in the sequence."
+    }
+   ],
+   "correctOption": "correct",
+   "origin": "new slide-linked question",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "mcq-lecture21-d56661eb19e0bf",
+   "image": "assets/slides/lecture21/017.webp"
+  },
+  {
+   "id": "modern-lecture21-written-d5e30a23ca0f9e",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "three ideas",
+   "concept": "three-ideas",
+   "prompt": "Name the three ideas that a voice assistant is built from.",
+   "wordings": {
+    "original": "Name the three ideas that a voice assistant is built from.",
+    "college": "Name the three ideas that a voice assistant is built from.",
+    "simple": "Which three ideas about LLMs lie behind a voice assistant?"
+   },
+   "answer": "The first idea is that LLMs learn the regularity of sequences, which is what tends to come next given what has come so far. The second idea is that an LLM is many neural networks working together, and each one does a small part of the job. The third idea is that they are trained by SGD, which is a small correction repeated a very great number of times.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-d5e30a23ca0f9e"
+  },
+  {
+   "id": "modern-lecture21-written-e8f1cf942a0b25",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "two streams of sound",
+   "concept": "real-talk",
+   "prompt": "Why is a conversation described as two streams of sound running side by side?",
+   "wordings": {
+    "original": "Why is a conversation described as two streams of sound running side by side?",
+    "college": "Why is a conversation described as two streams of sound running side by side?",
+    "simple": "Why is real conversation not a tidy exchange of turns?"
+   },
+   "answer": "A conversation is two streams of sound because both people can make sound at the same time. Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts before Ana has finished. Between turns the gap is only about 0.2 seconds on average, and often there is no gap at all.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-e8f1cf942a0b25"
+  },
+  {
+   "id": "modern-lecture21-written-cca645c5c284de",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "half and full",
+   "concept": "duplex",
+   "prompt": "What is the similarity between half-duplex and full-duplex, and what is the difference?",
+   "wordings": {
+    "original": "What is the similarity between half-duplex and full-duplex, and what is the difference?",
+    "college": "What is the similarity between half-duplex and full-duplex, and what is the difference?",
+    "simple": "Compare a walkie-talkie line with a telephone line."
+   },
+   "answer": "The similarity is that both carry speech in two directions between two people. The difference is when each direction is open. In half-duplex only one direction is open at a time, so each person waits for the other to say “over,” as on a walkie-talkie. In full-duplex both directions are open all the time, as on a telephone.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 4
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-cca645c5c284de"
+  },
+  {
+   "id": "modern-lecture21-written-681c81be1746de",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "duplex conversation system",
+   "concept": "two-streams",
+   "prompt": "What is a Duplex Conversation System?",
+   "wordings": {
+    "original": "What is a Duplex Conversation System?",
+    "college": "What is a Duplex Conversation System?",
+    "simple": "Describe a duplex conversation system in your own words."
+   },
+   "answer": "A duplex conversation system is a system that listens and speaks at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says. This is because both directions are open all the time, as on a telephone, so nobody is handed the turn. There is never a moment when the system is not listening, and never a moment when it is not producing something, because silence is tokens too.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-681c81be1746de"
+  },
+  {
+   "id": "modern-lecture21-written-f2bd909dd65d3c",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "the relay",
+   "concept": "relay",
+   "prompt": "Describe the relay of four systems in the order they work.",
+   "wordings": {
+    "original": "Describe the relay of four systems in the order they work.",
+    "college": "Describe the relay of four systems in the order they work.",
+    "simple": "Explain, step by step, how the older voice assistant produces a reply."
+   },
+   "answer": "The relay is four separate systems that work one after another. First, voice activity detection decides whether the person has stopped talking. Next, speech recognition turns the speech into text. Then a text LLM writes a reply, and it is the only part that reasons. Last, speech synthesis turns the reply into speech. Each system waits for the one before it to finish.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-f2bd909dd65d3c"
+  },
+  {
+   "id": "modern-lecture21-written-a98b22d40d091c",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "three losses",
+   "concept": "relay-loss",
+   "prompt": "Name the three things the relay loses, and say why each one is lost.",
+   "wordings": {
+    "original": "Name the three things the relay loses, and say why each one is lost.",
+    "college": "Name the three things the relay loses, and say why each one is lost.",
+    "simple": "What does the relay lose, and what causes each loss?"
+   },
+   "answer": "The relay loses time, tone and overlap. It loses time because each system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. It loses tone because text carries the words only, so a sigh, a laugh or a worried voice is gone. It loses overlap because it needs clean turns, so it cannot say “mm-hm” and cannot be interrupted gracefully.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-a98b22d40d091c"
+  },
+  {
+   "id": "modern-lecture21-written-08bde6164045c9",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "clean turns",
+   "concept": "relay-loss",
+   "prompt": "Why can the relay not say “mm-hm” while a person is talking?",
+   "wordings": {
+    "original": "Why can the relay not say “mm-hm” while a person is talking?",
+    "college": "Why can the relay not say “mm-hm” while a person is talking?",
+    "simple": "Why does overlap not work in the relay?"
+   },
+   "answer": "The relay cannot say “mm-hm” because it needs clean turns. It has to know that the person has stopped talking before the next system can start. In real conversation both people can make sound at the same time, so the relay cannot do what people do.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-08bde6164045c9"
+  },
+  {
+   "id": "modern-lecture21-written-d965dcb93dffd3",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "relay and moshi",
+   "concept": "moshi-one-model",
+   "prompt": "What is the similarity between the relay and Moshi, and what is the difference?",
+   "wordings": {
+    "original": "What is the similarity between the relay and Moshi, and what is the difference?",
+    "college": "What is the similarity between the relay and Moshi, and what is the difference?",
+    "simple": "Compare the older voice assistant with Moshi."
+   },
+   "answer": "The similarity is that both take in a person’s speech and give speech back. The difference is how many systems do the work and what they pass along. The relay is four systems that wait for each other, and it turns the speech into text in the middle. Moshi is one model with sound in and sound out, and both happen all the time.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-d965dcb93dffd3"
+  },
+  {
+   "id": "modern-lecture21-written-fd9c571359afa6",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "difficulties of duplex",
+   "concept": "four-parts",
+   "prompt": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
+   "wordings": {
+    "original": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
+    "college": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
+    "simple": "What problems have to be solved to build an LLM that can hold a duplex conversation?"
+   },
+   "answer": "The first difficulty is that sound does not come as tokens. It is 24,000 numbers every second, so it has to be turned into tokens first. The second difficulty is listening and speaking at once, which needs two streams that both run all the time. The third difficulty is keeping the words sensible, because the words are spread thinly over many sound tokens. The fourth difficulty is being fast enough, because people answer in a fraction of a second.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-fd9c571359afa6"
+  },
+  {
+   "id": "modern-lecture21-written-d2be827ccbbbe0",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "four parts",
+   "concept": "four-parts",
+   "prompt": "Name the four parts of Moshi and the question each one answers.",
+   "wordings": {
+    "original": "Name the four parts of Moshi and the question each one answers.",
+    "college": "Name the four parts of Moshi and the question each one answers.",
+    "simple": "List Moshi’s four parts with the problem each one solves."
+   },
+   "answer": "The first part is Mimi, which answers how sound becomes tokens. The second part is the two streams, which answer how Moshi can listen and speak at once. The third part is the inner monologue, which answers how Moshi keeps its words sensible. The fourth part is the two LLMs, which answer how Moshi can be fast enough.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-d2be827ccbbbe0"
+  },
+  {
+   "id": "modern-lecture21-written-01a36d62ee4331",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "text and sound",
+   "concept": "sound-not-tokens",
+   "prompt": "What is the similarity between text and sound as input for an LLM, and what is the difference?",
+   "wordings": {
+    "original": "What is the similarity between text and sound as input for an LLM, and what is the difference?",
+    "college": "What is the similarity between text and sound as input for an LLM, and what is the difference?",
+    "simple": "Compare how text and sound arrive at an LLM."
+   },
+   "answer": "The similarity is that both are sequences that an LLM could learn the regularity of. The difference is the form they arrive in. Text is already symbols, and each symbol is taken from a fixed list. Sound is 24,000 numbers every second, with no list and no symbols. So sound has to be turned into tokens before an LLM can learn from it.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 9
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-01a36d62ee4331"
+  },
+  {
+   "id": "modern-lecture21-written-301c488074059e",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "how mimi works",
+   "concept": "mimi",
+   "prompt": "Describe how Mimi turns sound into tokens and back into sound.",
+   "wordings": {
+    "original": "Describe how Mimi turns sound into tokens and back into sound.",
+    "college": "Describe how Mimi turns sound into tokens and back into sound.",
+    "simple": "Explain what the encoder and the decoder in Mimi do."
+   },
+   "answer": "Mimi is two neural networks with a narrow gate between them. The encoder takes the sound in and turns it into tokens. Only tokens may pass through the gate. The decoder takes the tokens and turns them back into sound. Mimi cuts the sound into slices of 80 milliseconds, which makes 12.5 slices per second.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-301c488074059e"
+  },
+  {
+   "id": "modern-lecture21-written-9caf2dc333011e",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "what the tokens carry",
+   "concept": "mimi",
+   "prompt": "Why must the tokens in the middle of Mimi carry everything that matters about the sound?",
+   "wordings": {
+    "original": "Why must the tokens in the middle of Mimi carry everything that matters about the sound?",
+    "college": "Why must the tokens in the middle of Mimi carry everything that matters about the sound?",
+    "simple": "Why do Mimi’s tokens end up holding all that matters about the sound?"
+   },
+   "answer": "The tokens must carry everything that matters because of how Mimi is trained. SGD trains both networks so that what comes out sounds like what went in. Only tokens may pass from the encoder to the decoder. So the decoder can only rebuild the sound from what the tokens hold.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-9caf2dc333011e"
+  },
+  {
+   "id": "modern-lecture21-written-1f0b60a9da049b",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "one hundred tokens",
+   "concept": "hundred-tokens",
+   "prompt": "Why does one second of speech become 100 tokens?",
+   "wordings": {
+    "original": "Why does one second of speech become 100 tokens?",
+    "college": "Why does one second of speech become 100 tokens?",
+    "simple": "Where does the number 100 tokens per second come from?"
+   },
+   "answer": "One second of speech becomes 100 tokens because of how Mimi slices the sound. Each slice is 80 milliseconds, so there are 12.5 slices in one second. Each slice gives 8 tokens. So one second gives 12.5 times 8, which is 100 tokens.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-1f0b60a9da049b"
+  },
+  {
+   "id": "modern-lecture21-written-132d494fd3b2cf",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "listening and speaking at once",
+   "concept": "two-streams",
+   "prompt": "How can Moshi listen and speak at the same time?",
+   "wordings": {
+    "original": "How can Moshi listen and speak at the same time?",
+    "college": "How can Moshi listen and speak at the same time?",
+    "simple": "What lets Moshi hear the user while it is talking?"
+   },
+   "answer": "Moshi can listen and speak at the same time because it keeps two streams on one clock. One stream is what Moshi hears, and the other stream is what Moshi says. The clock ticks every 80 milliseconds, and both streams move forward together at every tick. Both streams run all the time, so nobody is handed the turn.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-132d494fd3b2cf"
+  },
+  {
+   "id": "modern-lecture21-written-dce7dcaa548d15",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "silence is tokens",
+   "concept": "two-streams",
+   "prompt": "What does it mean that silence is tokens too?",
+   "wordings": {
+    "original": "What does it mean that silence is tokens too?",
+    "college": "What does it mean that silence is tokens too?",
+    "simple": "How is silence handled in Moshi’s streams?"
+   },
+   "answer": "It means that a quiet moment is still written into the sequence. When someone is quiet, the stream does not stop, because quiet has its own tokens. So silence is not a gap in the sequence. This is why Moshi is always listening and always producing something, even when what it produces is silence.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-dce7dcaa548d15"
+  },
+  {
+   "id": "modern-lecture21-written-72332b94b51587",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "three situations",
+   "concept": "learned-timing",
+   "prompt": "Describe what Moshi does when the user pauses in mid-thought, finishes a question, and cuts in.",
+   "wordings": {
+    "original": "Describe what Moshi does when the user pauses in mid-thought, finishes a question, and cuts in.",
+    "college": "Describe what Moshi does when the user pauses in mid-thought, finishes a question, and cuts in.",
+    "simple": "How does Moshi respond in each of the three timing situations?"
+   },
+   "answer": "When the user pauses in mid-thought, Moshi stays quiet and waits. When the user finishes a question, Moshi answers almost at once. When the user cuts in while Moshi is talking, Moshi stops talking. Nobody wrote these rules. They are regularities of real conversations, and SGD found them.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-72332b94b51587"
+  },
+  {
+   "id": "modern-lecture21-written-ff26f88505d74e",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "waiting after a pause",
+   "concept": "learned-timing",
+   "prompt": "Why does Moshi wait when the user pauses in the middle of a sentence?",
+   "wordings": {
+    "original": "Why does Moshi wait when the user pauses in the middle of a sentence?",
+    "college": "Why does Moshi wait when the user pauses in the middle of a sentence?",
+    "simple": "What makes Moshi stay quiet after a short pause in mid-sentence?"
+   },
+   "answer": "Moshi waits because of a regularity in real conversations. A short pause in the middle of a sentence is usually followed by more speech from the same person. Moshi learned this from sequences with two streams, so it stays quiet. A relay system would jump in at the pause.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-ff26f88505d74e"
+  },
+  {
+   "id": "modern-lecture21-written-49bd2a35960ee0",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "sound tokens alone",
+   "concept": "sound-alone",
+   "prompt": "Why are sound tokens alone a hard way to learn language?",
+   "wordings": {
+    "original": "Why are sound tokens alone a hard way to learn language?",
+    "college": "Why are sound tokens alone a hard way to learn language?",
+    "simple": "Why does learning from sound tokens alone give weaker language?"
+   },
+   "answer": "Sound tokens alone are a hard way to learn language because the words are spread thinly over many sound tokens. One second of talk is about 3 or 4 tokens as text, and the same second is 100 tokens as sound. So to learn that one word follows another, the model has to look across hundreds of sound tokens. A model that learns from sound alone talks smoothly, but what it says makes less sense.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 14
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-49bd2a35960ee0"
+  },
+  {
+   "id": "modern-lecture21-written-9680b9eccdf2a7",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "inner monologue",
+   "concept": "inner-monologue",
+   "prompt": "What is the inner monologue, and how does it keep Moshi’s words sensible?",
+   "wordings": {
+    "original": "What is the inner monologue, and how does it keep Moshi’s words sensible?",
+    "college": "What is the inner monologue, and how does it keep Moshi’s words sensible?",
+    "simple": "Explain how writing its words helps Moshi say sensible things."
+   },
+   "answer": "The inner monologue is a text row in which Moshi writes its own words as it speaks them. Each word is written at the tick where Moshi begins to say it. Inside each tick the word comes first, and then its sound. So the choice of words is made in text, where LLMs already handle words very well, and the sound follows.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-9680b9eccdf2a7"
+  },
+  {
+   "id": "modern-lecture21-written-c881b009e9c13e",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "padding",
+   "concept": "inner-monologue",
+   "prompt": "In the row of Moshi’s words, what are the dots, and why is most of the row dots?",
+   "wordings": {
+    "original": "In the row of Moshi’s words, what are the dots, and why is most of the row dots?",
+    "college": "In the row of Moshi’s words, what are the dots, and why is most of the row dots?",
+    "simple": "What is padding in the inner monologue?"
+   },
+   "answer": "The dots are padding, which means there is nothing new to write at that tick. A word is written only at the tick where Moshi begins to say it. Between words there is nothing new to write, so those ticks hold padding. About 65 percent of the row is padding.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-c881b009e9c13e"
+  },
+  {
+   "id": "modern-lecture21-written-209cd6ae4ef275",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "order of training",
+   "concept": "training-steps",
+   "prompt": "These are the four training steps, out of order. (a) Audio separated by speaker, then phone calls with each side on its own channel. (b) Text only, with Helium. (c) Scripted dialogues spoken by a speech synthesizer. (d) A lot of speech as a single stream. Put them in the right order and say what is learned at each step.",
+   "wordings": {
+    "original": "These are the four training steps, out of order. (a) Audio separated by speaker, then phone calls with each side on its own channel. (b) Text only, with Helium. (c) Scripted dialogues spoken by a speech synthesizer. (d) A lot of speech as a single stream. Put them in the right order and say what is learned at each step.",
+    "college": "These are the four training steps, out of order. (a) Audio separated by speaker, then phone calls with each side on its own channel. (b) Text only, with Helium. (c) Scripted dialogues spoken by a speech synthesizer. (d) A lot of speech as a single stream. Put them in the right order and say what is learned at each step.",
+    "simple": "Put Moshi’s training steps in order and name what each one teaches. (a) Two speakers. (b) Text only. (c) An assistant. (d) A lot of speech."
+   },
+   "answer": "The right order is (b), (d), (a), (c). First, Helium, a text LLM, is trained on text only and learns language. Next, the model is trained on 7 million hours of audio as a single stream, and it learns to speak and to line words up with sound. Then it is trained on audio separated by speaker and on 2,000 hours of phone calls with each side on its own channel, and it learns overlap. Last, it is trained on over 20,000 hours of scripted dialogues, and it learns to help, in one steady voice.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-209cd6ae4ef275"
+  },
+  {
+   "id": "modern-lecture21-written-3811d54ecea5db",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "same job",
+   "concept": "training-steps",
+   "prompt": "What stays the same at every one of the four training steps?",
+   "wordings": {
+    "original": "What stays the same at every one of the four training steps?",
+    "college": "What stays the same at every one of the four training steps?",
+    "simple": "What do all four of Moshi’s training steps have in common?"
+   },
+   "answer": "The job stays the same at every step. The model predicts the next tokens, and SGD corrects it. Only the training data changes from step to step, from text, to speech, to two speakers, to scripted dialogues.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-3811d54ecea5db"
+  },
+  {
+   "id": "modern-lecture21-written-425046ca669b3a",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "what the ideas became",
+   "concept": "ideas-became",
+   "prompt": "What did each of the three ideas become in Moshi?",
+   "wordings": {
+    "original": "What did each of the three ideas become in Moshi?",
+    "college": "What did each of the three ideas become in Moshi?",
+    "simple": "Match each of the three ideas about LLMs to its form in Moshi."
+   },
+   "answer": "The idea that LLMs learn sequence regularity became a conversation as the sequence, with 17 tokens every 80 milliseconds and both voices in it. The idea of many neural networks became Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer. The idea of training by SGD became all of them trained step by step, always predicting what comes next.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-425046ca669b3a"
+  },
+  {
+   "id": "modern-lecture21-written-41229e8ed1fc8a",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "type": "written",
+   "topic": "not an extra feature",
+   "concept": "ideas-became",
+   "prompt": "Why is duplex not an extra feature added on top of Moshi?",
+   "wordings": {
+    "original": "Why is duplex not an extra feature added on top of Moshi?",
+    "college": "Why is duplex not an extra feature added on top of Moshi?",
+    "simple": "Why did listening and speaking at once not need a special mechanism?"
+   },
+   "answer": "Duplex is not an extra feature because it follows from the sequence itself. Both voices are put into the sequence, and the model learns the regularity of that sequence. So listening and speaking at the same time is what the sequence looks like when both voices are in it.",
+   "rubric": [],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "origin": "new slide-linked explanation",
+   "priority": 1.0,
+   "edition": "ling285-modern-1",
+   "bankKey": "written-lecture21-41229e8ed1fc8a"
   },
   {
    "id": "modern-lecture20-mcq-hidden-word-5caa744546",
@@ -6432,6 +9816,606 @@
    "priority": 1.0
   },
   {
+   "id": "modern-writing-3c0c83e5f8564721",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "three-ideas",
+   "prompt": "Name the three ideas that a voice assistant is built from.",
+   "answer": "The first idea is that LLMs learn the regularity of sequences, which is what tends to come next given what has come so far. The second idea is that an LLM is many neural networks working together, and each one does a small part of the job. The third idea is that they are trained by SGD, which is a small correction repeated a very great number of times.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    }
+   ],
+   "type": "written",
+   "topic": "three ideas",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Name the three ideas that a voice assistant is built from.",
+    "college": "Name the three ideas that a voice assistant is built from.",
+    "simple": "Which three ideas about LLMs lie behind a voice assistant?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-095fea6618bd4421",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "real-talk",
+   "prompt": "Why is a conversation described as two streams of sound running side by side?",
+   "answer": "A conversation is two streams of sound because both people can make sound at the same time. Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts before Ana has finished. Between turns the gap is only about 0.2 seconds on average, and often there is no gap at all.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    }
+   ],
+   "type": "written",
+   "topic": "two streams of sound",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Why is a conversation described as two streams of sound running side by side?",
+    "college": "Why is a conversation described as two streams of sound running side by side?",
+    "simple": "Why is real conversation not a tidy exchange of turns?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-294f186968b56c21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "duplex",
+   "prompt": "What is the similarity between half-duplex and full-duplex, and what is the difference?",
+   "answer": "The similarity is that both carry speech in two directions between two people. The difference is when each direction is open. In half-duplex only one direction is open at a time, so each person waits for the other to say “over,” as on a walkie-talkie. In full-duplex both directions are open all the time, as on a telephone.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 4
+    }
+   ],
+   "type": "written",
+   "topic": "half and full",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "What is the similarity between half-duplex and full-duplex, and what is the difference?",
+    "college": "What is the similarity between half-duplex and full-duplex, and what is the difference?",
+    "simple": "Compare a walkie-talkie line with a telephone line."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-f129746410e8e721",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "two-streams",
+   "prompt": "What is a Duplex Conversation System?",
+   "answer": "A duplex conversation system is a system that listens and speaks at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says. This is because both directions are open all the time, as on a telephone, so nobody is handed the turn. There is never a moment when the system is not listening, and never a moment when it is not producing something, because silence is tokens too.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "type": "written",
+   "topic": "duplex conversation system",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "What is a Duplex Conversation System?",
+    "college": "What is a Duplex Conversation System?",
+    "simple": "Describe a duplex conversation system in your own words."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-e4c8c913276c2121",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "relay",
+   "prompt": "Describe the relay of four systems in the order they work.",
+   "answer": "The relay is four separate systems that work one after another. First, voice activity detection decides whether the person has stopped talking. Next, speech recognition turns the speech into text. Then a text LLM writes a reply, and it is the only part that reasons. Last, speech synthesis turns the reply into speech. Each system waits for the one before it to finish.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    }
+   ],
+   "type": "written",
+   "topic": "the relay",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Describe the relay of four systems in the order they work.",
+    "college": "Describe the relay of four systems in the order they work.",
+    "simple": "Explain, step by step, how the older voice assistant produces a reply."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-18f01a945ae48a21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "relay-loss",
+   "prompt": "Name the three things the relay loses, and say why each one is lost.",
+   "answer": "The relay loses time, tone and overlap. It loses time because each system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. It loses tone because text carries the words only, so a sigh, a laugh or a worried voice is gone. It loses overlap because it needs clean turns, so it cannot say “mm-hm” and cannot be interrupted gracefully.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "type": "written",
+   "topic": "three losses",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Name the three things the relay loses, and say why each one is lost.",
+    "college": "Name the three things the relay loses, and say why each one is lost.",
+    "simple": "What does the relay lose, and what causes each loss?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-27cb0baf772d4e21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "relay-loss",
+   "prompt": "Why can the relay not say “mm-hm” while a person is talking?",
+   "answer": "The relay cannot say “mm-hm” because it needs clean turns. It has to know that the person has stopped talking before the next system can start. In real conversation both people can make sound at the same time, so the relay cannot do what people do.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "type": "written",
+   "topic": "clean turns",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Why can the relay not say “mm-hm” while a person is talking?",
+    "college": "Why can the relay not say “mm-hm” while a person is talking?",
+    "simple": "Why does overlap not work in the relay?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-d4a76db5f241c521",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "moshi-one-model",
+   "prompt": "What is the similarity between the relay and Moshi, and what is the difference?",
+   "answer": "The similarity is that both take in a person’s speech and give speech back. The difference is how many systems do the work and what they pass along. The relay is four systems that wait for each other, and it turns the speech into text in the middle. Moshi is one model with sound in and sound out, and both happen all the time.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ],
+   "type": "written",
+   "topic": "relay and moshi",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "What is the similarity between the relay and Moshi, and what is the difference?",
+    "college": "What is the similarity between the relay and Moshi, and what is the difference?",
+    "simple": "Compare the older voice assistant with Moshi."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-c54f24b4c4e45121",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "four-parts",
+   "prompt": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
+   "answer": "The first difficulty is that sound does not come as tokens. It is 24,000 numbers every second, so it has to be turned into tokens first. The second difficulty is listening and speaking at once, which needs two streams that both run all the time. The third difficulty is keeping the words sensible, because the words are spread thinly over many sound tokens. The fourth difficulty is being fast enough, because people answer in a fraction of a second.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ],
+   "type": "written",
+   "topic": "difficulties of duplex",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
+    "college": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
+    "simple": "What problems have to be solved to build an LLM that can hold a duplex conversation?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-3aa19ecb82d29421",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "four-parts",
+   "prompt": "Name the four parts of Moshi and the question each one answers.",
+   "answer": "The first part is Mimi, which answers how sound becomes tokens. The second part is the two streams, which answer how Moshi can listen and speak at once. The third part is the inner monologue, which answers how Moshi keeps its words sensible. The fourth part is the two LLMs, which answer how Moshi can be fast enough.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ],
+   "type": "written",
+   "topic": "four parts",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Name the four parts of Moshi and the question each one answers.",
+    "college": "Name the four parts of Moshi and the question each one answers.",
+    "simple": "List Moshi’s four parts with the problem each one solves."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-b954995ec737db21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "sound-not-tokens",
+   "prompt": "What is the similarity between text and sound as input for an LLM, and what is the difference?",
+   "answer": "The similarity is that both are sequences that an LLM could learn the regularity of. The difference is the form they arrive in. Text is already symbols, and each symbol is taken from a fixed list. Sound is 24,000 numbers every second, with no list and no symbols. So sound has to be turned into tokens before an LLM can learn from it.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 9
+    }
+   ],
+   "type": "written",
+   "topic": "text and sound",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "What is the similarity between text and sound as input for an LLM, and what is the difference?",
+    "college": "What is the similarity between text and sound as input for an LLM, and what is the difference?",
+    "simple": "Compare how text and sound arrive at an LLM."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-f87925d48ee27b21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "mimi",
+   "prompt": "Describe how Mimi turns sound into tokens and back into sound.",
+   "answer": "Mimi is two neural networks with a narrow gate between them. The encoder takes the sound in and turns it into tokens. Only tokens may pass through the gate. The decoder takes the tokens and turns them back into sound. Mimi cuts the sound into slices of 80 milliseconds, which makes 12.5 slices per second.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "type": "written",
+   "topic": "how mimi works",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Describe how Mimi turns sound into tokens and back into sound.",
+    "college": "Describe how Mimi turns sound into tokens and back into sound.",
+    "simple": "Explain what the encoder and the decoder in Mimi do."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-a2980458c337d521",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "mimi",
+   "prompt": "Why must the tokens in the middle of Mimi carry everything that matters about the sound?",
+   "answer": "The tokens must carry everything that matters because of how Mimi is trained. SGD trains both networks so that what comes out sounds like what went in. Only tokens may pass from the encoder to the decoder. So the decoder can only rebuild the sound from what the tokens hold.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "type": "written",
+   "topic": "what the tokens carry",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Why must the tokens in the middle of Mimi carry everything that matters about the sound?",
+    "college": "Why must the tokens in the middle of Mimi carry everything that matters about the sound?",
+    "simple": "Why do Mimi’s tokens end up holding all that matters about the sound?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-27bfd91812ca7c21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "hundred-tokens",
+   "prompt": "Why does one second of speech become 100 tokens?",
+   "answer": "One second of speech becomes 100 tokens because of how Mimi slices the sound. Each slice is 80 milliseconds, so there are 12.5 slices in one second. Each slice gives 8 tokens. So one second gives 12.5 times 8, which is 100 tokens.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ],
+   "type": "written",
+   "topic": "one hundred tokens",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Why does one second of speech become 100 tokens?",
+    "college": "Why does one second of speech become 100 tokens?",
+    "simple": "Where does the number 100 tokens per second come from?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-008e7bd657e72421",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "two-streams",
+   "prompt": "How can Moshi listen and speak at the same time?",
+   "answer": "Moshi can listen and speak at the same time because it keeps two streams on one clock. One stream is what Moshi hears, and the other stream is what Moshi says. The clock ticks every 80 milliseconds, and both streams move forward together at every tick. Both streams run all the time, so nobody is handed the turn.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "type": "written",
+   "topic": "listening and speaking at once",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "How can Moshi listen and speak at the same time?",
+    "college": "How can Moshi listen and speak at the same time?",
+    "simple": "What lets Moshi hear the user while it is talking?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-21dcdecf1e54e421",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "two-streams",
+   "prompt": "What does it mean that silence is tokens too?",
+   "answer": "It means that a quiet moment is still written into the sequence. When someone is quiet, the stream does not stop, because quiet has its own tokens. So silence is not a gap in the sequence. This is why Moshi is always listening and always producing something, even when what it produces is silence.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "type": "written",
+   "topic": "silence is tokens",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "What does it mean that silence is tokens too?",
+    "college": "What does it mean that silence is tokens too?",
+    "simple": "How is silence handled in Moshi’s streams?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-67213c0975eb8b21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "learned-timing",
+   "prompt": "Describe what Moshi does when the user pauses in mid-thought, finishes a question, and cuts in.",
+   "answer": "When the user pauses in mid-thought, Moshi stays quiet and waits. When the user finishes a question, Moshi answers almost at once. When the user cuts in while Moshi is talking, Moshi stops talking. Nobody wrote these rules. They are regularities of real conversations, and SGD found them.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "type": "written",
+   "topic": "three situations",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Describe what Moshi does when the user pauses in mid-thought, finishes a question, and cuts in.",
+    "college": "Describe what Moshi does when the user pauses in mid-thought, finishes a question, and cuts in.",
+    "simple": "How does Moshi respond in each of the three timing situations?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-be2b449212b62b21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "learned-timing",
+   "prompt": "Why does Moshi wait when the user pauses in the middle of a sentence?",
+   "answer": "Moshi waits because of a regularity in real conversations. A short pause in the middle of a sentence is usually followed by more speech from the same person. Moshi learned this from sequences with two streams, so it stays quiet. A relay system would jump in at the pause.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "type": "written",
+   "topic": "waiting after a pause",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Why does Moshi wait when the user pauses in the middle of a sentence?",
+    "college": "Why does Moshi wait when the user pauses in the middle of a sentence?",
+    "simple": "What makes Moshi stay quiet after a short pause in mid-sentence?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-fae17cefb1c3d721",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "sound-alone",
+   "prompt": "Why are sound tokens alone a hard way to learn language?",
+   "answer": "Sound tokens alone are a hard way to learn language because the words are spread thinly over many sound tokens. One second of talk is about 3 or 4 tokens as text, and the same second is 100 tokens as sound. So to learn that one word follows another, the model has to look across hundreds of sound tokens. A model that learns from sound alone talks smoothly, but what it says makes less sense.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 14
+    }
+   ],
+   "type": "written",
+   "topic": "sound tokens alone",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Why are sound tokens alone a hard way to learn language?",
+    "college": "Why are sound tokens alone a hard way to learn language?",
+    "simple": "Why does learning from sound tokens alone give weaker language?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-52f71e3d32239821",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "inner-monologue",
+   "prompt": "What is the inner monologue, and how does it keep Moshi’s words sensible?",
+   "answer": "The inner monologue is a text row in which Moshi writes its own words as it speaks them. Each word is written at the tick where Moshi begins to say it. Inside each tick the word comes first, and then its sound. So the choice of words is made in text, where LLMs already handle words very well, and the sound follows.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "type": "written",
+   "topic": "inner monologue",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "What is the inner monologue, and how does it keep Moshi’s words sensible?",
+    "college": "What is the inner monologue, and how does it keep Moshi’s words sensible?",
+    "simple": "Explain how writing its words helps Moshi say sensible things."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-50eb757666966d21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "inner-monologue",
+   "prompt": "In the row of Moshi’s words, what are the dots, and why is most of the row dots?",
+   "answer": "The dots are padding, which means there is nothing new to write at that tick. A word is written only at the tick where Moshi begins to say it. Between words there is nothing new to write, so those ticks hold padding. About 65 percent of the row is padding.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "type": "written",
+   "topic": "padding",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "In the row of Moshi’s words, what are the dots, and why is most of the row dots?",
+    "college": "In the row of Moshi’s words, what are the dots, and why is most of the row dots?",
+    "simple": "What is padding in the inner monologue?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-406a6297081fab21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "training-steps",
+   "prompt": "These are the four training steps, out of order. (a) Audio separated by speaker, then phone calls with each side on its own channel. (b) Text only, with Helium. (c) Scripted dialogues spoken by a speech synthesizer. (d) A lot of speech as a single stream. Put them in the right order and say what is learned at each step.",
+   "answer": "The right order is (b), (d), (a), (c). First, Helium, a text LLM, is trained on text only and learns language. Next, the model is trained on 7 million hours of audio as a single stream, and it learns to speak and to line words up with sound. Then it is trained on audio separated by speaker and on 2,000 hours of phone calls with each side on its own channel, and it learns overlap. Last, it is trained on over 20,000 hours of scripted dialogues, and it learns to help, in one steady voice.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ],
+   "type": "written",
+   "topic": "order of training",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "These are the four training steps, out of order. (a) Audio separated by speaker, then phone calls with each side on its own channel. (b) Text only, with Helium. (c) Scripted dialogues spoken by a speech synthesizer. (d) A lot of speech as a single stream. Put them in the right order and say what is learned at each step.",
+    "college": "These are the four training steps, out of order. (a) Audio separated by speaker, then phone calls with each side on its own channel. (b) Text only, with Helium. (c) Scripted dialogues spoken by a speech synthesizer. (d) A lot of speech as a single stream. Put them in the right order and say what is learned at each step.",
+    "simple": "Put Moshi’s training steps in order and name what each one teaches. (a) Two speakers. (b) Text only. (c) An assistant. (d) A lot of speech."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-792081d106e4fa21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "training-steps",
+   "prompt": "What stays the same at every one of the four training steps?",
+   "answer": "The job stays the same at every step. The model predicts the next tokens, and SGD corrects it. Only the training data changes from step to step, from text, to speech, to two speakers, to scripted dialogues.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ],
+   "type": "written",
+   "topic": "same job",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "What stays the same at every one of the four training steps?",
+    "college": "What stays the same at every one of the four training steps?",
+    "simple": "What do all four of Moshi’s training steps have in common?"
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-14290ffb8bd4c821",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "ideas-became",
+   "prompt": "What did each of the three ideas become in Moshi?",
+   "answer": "The idea that LLMs learn sequence regularity became a conversation as the sequence, with 17 tokens every 80 milliseconds and both voices in it. The idea of many neural networks became Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer. The idea of training by SGD became all of them trained step by step, always predicting what comes next.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "type": "written",
+   "topic": "what the ideas became",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "What did each of the three ideas become in Moshi?",
+    "college": "What did each of the three ideas become in Moshi?",
+    "simple": "Match each of the three ideas about LLMs to its form in Moshi."
+   },
+   "priority": 1.0
+  },
+  {
+   "id": "modern-writing-b1677af5a7f48b21",
+   "lectureId": "lecture21",
+   "moduleId": "module3",
+   "concept": "ideas-became",
+   "prompt": "Why is duplex not an extra feature added on top of Moshi?",
+   "answer": "Duplex is not an extra feature because it follows from the sequence itself. Both voices are put into the sequence, and the model learns the regularity of that sequence. So listening and speaking at the same time is what the sequence looks like when both voices are in it.",
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "type": "written",
+   "topic": "not an extra feature",
+   "kind": "Generated practice",
+   "image": "",
+   "wordings": {
+    "original": "Why is duplex not an extra feature added on top of Moshi?",
+    "college": "Why is duplex not an extra feature added on top of Moshi?",
+    "simple": "Why did listening and speaking at once not need a special mechanism?"
+   },
+   "priority": 1.0
+  },
+  {
    "id": "modern-writing-468c156134049120",
    "lectureId": "lecture20",
    "moduleId": "module3",
@@ -7034,19 +11018,21 @@
  ],
  "summaries": {
   "lecture19": "Explain how speech and images become rows of vectors, how clues cross from one sense to another, and how a hidden word, sound frame or image patch each trains the same model.",
+  "lecture21": "Explain what a duplex conversation system is, what the older relay of four systems loses, and how Moshi turns sound into tokens, listens and speaks on two streams, keeps its words sensible and is trained.",
   "lecture20": "Explain how speech and images become rows of vectors, how clues cross from one sense to another, and how a hidden word, sound frame or image patch each trains the same model."
  },
  "coverage": {
-  "sourcePages": 324,
+  "sourcePages": 342,
   "teachingPages": 236,
   "modulePages": {
    "module1": 155,
    "module2": 131,
-   "module3": 38
+   "module3": 56
   },
   "currentQuestions": 400,
   "distinctWritingPrompts": 244,
-  "sourceReview": "Existing full-page extraction and media inventories are retained. New exam-review pages and critical diagrams were inspected for this rewrite. Original animations remain available rather than being inferred solely from static previews."
+  "sourceReview": "Existing full-page extraction and media inventories are retained. New exam-review pages and critical diagrams were inspected for this rewrite. Original animations remain available rather than being inferred solely from static previews.",
+  "lecture20Counted": true
  }
 };
  const pack = window.LING285_MODERN;

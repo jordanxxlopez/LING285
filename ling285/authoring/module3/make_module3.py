@@ -16,6 +16,8 @@ Run: python3 ling285/authoring/module3/make_module3.py
 from pathlib import Path
 import json,sys
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
+sys.path.insert(0,str(HERE))
+from lecture21_topics import TOPICS21   # Lecture 21 (Moshi), written from its slides and speaker notes
 
 NEW='New on November 17';OLD='Kept for the final'
 P='Predicted'
@@ -191,17 +193,21 @@ def carried_topics():
     return out
 
 META={
- 'moduleId':'module3','title':'Module III','range':'Lectures 17 to 20',
+ 'moduleId':'module3','title':'Module III','range':'Lectures 17 to 21',
  'study':{'title':'Study this first · Module III',
-  'lead':'If you study only one page of Module III, study this one. It covers the LLM part of the course in order. Lectures 17 and 18 come first, because he said the LLM part is kept for the final. Lecture 19, the first lecture after Exam 2, comes next. Lecture 20 uses the same slides as Lecture 19, so each of those slides is taught once and names both lectures. Each topic has what to know, the slide beside the notes, and questions with their answers.',
-  'askLead':'Questions on Lectures 17 to 20 in the way he asks them, with answers. His own Lab 9 questions are marked. The questions marked Predicted are written from the slides. They are predictions, not confirmed exam questions.',
+  'lead':'If you study only one page of Module III, study this one. It covers the LLM part of the course in order. Lectures 17 and 18 come first, because he said the LLM part is kept for the final. Lecture 19, the first lecture after Exam 2, comes next. Lecture 20 uses the same slides as Lecture 19, so each of those slides is taught once and names both lectures. Lecture 21, on the voice assistant Moshi, comes last. Each topic has what to know, the slide beside the notes, and questions with their answers.',
+  'askLead':'Questions on Lectures 17 to 21 in the way he asks them, with answers. His own Lab 9 questions and his two Final Review questions on Lecture 21 are marked. The questions marked Predicted are written from the slides. They are predictions, not confirmed exam questions.',
   'focusLabel':'Module III focus (predicted questions, with answers)'},
  'scope':{'label':'On the final',
-  'covers':'Module III is the LLM part of the course. It holds Lectures 17 and 18, which also stay in Module II, and Lecture 19 from November 17, the first lecture after Exam 2. It also holds Lecture 20, which repeats the Lecture 19 slides. The final exam is cumulative, so Modules I and II come back too.',
+  'covers':'Module III is the LLM part of the course. It holds Lectures 17 and 18, which also stay in Module II, and Lecture 19 from November 17, the first lecture after Exam 2. It also holds Lecture 20, which repeats the Lecture 19 slides, and Lecture 21, on the voice assistant Moshi. The final exam is cumulative, so Modules I and II come back too.',
   'final':'',
-  'evidence':'On November 10 he said the review and homework questions go up to right before LLMs, and that the LLM part is kept for the final. That part is Lectures 17 and 18. Lecture 19 repeats seven Lecture 18 slides and then adds eleven new slides on training an LLM with words, sounds and images. Lecture 20 is the same deck with a new last line on its title slide, LLMs to Multimodal Systems. Every question on the new slides is marked Predicted. They are predictions, not confirmed exam questions.'},
+  'evidence':'On November 10 he said the review and homework questions go up to right before LLMs, and that the LLM part is kept for the final. That part is Lectures 17 and 18. Lecture 19 repeats seven Lecture 18 slides and then adds eleven new slides on training an LLM with words, sounds and images. Lecture 20 is the same deck with a new last line on its title slide, LLMs to Multimodal Systems. Lecture 21 has sixteen new slides on Moshi, a voice assistant that listens and speaks at the same time. His Final Review sheet asks two questions on Lecture 21, which are what a duplex conversation system is and what makes one difficult to build. Every other question on the new slides is marked Predicted. They are predictions, not confirmed exam questions.'},
  'flags':[
   'Lecture 20 has the same slides as Lecture 19. Only its title slide differs, and that slide still says Lecture 19. The notes for those slides are shown once and name both lectures. Lecture 20 has its own quiz of 50 questions, which are different from the Lecture 19 questions.',
+  'The notes for Lecture 21 are written from the slides and their speaker notes. There is no class transcript for it. His Final Review gives no answers, so the answers to his two questions here are written from the slides.',
+  'The Lecture 21 slides name the fourth part of Moshi in two ways, Two LLMs and Two transformers, and name the Temporal Transformer and the Depth Transformer. No slide explains what they do, so these notes do not explain it either.',
+  'One Lecture 21 slide says the conversation is 17 tokens every 80 milliseconds and does not break that number down. These notes repeat it as given.',
+  'The last Lecture 21 slide holds only a web link to a voice demo. It is kept in the lecture and has no notes.',
   'The notes for Lectures 17 and 18 are the same notes as on the Module II study page, shown here again and not rewritten.',
   'On November 17 he said the final exam is cumulative, with material from all three exams, and that at least half of it will be the new LLM material. He called the basic structure of an LLM, which is heads and layers, exam questions.',
   'He also said that agentic systems are not being covered in this course, although he described how they work. They are kept here because the slides teach them.',
@@ -211,10 +217,10 @@ META={
   'The slides call the visual input the picture. These notes say image and image patch.',
   'The last slide lists a schedule that protects what was already learned, and it does not explain the schedule. These notes repeat the item and add nothing from outside the slides.'],
  'versions':[
-  {'key':'module3-v1','label':'Module III · Study this first (Lectures 17–20, notes with the slides beside them)','overlay':False,'notes':True},
-  {'key':'module3-v2','label':'Module III · Study this first (Lectures 17–20, with a My notes box under each block)','overlay':True,'notes':True},
-  {'key':'module3-v3','label':'Module III · Study this first · v2 (Lectures 17–20, with the Nov 17 class added)','overlay':True,'notes':True,'add':'class_nov17.json'}],
- 'bytopic':{'title':'Notes by topic · Lectures 17–20','lead':'Each topic brings together every slide that teaches it, from Lectures 17, 18, 19 and 20, said once. Read the notes with their slide beside them, then answer the questions.'},
+  {'key':'module3-v1','label':'Module III · Study this first (Lectures 17–21, notes with the slides beside them)','overlay':False,'notes':True},
+  {'key':'module3-v2','label':'Module III · Study this first (Lectures 17–21, with a My notes box under each block)','overlay':True,'notes':True},
+  {'key':'module3-v3','label':'Module III · Study this first · v2 (Lectures 17–21, with the Nov 17 class added)','overlay':True,'notes':True,'add':'class_nov17.json'}],
+ 'bytopic':{'title':'Notes by topic · Lectures 17–21','lead':'Each topic brings together every slide that teaches it, from Lectures 17 to 21, said once. Read the notes with their slide beside them, then answer the questions.'},
 }
 
 CLASS_BLOCKS={  # topic -> [(Lecture 19 page, block number in lecture19_transcript.NOTES[page])]
@@ -257,7 +263,13 @@ if __name__=='__main__':
     carried=carried_topics()
     for t in TOPICS:
         for b in t['blocks']:b['ref']=with_lecture20(b['ref'])
-    new_items=[];his_items=[];old_items=[]
+    new_items=[];his_items=[];old_items=[];final_items=[];moshi_items=[]
+    for t in TOPICS21:
+        ids=[]
+        for x in t['questions']:
+            if x['source']=='Final Review':final_items.append(dict(number=x['number'],question=x['q'],answer=x['a']));ids.append(f"final-{x['number']}")
+            else:moshi_items.append(dict(number=len(moshi_items)+1,question=x['q'],answer=x['a']));ids.append(f'moshi-{len(moshi_items)}')
+        t['questions']=ids
     for topics in (carried,TOPICS):
         for t in topics:
             ids=[]
@@ -267,12 +279,14 @@ if __name__=='__main__':
                 bucket.append(dict(number=len(bucket)+1,question=x['q'],answer=x['a'],**({'img':x['img'],'alt':x.get('alt','')} if x.get('img') else {})));ids.append(f'{prefix}-{len(bucket)}')
             t['questions']=ids
     exam={'review':{'title':'Final exam review guide · Module III',
-      'lead':'Every question on Lectures 17 to 20 with its answer, written in plain steps, the answer first and then the reason.',
-      'note':'His Final Review sheet from December 2 is not in this guide yet. The questions on the new Lecture 19 slides, which Lecture 20 repeats, are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.',
+      'lead':'Every question on Lectures 17 to 21 with its answer, written in plain steps, the answer first and then the reason.',
+      'note':'Questions 27 and 28 of his Final Review sheet are on Lecture 21 and are in this guide, with answers written from the slides. The rest of that sheet is on other material and is not in this guide yet. The questions on the new Lecture 19 slides, which Lecture 20 repeats, are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.',
       'sets':[
        {'id':'his','title':f'Lectures 17 and 18 · {len(his_items)} of his questions','about':'His Lab 9 questions and the heads question he said is on the exam. On November 10 he said the LLM part is kept for the final.','prefix':'His question','items':his_items},
        {'id':'kept','title':f'Lectures 17 and 18 · {len(old_items)} predicted questions','about':'Predicted questions from the Module II study page for Lectures 17 and 18.','prefix':'Predicted (Lectures 17–18)','items':old_items},
-       {'id':'new','title':f'Lectures 19 and 20 · new slides · {len(new_items)} predicted questions','about':'Written from pages 9 to 19 of Lectures 19 and 20 in the way he asks questions. These are predictions, not confirmed exam questions.','prefix':'Predicted (Lectures 19–20)','items':new_items}]}}
+       {'id':'new','title':f'Lectures 19 and 20 · new slides · {len(new_items)} predicted questions','about':'Written from pages 9 to 19 of Lectures 19 and 20 in the way he asks questions. These are predictions, not confirmed exam questions.','prefix':'Predicted (Lectures 19–20)','items':new_items},
+       {'id':'final','title':f'Lecture 21 · {len(final_items)} of his Final Review questions','about':'Questions 27 and 28 of his Final Review sheet, in his wording. He gives his own answers in class on December 3. The answers here are written from the Lecture 21 slides.','prefix':'Final Review','items':final_items},
+       {'id':'moshi','title':f'Lecture 21 · {len(moshi_items)} predicted questions','about':'Written from the Lecture 21 slides in the way he asks questions. These are predictions, not confirmed exam questions.','prefix':'Predicted (Lecture 21)','items':moshi_items}]}}
     dump=lambda name,value:(HERE/name).write_text(json.dumps(value,ensure_ascii=False,indent=1)+'\n')
-    dump('topics_1.json',carried);dump('topics_2.json',TOPICS);dump('class_nov17.json',class_additions());dump('exam.json',exam);dump('meta.json',META)
-    print('Module III inputs written:',len(TOPICS),'new topics,',len(carried),'repeated topics,',len(new_items),'+',len(his_items),'+',len(old_items),'questions')
+    dump('topics_1.json',carried);dump('topics_2.json',TOPICS);dump('topics_3.json',TOPICS21);dump('class_nov17.json',class_additions());dump('exam.json',exam);dump('meta.json',META)
+    print('Module III inputs written:',len(TOPICS21),'Lecture 21 topics,',len(TOPICS),'new topics,',len(carried),'repeated topics,',len(new_items),'+',len(his_items),'+',len(old_items),'questions')

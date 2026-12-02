@@ -337,6 +337,313 @@
     }
    ]
   },
+  "lecture21": {
+   "title": "Moshi, a Voice Assistant",
+   "sections": [
+    {
+     "id": "lecture21-p001",
+     "page": 1,
+     "title": "Moshi, a voice assistant",
+     "kind": "title",
+     "teaching": []
+    },
+    {
+     "id": "lecture21-p002",
+     "page": 2,
+     "title": "Three ideas behind a voice assistant",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Three familiar ideas are enough to build a voice assistant**. An LLM learns what tends to come next, it is many neural networks working together, and SGD trains it by small repeated corrections.",
+       "children": [
+        "Learning the regularity of a sequence is learning what tends to come next, given what has come so far. Each neural network does a small part of the job, and SGD makes a small correction to the weights a very great number of times."
+       ]
+      },
+      {
+       "text": "A voice assistant is a group of LLMs put together to converse with humans. The three ideas stay the same, and the only new thing is the kind of sequence.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p003",
+     "page": 3,
+     "title": "How people really talk",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Real conversation is two streams of sound, side by side**. Ben says “mm-hm” inside Ana’s turn and starts before she has finished, and the gap between turns is only about 0.2 seconds on average.",
+       "children": [
+        "Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts one of his turns before Ana has finished, and between turns the gap is only about 0.2 seconds on average and often there is no gap at all."
+       ]
+      },
+      {
+       "text": "A conversation is therefore two streams of sound running side by side. A **stream** is one continuous run of sound over time, and each person has one.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p004",
+     "page": 4,
+     "title": "Half-duplex and full-duplex",
+     "kind": "comparison",
+     "teaching": [
+      {
+       "text": "**Half-duplex opens one direction at a time, and full-duplex opens both all the time**. The walkie-talkie makes each person wait for “over,” while the telephone lets both talk and hear at once.",
+       "children": [
+        "A walkie-talkie is half-duplex, so one person talks and the other waits to hear “over” before answering later. A telephone is full-duplex, so both people can talk and hear at the same moment."
+       ]
+      },
+      {
+       "text": "A duplex conversation system keeps both directions open all the time, so it is never not listening and never not producing something. Silence counts as something it produces.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p005",
+     "page": 5,
+     "title": "The older voice assistant as a relay of four systems",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**Four systems pass the conversation along like a baton**. Voice activity detection waits for the person to stop, speech recognition writes the speech as text, a text LLM replies, and speech synthesis speaks the reply.",
+       "children": [
+        "**Voice activity detection** decides whether the person has stopped talking. **Speech recognition** then turns the speech into text, a text LLM writes a reply, and **speech synthesis** turns the reply into speech."
+       ]
+      },
+      {
+       "text": "Each system waits for the one before it to finish. The text LLM is the only part that reasons, and what reaches it is text.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p006",
+     "page": 6,
+     "title": "What the relay loses",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Passing speech through four systems costs time, tone and overlap**. The delays add up to seconds, the text keeps only the words, and the relay needs clean turns that real conversation does not have.",
+       "children": [
+        "Every system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. Text carries the words only, so a sigh, a laugh or a worried voice is gone once speech becomes text."
+       ]
+      },
+      {
+       "text": "The relay also needs clean turns because it has to know whose turn it is. It cannot say “mm-hm” and it cannot be interrupted gracefully, so it cannot overlap the way people do.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p007",
+     "page": 7,
+     "title": "Moshi as one model with sound in and sound out",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**A conversation is a sequence, so one LLM can learn it directly in sound**. Moshi takes in what it hears and gives out what it says, with both voices in the same sequence.",
+       "children": [
+        "A conversation is a sequence, and an LLM learns the regularity of sequences. So one LLM can learn the regularity of a conversation directly in sound, with both voices in the sequence."
+       ]
+      },
+      {
+       "text": "What Moshi hears is sound and what Moshi says is sound, so the speech does not have to become text in between. Moshi was made by Kyutai, a research lab in Paris, and was released openly in 2024 (Défossez et al. 2024).",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p008",
+     "page": 8,
+     "title": "Four parts of Moshi",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Each of Moshi’s four parts exists because of one question**. The questions are how sound becomes tokens, how to listen and speak at once, how to keep the words sensible, and how to be fast enough.",
+       "children": [
+        "Mimi answers how sound becomes **tokens** (symbols taken from a fixed list, which become the vector input to an LLM). The two streams answer how Moshi can listen and speak at once, and the inner monologue answers how it keeps its words sensible."
+       ]
+      },
+      {
+       "text": "The two LLMs, which are also called the two transformers, answer how Moshi can be fast enough. Each question is a difficulty that had to be solved before one model could hold a conversation in sound.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p009",
+     "page": 9,
+     "title": "Sound does not come as tokens",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Text arrives as tokens for free, and sound does not**. A microphone gives 24,000 numbers every second, while an LLM wants a few symbols per second from a fixed list.",
+       "children": [
+        "Text such as “the cat sat down” is already symbols taken from a fixed list. Sound from a microphone is 24,000 measurements of air pressure every second, with no list and no symbols."
+       ]
+      },
+      {
+       "text": "An LLM wants a few symbols per second, each one taken from a fixed list. So the first job is to turn sound into tokens, and something has to stand between the microphone and the LLM.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p010",
+     "page": 10,
+     "title": "Mimi turns sound into tokens",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**Mimi sends sound through a narrow gate that only tokens may pass**. The encoder listens, the decoder speaks, and SGD trains both so that the sound coming out is like the sound going in.",
+       "children": [
+        "The **encoder** is the network that takes sound in and gives tokens, and the **decoder** is the network that takes tokens and gives sound out. SGD trains both networks with one main goal, which is that what comes out should sound like what went in."
+       ]
+      },
+      {
+       "text": "Only tokens pass the gate, so the tokens must carry everything that matters about the sound. Mimi cuts the sound into slices of 80 milliseconds, which makes 12.5 slices per second.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p011",
+     "page": 11,
+     "title": "One second of speech becomes 100 tokens",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Mimi brings one second of speech down from 24,000 numbers to 100 tokens**. Each of the 12.5 slices gives 8 tokens, and each token comes from a fixed list.",
+       "children": [
+        "One slice lasts 80 milliseconds, so there are 12.5 slices in one second. Each slice gives 8 tokens, so 12.5 slices times 8 tokens is 100 tokens per second."
+       ]
+      },
+      {
+       "text": "Speech is now a sequence of tokens, each from a fixed list, so an LLM can begin to learn its regularity. From here on the LLM never touches raw sound and only reads and writes Mimi’s tokens.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p012",
+     "page": 12,
+     "title": "Two streams on one clock",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**Two streams run all the time, and nobody is handed the turn**. Every 80 milliseconds both the hearing stream and the speaking stream get tokens, and silence gets tokens as well.",
+       "children": [
+        "The clock ticks every 80 milliseconds, and a **tick** is one step of the clock. At every tick each stream gets its tokens, so both streams move forward together and nobody is handed the turn."
+       ]
+      },
+      {
+       "text": "When someone is quiet the stream does not stop, because silence is tokens too. So Moshi is never not listening and never not producing something, which is what makes it a duplex system.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p013",
+     "page": 13,
+     "title": "When to speak is learned",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**The timing of speech is a regularity that SGD found**. Moshi waits through a pause in mid-thought, answers a finished question almost at once, and stops when the user cuts in.",
+       "children": [
+        "When the user pauses in mid-thought, Moshi stays quiet and waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, Moshi answers almost at once, and when the user cuts in, Moshi stops talking because that is what people do."
+       ]
+      },
+      {
+       "text": "None of this is a rule in the program. These are regularities of real conversations with two streams, and SGD found them, while a relay system would jump in at the pause.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p014",
+     "page": 14,
+     "title": "Sound tokens alone are a hard way to learn language",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**In sound, the regularity of language is diluted**. The second that is “how are you” in 3 or 4 text tokens is 100 sound tokens, so one word and the next are many tokens apart.",
+       "children": [
+        "As text, “how are you” is about 3 or 4 tokens. As sound, the same second is 100 tokens that also hold voice and room, so to learn that one word follows another the model must look across hundreds of sound tokens."
+       ]
+      },
+      {
+       "text": "A model that learns from sound alone talks smoothly, but what it says makes less sense. Text LLMs already handle words very well, so Moshi borrows that skill by adding a text stream.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p015",
+     "page": 15,
+     "title": "Inner monologue",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**The inner monologue lets Moshi choose its words in text**. Each word is written at the tick where its sound begins, the word comes before its sound, and the ticks between words hold padding.",
+       "children": [
+        "Each word is written at the tick where Moshi begins to say it. Between words there is nothing new to write, so the stream is filled with **padding** (a token that stands for nothing new), and about 65 percent of the stream is padding."
+       ]
+      },
+      {
+       "text": "Inside each tick the word comes first and its sound comes after. So the choice of words is made in text, where LLMs are strong, and the sound follows. Only Moshi’s own words are written, and the user’s speech stays as sound.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p016",
+     "page": 16,
+     "title": "Training in four steps",
+     "kind": "mechanism",
+     "teaching": [
+      {
+       "text": "**Four steps of training add one skill at a time**. The model learns language, then speaking, then overlap between two speakers, and then helping in one steady voice.",
+       "children": [
+        "First Helium, a text LLM with 7 billion weights, learns language from text only, and it becomes the large transformer. Then 7 million hours of audio as a single stream teach the model to speak and to line words up with sound."
+       ]
+      },
+      {
+       "text": "Next the audio is separated by speaker, followed by 2,000 hours of phone calls with each side on its own **channel** (its own separate recording), so the model learns overlap and interruption. Last, over 20,000 hours of scripted dialogues spoken by a speech synthesizer teach it to help in one steady voice.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p017",
+     "page": 17,
+     "title": "What the three ideas became",
+     "kind": "concept",
+     "teaching": [
+      {
+       "text": "**Duplex comes from putting both voices into one sequence**. The LLM learns a conversation of 17 tokens every 80 milliseconds, and no extra feature is added for listening and speaking at once.",
+       "children": [
+        "The sequence is a conversation of 17 tokens every 80 milliseconds, with both voices in it. The many neural networks are Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer, and SGD trains all of them step by step, always predicting what comes next."
+       ]
+      },
+      {
+       "text": "Duplex is not an extra feature added on top. It is what the sequence looks like when both voices are in it, so listening and speaking at the same time did not need a special mechanism.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "lecture21-p018",
+     "page": 18,
+     "title": "Trying it out",
+     "kind": "prompt",
+     "teaching": []
+    }
+   ]
+  },
   "lecture20": {
    "title": "LLMs and Multimodal Systems",
    "sections": [

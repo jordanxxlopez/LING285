@@ -8,7 +8,8 @@
     "lecture17",
     "lecture18",
     "lecture19",
-    "lecture20"
+    "lecture20",
+    "lecture21"
    ],
    "carriedLectureIds": [
     "lecture17",
@@ -16,12 +17,12 @@
    ],
    "supplementIds": [],
    "meadowsIds": [],
-   "lectureRange": "Lectures 17–20 so far",
-   "description": "The LLM part kept for the final · Lectures 17 and 18, then Lectures 19 and 20 from after Exam 2. Later lectures will be added here.",
+   "lectureRange": "Lectures 17–21 so far",
+   "description": "The LLM part kept for the final · Lectures 17 and 18, then Lectures 19 to 21 from after Exam 2. Later lectures will be added here.",
    "futureNote": "Lectures 17 and 18 also stay in Module II, unchanged. The final exam is cumulative, so Modules I and II keep their own study tools.",
-   "questionCount": 100,
-   "mcqCount": 50,
-   "writtenCount": 50
+   "questionCount": 150,
+   "mcqCount": 75,
+   "writtenCount": 75
   }
  ],
  "collections": [
@@ -2886,6 +2887,1329 @@
    ],
    "moduleId": "module3",
    "workspaceGroup": "lectures"
+  },
+  {
+   "id": "lecture21",
+   "title": "Moshi, a Voice Assistant",
+   "number": "21",
+   "label": "Lecture 21",
+   "role": "lecture",
+   "sourceFile": "sources/lecture21.pptx",
+   "pdfFile": "sources/lecture21.pdf",
+   "originalFilename": "Ling285_F26_L21.pptx",
+   "issues": [],
+   "sections": [
+    {
+     "id": "lecture21-p001",
+     "page": 1,
+     "title": "Moshi, a voice assistant",
+     "kind": "title",
+     "teaching": [],
+     "image": "assets/slides/lecture21/001.webp",
+     "assets": [],
+     "sourceText": "Ling 285\nHuman Language and Technology\n           Lecture 21\n\n    Moshi, a Voice Assistant\n\n\n              Khalil Iskarous\n       Department of Linguistics\n    University of Southern California",
+     "speakerNotes": "",
+     "issues": [],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p002",
+     "page": 2,
+     "title": "Three ideas behind a voice assistant",
+     "kind": "concept",
+     "teaching": [
+      "A voice assistant is a group of LLMs put together to converse with people. It rests on three ideas. LLMs learn the **regularity of sequences**, which is what tends to come next given what has come so far. An LLM is **many neural networks** working together, each doing a small part of the job.",
+      "The networks are **trained by SGD**, a small correction repeated a very great number of times. The only new thing in a voice assistant is **the kind of sequence**."
+     ],
+     "image": "assets/slides/lecture21/002.webp",
+     "assets": [
+      {
+       "file": "assets/original/eb11b330c58b6aea88b2.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image1.png"
+      },
+      {
+       "file": "assets/original/8442b057e938a2d0d92e.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image3.png"
+      },
+      {
+       "file": "assets/original/620d40205018b6a872fd.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image2.png"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p002-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 2,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide2.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p002-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_1, b1_2, b1_3, b1_4, b1_5",
+       "sourceDerived": true,
+       "sourcePage": 2,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide2.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p002-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_6, b2_7, b2_8, b2_9, b2_10",
+       "sourceDerived": true,
+       "sourcePage": 2,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide2.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p002-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_11, b3_12, b3_13, b3_14, b3_15",
+       "sourceDerived": true,
+       "sourcePage": 2,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide2.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p002-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_16",
+       "sourceDerived": true,
+       "sourcePage": 2,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide2.xml · click state 4"
+      }
+     ],
+     "sourceText": "Three things you already know\n\n\n\n\n\n  LLMs learn the            An LLM is many neural        They are trained by SGD\n  regularity of sequences        networks working\n                                 together\n   Given what has come so far, what          Each one does a small part of the        A small correction, repeated a very\n   tends to come next?                             job.                                          great number of times.\n\n\n\nToday you will see a group of LLMs put together to converse with humans, the voice\nassistant.\n\n\n\n\n                                                                                                                                                                         2\n\nNative slide text:\nThree things you already know\n\n\nLLMs learn the regularity of sequences\nGiven what has come so far, what tends to come next?\n\n\nAn LLM is many neural networks working together\nEach one does a small part of the job.\n\n\nThey are trained by SGD\nA small correction, repeated a very great number of times.\nToday you will see a group of LLMs put together to converse with humans, the voice assistant.\n2",
+     "speakerNotes": "Start from what the room already has. Reveal the three cards one at a time and let people nod. Then the last line: everything we see today is built from these three ideas. The only new thing is the kind of sequence.",
+     "issues": [],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p003",
+     "page": 3,
+     "title": "How people really talk",
+     "kind": "concept",
+     "teaching": [
+      "Ana and Ben each have a row over time. Ben says **“mm-hm”** while Ana is still talking, which is listening out loud. Ben also **starts before Ana has finished**.",
+      "Between turns the gap is only **about 0.2 seconds** on average, and often there is no gap at all. A conversation is **two streams of sound running side by side**, where a stream is one continuous line of sound over time."
+     ],
+     "image": "assets/slides/lecture21/003.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p003-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 3,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide3.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p003-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_1, b1_2, b1_3, b1_4",
+       "sourceDerived": true,
+       "sourcePage": 3,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide3.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p003-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_5, b2_6, b2_7, b2_8",
+       "sourceDerived": true,
+       "sourcePage": 3,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide3.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p003-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_11, b3_12",
+       "sourceDerived": true,
+       "sourcePage": 3,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide3.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p003-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_13, b4_14",
+       "sourceDerived": true,
+       "sourcePage": 3,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide3.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p003-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_15",
+       "sourceDerived": true,
+       "sourcePage": 3,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide3.xml · click state 5"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p003-stage-06.webp",
+       "type": "image",
+       "label": "Original click state 6 · Click 6 · shows b6_16",
+       "sourceDerived": true,
+       "sourcePage": 3,
+       "sourceStage": 6,
+       "animated": false,
+       "originalFilename": "slide3.xml · click state 6"
+      }
+     ],
+     "sourceText": "How people really talk\n\n\n\nAna\n\n\nBen\n\n\n               “mm-hm”: listening out loud   Ben starts before Ana has fin ished\n\n\n\n                                                                                                                                                         time\n\nBetween turns, the gap is only about 0.2 seconds on average. Ofte n there is no gap at all.\n\nA conversation is two streams of sound, running side by side.\n\n\n\n\n                                                                                                                                                                         3\n\nNative slide text:\nHow people really talk\nAna\n\n\n\nBen\n\n\n\n\ntime\n\n“mm-hm”: listening out loud\n\nBen starts before Ana has finished\nBetween turns, the gap is only about 0.2 seconds on average. Often there is no gap at all.\nA conversation is two streams of sound, running side by side.\n3",
+     "speakerNotes": "Draw attention to the picture before any machine appears. Ana speaks. Ben speaks. Notice the small bar inside Ana's turn: Ben says mm-hm while she is still talking. Notice the amber band: Ben begins before Ana has ended. The Moshi paper quotes about 230 milliseconds as the average gap between human turns. The last line is the idea to keep: two streams, side by side, not a tidy alternation.",
+     "issues": [
+      "The slide gives the average gap between turns as about 0.2 seconds. The speaker notes give about 230 milliseconds, quoted from the Moshi paper. The teaching uses about 0.2 seconds."
+     ],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p004",
+     "page": 4,
+     "title": "Half-duplex and full-duplex",
+     "kind": "comparison",
+     "teaching": [
+      "**Duplex** is an old telephone word for sound going in two directions. In **half-duplex**, one direction is open at a time, as on a walkie-talkie, and you wait for the other person to say “over.” In **full-duplex**, both directions are open all the time, as on a telephone.",
+      "A duplex conversation system is never not listening and never not producing something. **Silence counts as something it produces.**"
+     ],
+     "image": "assets/slides/lecture21/004.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p004-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 4,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide4.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p004-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_1, b1_2, b1_3, b1_4, b1_5, b1_6, b1_7, b1_8",
+       "sourceDerived": true,
+       "sourcePage": 4,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide4.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p004-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_9, b2_10, b2_11, b2_12, b2_13, b2_14, b2_15",
+       "sourceDerived": true,
+       "sourcePage": 4,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide4.xml · click state 2"
+      }
+     ],
+     "sourceText": "Half-duplex and full-duplex\n\n\n  Half-duplex: a walkie-talkie                Full-duplex: a telephone\n\n\n\n\n\n                                             later\n\n\n   One direction at a time. You wait for the other to say              Both directions are open all the time.\n    “over”.\n\n\n\n\n\n                                                                                                                                                                         4\n\nNative slide text:\nHalf-duplex and full-duplex\n\nHalf-duplex: a walkie-talkie\n\n\n\n\nlater\nOne direction at a time. You wait for the other to say “over”.\n\nFull-duplex: a telephone\n\n\n\n\nBoth directions are open all the time.\n4",
+     "speakerNotes": "Duplex is an old word from telephone engineering. Half-duplex: the line carries one direction at a time, as on a walkie-talkie. Full-duplex: both directions at once, as on a telephone. The dark box is our working definition for the rest of the talk. The surprising part is the last sentence: silence counts as something the machine produces.",
+     "issues": [
+      "The speaker notes refer to a dark box that holds a working definition of duplex. No such box is on the slide. The definition in the teaching is built from this slide and from the two-stream slide on page 12."
+     ],
+     "core": true,
+     "coreReason": "Compare half-duplex with full-duplex and say which one real conversation is."
+    },
+    {
+     "id": "lecture21-p005",
+     "page": 5,
+     "title": "The older voice assistant as a relay of four systems",
+     "kind": "mechanism",
+     "teaching": [
+      "Before 2024, a voice assistant was a **relay** of four separate systems, each handing its result to the next like a baton. **Voice activity detection** decides whether the person has stopped talking. **Speech recognition** turns the speech into text.",
+      "A **text LLM** writes a reply, and it is the only part that reasons. **Speech synthesis** turns the reply into speech. **Each system waits** for the one before it to finish."
+     ],
+     "image": "assets/slides/lecture21/005.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p005-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 5,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide5.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p005-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_1, b1_2",
+       "sourceDerived": true,
+       "sourcePage": 5,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide5.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p005-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_3, b2_4, b2_5",
+       "sourceDerived": true,
+       "sourcePage": 5,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide5.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p005-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_6, b3_7, b3_8",
+       "sourceDerived": true,
+       "sourcePage": 5,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide5.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p005-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_9, b4_10, b4_11",
+       "sourceDerived": true,
+       "sourcePage": 5,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide5.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p005-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_12",
+       "sourceDerived": true,
+       "sourcePage": 5,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide5.xml · click state 5"
+      }
+     ],
+     "sourceText": "Pre 2024: A voice assistant is a relay of four systems\n\n\n\n\n\n   Has the person          Turn the speech       A text LLM writes a       Turn the reply into\n   stopped talking?               into text                    reply                   speech\n\n\n    voice activity detection              speech recognition              the only part that reasons              speech synthesis\n\n\n\nEach system waits for the one before it to fin  ish.\n\n\n\n\n\n                                                                                                                                                                         5\n\nNative slide text:\nPre 2024: A voice assistant is a relay of four systems\nHas the person stopped talking?\nvoice activity detection\n\nTurn the speech into text\nspeech recognition\n\nA text LLM writes a reply\nthe only part that reasons\n\nTurn the reply into speech\nspeech synthesis\nEach system waits for the one before it to finish.\n5",
+     "speakerNotes": "This is how most voice assistants were built. Go through the boxes slowly. First, something decides that the person has stopped. Then the sound is turned into text. Then a text LLM writes an answer. Then the answer is turned back into sound. Four separate systems, passing a baton.",
+     "issues": [],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p006",
+     "page": 6,
+     "title": "What the relay loses",
+     "kind": "concept",
+     "teaching": [
+      "The relay loses **time**, because the delays of the four systems add up to seconds while people answer in a fraction of a second. It loses **tone**, because text holds the words only, so a sigh, a laugh and a worried voice are gone.",
+      "It loses **overlap**, because it needs clean turns and has to know whose turn it is. It cannot say “mm-hm,” and it cannot be interrupted gracefully."
+     ],
+     "image": "assets/slides/lecture21/006.webp",
+     "assets": [
+      {
+       "file": "assets/original/e335ce64ead3aafba6dc.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image4.png"
+      },
+      {
+       "file": "assets/original/e1930a6bb976baa64cc9.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image6.png"
+      },
+      {
+       "file": "assets/original/4196fecae6eae9496d32.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image5.png"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p006-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 6,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide6.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p006-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_1, b1_2, b1_3, b1_4",
+       "sourceDerived": true,
+       "sourcePage": 6,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide6.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p006-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_5, b2_6, b2_7, b2_8",
+       "sourceDerived": true,
+       "sourcePage": 6,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide6.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p006-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_9, b3_10, b3_11, b3_12",
+       "sourceDerived": true,
+       "sourcePage": 6,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide6.xml · click state 3"
+      }
+     ],
+     "sourceText": "What the relay loses\n\n    Time         Tone          Overlap\n\n\nThe  delays add up to seconds.       Text carries the words only. A         It needs clean turns. It cannot\nPeople answer in a fraction of a     sigh, a laugh, a worried voice       say “mm-hm”, and it cannot be\nsecond.                            are gone.                           interrupted gracefully.\n\n\n\n\n\n                                                                                                                                                                         6\n\nNative slide text:\nWhat the relay loses\n\nTime\nThe delays add up to seconds. People answer in a fraction of a second.\n\nTone\nText carries the words only. A sigh, a laugh, a worried voice are gone.\n\nOverlap\nIt needs clean turns. It cannot say “mm-hm”, and it cannot be interrupted gracefully.\n6",
+     "speakerNotes": "Three things are lost, one per click. Time: every stage adds its delay. Tone: once speech is text, everything that is not a word has vanished. Overlap: the relay needs to know whose turn it is, and real conversation does not work that way.",
+     "issues": [],
+     "core": true,
+     "coreReason": "Explain why the relay loses time, tone and overlap."
+    },
+    {
+     "id": "lecture21-p007",
+     "page": 7,
+     "title": "Moshi as one model with sound in and sound out",
+     "kind": "concept",
+     "teaching": [
+      "Moshi is **one model** with sound in and sound out, and both happen all the time. It takes the place of the four systems of the relay.",
+      "**A conversation is a sequence**, so one LLM can learn its regularity directly, in sound, with both voices in it. Moshi was made by Kyutai, a research lab in Paris, and released openly in 2024 (Défossez et al. 2024)."
+     ],
+     "image": "assets/slides/lecture21/007.webp",
+     "assets": [
+      {
+       "file": "assets/original/32be0766e6e26a2eb9c6.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image7.png"
+      },
+      {
+       "file": "assets/original/8fe932f3c57739f7ecdd.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image8.png"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p007-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 7,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide7.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p007-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_1",
+       "sourceDerived": true,
+       "sourcePage": 7,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide7.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p007-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_2, b2_3, b2_4",
+       "sourceDerived": true,
+       "sourcePage": 7,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide7.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p007-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_5, b3_6, b3_7",
+       "sourceDerived": true,
+       "sourcePage": 7,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide7.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p007-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_8",
+       "sourceDerived": true,
+       "sourcePage": 7,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide7.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p007-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_9",
+       "sourceDerived": true,
+       "sourcePage": 7,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide7.xml · click state 5"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p007-stage-06.webp",
+       "type": "image",
+       "label": "Original click state 6 · Click 6 · shows b6_10",
+       "sourceDerived": true,
+       "sourcePage": 7,
+       "sourceStage": 6,
+       "animated": false,
+       "originalFilename": "slide7.xml · click state 6"
+      }
+     ],
+     "sourceText": "Moshi (Défossez et al. 2024): one model, sound in, sound\nout\n\n\n  what it hears                                                          what it says\n                   Moshi\n\n\n A conversation is a sequence.\n So let one LLM learn its regularity directly, in sound, with both voices in it.\n\n\n\n  Moshi was made by Kyutai, a research lab in Paris, and released openly in 2024.\n\n\n\n\n\n                                                                                                                                                                         7\n\nNative slide text:\nMoshi (Défossez et al. 2024): one model, sound in, sound out\nMoshi\nwhat it hears\n\n\nwhat it says\nA conversation is a sequence.\nSo let one LLM learn its regularity directly, in sound, with both voices in it.\nMoshi was made by Kyutai, a research lab in Paris, and released openly in 2024.\n7",
+     "speakerNotes": "Now the turn. Instead of four systems, one. Sound goes in, sound comes out, and both happen all the time. The bet is simple to state with what we already know: a conversation is a sequence, so an LLM should be able to learn its regularity. The rest of the talk is about what had to be built to make that sentence come true.",
+     "issues": [],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p008",
+     "page": 8,
+     "title": "Four parts of Moshi",
+     "kind": "concept",
+     "teaching": [
+      "Moshi has four parts, and each answers one question. **Mimi** answers how sound becomes **tokens** (symbols from a fixed list that an LLM takes as input). The **two streams** answer how Moshi can listen and speak at once.",
+      "The **inner monologue**, the text of Moshi’s own words, answers how it keeps its words sensible. The **two LLMs**, also called the two transformers, answer how it can be fast enough."
+     ],
+     "image": "assets/slides/lecture21/008.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p008-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 8,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide8.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p008-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_1, b1_2, b1_3, b1_4",
+       "sourceDerived": true,
+       "sourcePage": 8,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide8.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p008-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_5, b2_6, b2_7, b2_8",
+       "sourceDerived": true,
+       "sourcePage": 8,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide8.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p008-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_9, b3_10, b3_11, b3_12",
+       "sourceDerived": true,
+       "sourcePage": 8,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide8.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p008-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_13, b4_14, b4_15, b4_16",
+       "sourceDerived": true,
+       "sourcePage": 8,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide8.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p008-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_17",
+       "sourceDerived": true,
+       "sourcePage": 8,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide8.xml · click state 5"
+      }
+     ],
+     "sourceText": "Four parts to understand\n\n\n   1               2                3                4\n\n  Mimi             Two streams         Inner            Two LLMs\n                                     monologue  How does sound          How can it listen and       How does it keep its       How can it be fast\n  become tokens (x             speak at once?              words sensible?             enough?\n   vector input to LLMs)?\n\n\n\nEach part answers one question. Afte r the four, we look at how the whole thing is trained.\n\n\n\n\n\n                                                                                                                                                                         8\n\nNative slide text:\nFour parts to understand\n\n1\nMimi\nHow does sound become tokens (x vector input to LLMs)?\n\n2\nTwo streams\nHow can it listen and speak at once?\n\n3\nInner monologue\nHow does it keep its words sensible?\n\n4\nTwo LLMs\nHow can it be fast enough?\nEach part answers one question. After the four, we look at how the whole thing is trained.\n8",
+     "speakerNotes": "This is the map. Each part exists because of one question, and the question is more important than the name. The small strip at the bottom of the coming slides shows where we are.",
+     "issues": [
+      "Part four is called “Two LLMs” here and “Two transformers” on the strip at the bottom of pages 9 to 15. No slide explains part four. The teaching repeats its question and its names and adds no outside explanation."
+     ],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p009",
+     "page": 9,
+     "title": "Sound does not come as tokens",
+     "kind": "concept",
+     "teaching": [
+      "An LLM wants a few symbols per second, each taken from a fixed list. Such a symbol is a **token**. **Text** is already symbols from a fixed list, as in “the cat sat down.”",
+      "**Sound** is 24,000 numbers every second, with no list and no symbols. The first job is therefore to **turn sound into tokens**."
+     ],
+     "image": "assets/slides/lecture21/009.webp",
+     "assets": [
+      {
+       "file": "assets/original/bad3797b7b13601c2003.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image9.png"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p009-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 9,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide9.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p009-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_5, b1_6, b1_7, b1_8, b1_9, b1_10, b1_11",
+       "sourceDerived": true,
+       "sourcePage": 9,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide9.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p009-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_12, b2_13, b2_14, b2_15",
+       "sourceDerived": true,
+       "sourcePage": 9,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide9.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p009-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_16",
+       "sourceDerived": true,
+       "sourcePage": 9,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide9.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p009-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_17",
+       "sourceDerived": true,
+       "sourcePage": 9,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide9.xml · click state 4"
+      }
+     ],
+     "sourceText": "The first problem: sound does not come as tokens\n\n\n  Text                                Sound\n\n      the        cat         sat     down\n\n\n   Already symbols, taken from a fix ed list.                    24,000 numbers every second. No list, no symbols.\n\n\n\n\nAn LLM wants a few symbols per second, each one taken from a fix ed list.\n\nSo the first job is to turn sound into tokens.\n\n\n\n\n         1 Mimi                 2 Two streams            3 Inner monologue          4 Two transformers                                                                 9\n\nNative slide text:\nThe first problem: sound does not come as tokens\n1  Mimi\n2  Two streams\n3  Inner monologue\n4  Two transformers\n\nText\nthe\ncat\nsat\ndown\nAlready symbols, taken from a fixed list.\n\nSound\n24,000 numbers every second. No list, no symbols.\nAn LLM wants a few symbols per second, each one taken from a fixed list.\nSo the first job is to turn sound into tokens.\n9",
+     "speakerNotes": "Why do we need the first part at all? Because an LLM learns sequences of symbols. Text arrives that way for free. Sound does not: a microphone gives 24,000 measurements of air pressure each second, and no two are from a list. Something has to stand between the microphone and the LLM.",
+     "issues": [
+      "The strip at the bottom of pages 9 to 15 calls part four “Two transformers,” while page 8 calls it “Two LLMs.” No slide explains part four."
+     ],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p010",
+     "page": 10,
+     "title": "Mimi turns sound into tokens",
+     "kind": "mechanism",
+     "teaching": [
+      "**Mimi** is Moshi’s ear and mouth. It is two neural networks with a narrow gate between them. The **encoder** listens and turns sound into tokens, only tokens may pass the gate, and the **decoder** turns the tokens back into sound.",
+      "SGD trains both networks so that what comes out sounds like what went in. The tokens must therefore hold **everything that matters about the sound**. Mimi cuts the sound into slices of **80 milliseconds**, which makes 12.5 slices per second."
+     ],
+     "image": "assets/slides/lecture21/010.webp",
+     "assets": [
+      {
+       "file": "assets/original/32be0766e6e26a2eb9c6.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image7.png"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p010-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 10,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide10.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p010-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_5, b1_6, b1_7, b1_8, b1_9",
+       "sourceDerived": true,
+       "sourcePage": 10,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide10.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p010-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_10, b2_11, b2_12, b2_13, b2_14, b2_15",
+       "sourceDerived": true,
+       "sourcePage": 10,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide10.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p010-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_16, b3_17, b3_18, b3_19, b3_20, b3_21",
+       "sourceDerived": true,
+       "sourcePage": 10,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide10.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p010-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_22",
+       "sourceDerived": true,
+       "sourcePage": 10,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide10.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p010-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_23",
+       "sourceDerived": true,
+       "sourcePage": 10,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide10.xml · click state 5"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p010-stage-06.webp",
+       "type": "image",
+       "label": "Original click state 6 · Click 6 · shows b6_24",
+       "sourceDerived": true,
+       "sourcePage": 10,
+       "sourceStage": 6,
+       "animated": false,
+       "originalFilename": "slide10.xml · click state 6"
+      }
+     ],
+     "sourceText": "Mimi squeezes sound through a narrow gate\n\n\n\n\n                     Encoder                       Decoder\n\n\n        sound in                                                                                        sound out\n                                a neural network     only tokens may pass      a neural network\n\n\nSGD trains both networks with one main goal: what comes out should sound like what went in.\n\nTo succeed, the tokens in the middle must carry everything that matte rs about the sound.\n\nMimi cuts the sound into slices of 80 milliseconds. That makes 12.5 slices per second.\n\n\n\n\n\n         1 Mimi                 2 Two streams            3 Inner monologue          4 Two transformers                                                               10\n\nNative slide text:\nMimi squeezes sound through a narrow gate\n1  Mimi\n2  Two streams\n3  Inner monologue\n4  Two transformers\nsound in\n\nEncoder\na neural network\n\n\n\n\n\nonly tokens may pass\n\nDecoder\na neural network\n\nsound out\nSGD trains both networks with one main goal: what comes out should sound like what went in.\nTo succeed, the tokens in the middle must carry everything that matters about the sound.\nMimi cuts the sound into slices of 80 milliseconds. That makes 12.5 slices per second.\n10",
+     "speakerNotes": "Mimi is Moshi's ear and mouth. It is two neural networks with a narrow gate between them. The encoder listens. The decoder speaks. In the middle, only tokens are allowed through. Ask the room: if the output must sound like the input, and only tokens can pass, what must the tokens contain? Everything that matters. That is the whole purpose. Then the one number to remember: one slice is 80 milliseconds.",
+     "issues": [],
+     "core": true,
+     "coreReason": "Explain how Mimi turns sound into tokens and why the tokens must carry everything that matters."
+    },
+    {
+     "id": "lecture21-p011",
+     "page": 11,
+     "title": "One second of speech becomes 100 tokens",
+     "kind": "concept",
+     "teaching": [
+      "Before Mimi, one second of speech is 24,000 numbers. After Mimi, it is **100 tokens**, because 12.5 slices times 8 tokens is 100. Each token is taken from a fixed list.",
+      "Speech is now **a sequence of tokens**, so an LLM can begin to learn its regularity. The LLM never touches raw sound. It only reads and writes Mimi’s tokens."
+     ],
+     "image": "assets/slides/lecture21/011.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p011-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 11,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide11.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p011-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_5, b1_6",
+       "sourceDerived": true,
+       "sourcePage": 11,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide11.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p011-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_7, b2_8, b2_9, b2_10",
+       "sourceDerived": true,
+       "sourcePage": 11,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide11.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p011-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_11",
+       "sourceDerived": true,
+       "sourcePage": 11,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide11.xml · click state 3"
+      }
+     ],
+     "sourceText": "One second of speech is now 100 tokens\n\n24,000         100numbers per second, before Mimi                              tokens per second, afte r Mimi\n                                                         12.5 slices × 8 tokens\n\n\n\nSpeech is now a sequence of tokens. An LLM can begin to learn its regularity.\n\n\n\n\n\n         1 Mimi                 2 Two streams            3 Inner monologue          4 Two transformers                                                               11\n\nNative slide text:\nOne second of speech is now 100 tokens\n1  Mimi\n2  Two streams\n3  Inner monologue\n4  Two transformers\n24,000\nnumbers per second, before Mimi\n\n100\ntokens per second, after Mimi\n12.5 slices × 8 tokens\nSpeech is now a sequence of tokens. An LLM can begin to learn its regularity.\n11",
+     "speakerNotes": "Pause here. The first question is answered. Sound has become tokens, a hundred per second, each from a fixed list. And Mimi can turn them back into sound. From this point on, the LLM never touches raw sound. It only reads and writes Mimi's tokens.",
+     "issues": [],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p012",
+     "page": 12,
+     "title": "Two streams on one clock",
+     "kind": "mechanism",
+     "teaching": [
+      "Moshi keeps **two streams** on one clock that ticks every 80 milliseconds. A **tick** is one step of the clock. One row is what Moshi hears and the other is what Moshi says, and both rows move forward together at every tick.",
+      "Both streams run all the time, and nobody is handed the turn. **Silence is tokens too**, so it is not a gap in the sequence. Moshi is never not listening and never not producing something."
+     ],
+     "image": "assets/slides/lecture21/012.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p012-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 12,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide12.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p012-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_5, b1_6, b1_7, b1_8, b1_9, b1_10, b1_11, b1_12, b1_13, b1_14, b1_15, b1_16, b1_17, b1_18",
+       "sourceDerived": true,
+       "sourcePage": 12,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide12.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p012-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_19, b2_21, b2_22, b2_23, b2_24, b2_25, b2_26, b2_27, b2_28, b2_29, b2_30, b2_31, b2_32",
+       "sourceDerived": true,
+       "sourcePage": 12,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide12.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p012-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_33, b3_35, b3_36, b3_37, b3_38, b3_39, b3_40, b3_41, b3_42, b3_43, b3_44, b3_45, b3_46",
+       "sourceDerived": true,
+       "sourcePage": 12,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide12.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p012-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_51",
+       "sourceDerived": true,
+       "sourcePage": 12,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide12.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p012-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_52",
+       "sourceDerived": true,
+       "sourcePage": 12,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide12.xml · click state 5"
+      }
+     ],
+     "sourceText": "Two streams on one clock\n\n\nThe clock ticks every 80\nms\n\nWhat Moshi hears\n\n\nWhat Moshi says\n\n\n\n\nBoth streams run all the time. Nobody is handed the turn.\n\nSilence is not a gap in the sequence. Silence is tokens too.\n\n\n\n          1 Mimi              2 Two streams            3 Inner monologue          4 Two transformers                                                               12\n\nNative slide text:\nTwo streams on one clock\n1  Mimi\n2  Two streams\n3  Inner monologue\n4  Two transformers\n\n\n\n\n\n\n\n\n\n\n\n\nThe clock ticks every 80 ms\n\nWhat Moshi hears\n\n\n\n\n\n\n\n\n\n\n\n\nWhat Moshi says\n\n\n\n\n\n\n\n\n\n\n\n\nBoth streams run all the time. Nobody is handed the turn.\nSilence is not a gap in the sequence. Silence is tokens too.\n12",
+     "speakerNotes": "Second question: how can it listen and speak at once? The answer is almost embarrassingly simple. Keep two rows. One row is what comes in from the microphone. The other row is what Moshi sends to the loudspeaker. Both rows advance together, one column per tick. Look at the pale cells: when someone is quiet, the row does not stop. Quiet has its own tokens. So there is never a moment when the machine is not listening, and never a moment when it is not producing something. That is our definition of duplex from earlier, now as a picture.",
+     "issues": [],
+     "core": true,
+     "coreReason": "Explain how two streams on one clock let Moshi listen and speak at once, with silence as tokens."
+    },
+    {
+     "id": "lecture21-p013",
+     "page": 13,
+     "title": "When to speak is learned",
+     "kind": "concept",
+     "teaching": [
+      "When the user pauses in mid-thought, **Moshi stays quiet and waits**, because a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, **Moshi answers almost at once**. When the user cuts in, **Moshi stops talking**.",
+      "Nobody wrote these rules. They are **regularities of real conversations**, and SGD found them."
+     ],
+     "image": "assets/slides/lecture21/013.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p013-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 13,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide13.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p013-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_5, b1_6, b1_7, b1_8, b1_9, b1_10, b1_11, b1_12, b1_13",
+       "sourceDerived": true,
+       "sourcePage": 13,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide13.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p013-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_14, b2_15, b2_16, b2_17, b2_18, b2_19, b2_20, b2_21, b2_22",
+       "sourceDerived": true,
+       "sourcePage": 13,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide13.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p013-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_23, b3_24, b3_25, b3_26, b3_27, b3_28, b3_29, b3_30, b3_31",
+       "sourceDerived": true,
+       "sourcePage": 13,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide13.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p013-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_32",
+       "sourceDerived": true,
+       "sourcePage": 13,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide13.xml · click state 4"
+      }
+     ],
+     "sourceText": "When to speak is learned, not programmed\n\n\n  The user pauses in mid-          The user finishes a question       The user cuts in\n  thought\n\n   user                                             user                                             user\n\n   Moshi                                        Moshi                                        Moshi\n\n\n  Moshi stays quiet and waits.          Moshi answers almost at once.        Moshi stops talking.\n\n\n\n\n  Nobody wrote these rules. The y are regularities of real conversations, and SGD found\n   them.\n\n\n\n\n          1 Mimi              2 Two streams            3 Inner monologue          4 Two transformers                                                               13\n\nNative slide text:\nWhen to speak is learned, not programmed\n1  Mimi\n2  Two streams\n3  Inner monologue\n4  Two transformers\n\nThe user pauses in mid-thought\nuser\nMoshi\n\n\n\n\nMoshi stays quiet and waits.\n\nThe user finishes a question\nuser\nMoshi\n\n\n\n\nMoshi answers almost at once.\n\nThe user cuts in\nuser\nMoshi\n\n\n\n\nMoshi stops talking.\nNobody wrote these rules. They are regularities of real conversations, and SGD found them.\n13",
+     "speakerNotes": "Three small situations. In the first, the user stops for a moment in the middle of a sentence. A relay system would jump in. Moshi usually waits, because in real conversations a short pause in mid-sentence is usually followed by more speech from the same person. In the second, the question is complete, and an answer follows. In the third, the user speaks over Moshi, and Moshi falls silent, because that is what people do. None of this is a rule in the program. It is the regularity of two-stream sequences. This is the slide where the first thing the audience knew, that LLMs learn sequence regularity, pays off.",
+     "issues": [],
+     "core": true,
+     "coreReason": "Explain why when to speak is learned from real conversations and not programmed."
+    },
+    {
+     "id": "lecture21-p014",
+     "page": 14,
+     "title": "Sound tokens alone are a hard way to learn language",
+     "kind": "concept",
+     "teaching": [
+      "One second of talk is about 3 or 4 tokens as text and **100 tokens as sound**. The words are spread thinly over many sound tokens, so the regularity of language is diluted.",
+      "A model that learns from sound alone **talks smoothly, but what it says makes less sense**. Text LLMs already handle words very well, and Moshi borrows that skill by adding a text stream."
+     ],
+     "image": "assets/slides/lecture21/014.webp",
+     "assets": [
+      {
+       "file": "assets/original/a763872d060633b4a636.png",
+       "type": "image",
+       "label": "Original figure detail",
+       "animated": false,
+       "originalFilename": "image10.png"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p014-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 14,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide14.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p014-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_6, b1_7, b1_8, b1_9, b1_10",
+       "sourceDerived": true,
+       "sourcePage": 14,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide14.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p014-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_11, b2_12, b2_13",
+       "sourceDerived": true,
+       "sourcePage": 14,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide14.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p014-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_14",
+       "sourceDerived": true,
+       "sourcePage": 14,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide14.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p014-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_15",
+       "sourceDerived": true,
+       "sourcePage": 14,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide14.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p014-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_16",
+       "sourceDerived": true,
+       "sourcePage": 14,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide14.xml · click state 5"
+      }
+     ],
+     "sourceText": "Sound tokens alone are a hard way to learn language\n\n\nOne second of talk                                                                           The words are spread thinly over many\n                                                     sound tokens.\nas text      how      are      you     about 3 or 4 tokens\n\n                                      A model that learns from sound alone\nas sound                                                           talks smoothly, but what it says makes\n                                                                       less sense.\n\n             100 tokens                                     Text LLMs already handle words very\n                                                             well. Moshi borrows that skill.\n\n\n\n\n\n          1 Mimi                 2 Two streams         3 Inner monologue         4 Two transformers                                                               14\n\nNative slide text:\nSound tokens alone are a hard way to learn language\n1  Mimi\n2  Two streams\n3  Inner monologue\n4  Two transformers\nOne second of talk\nas text\nhow\nare\nyou\nabout 3 or 4 tokens\nas sound\n100 tokens\nThe words are spread thinly over many sound tokens.\nA model that learns from sound alone talks smoothly, but what it says makes less sense.\nText LLMs already handle words very well. Moshi borrows that skill.\n14",
+     "speakerNotes": "Third question: how does Moshi keep its words sensible? First see the difficulty. One second of talk is three or four text tokens. The same second is a hundred sound tokens. So in the sound sequence, the regularity of language is diluted: to learn that one word follows another, the model must look across hundreds of tokens of voice and room. The makers of Moshi report that adding a text stream clearly improves the linguistic quality of what the model says. That is the next slide.",
+     "issues": [],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p015",
+     "page": 15,
+     "title": "Inner monologue",
+     "kind": "mechanism",
+     "teaching": [
+      "The **inner monologue** is a third row in which Moshi writes its own words as it speaks them. Each word is written at the tick where Moshi begins to say it. The dots are **padding** (a token for nothing new to write), and about 65 percent of the row is padding.",
+      "Inside each tick **the word comes first, then its sound**, so the choice of words is made in text, where LLMs are strong. Only Moshi’s own words are written, and the user’s speech stays as sound."
+     ],
+     "image": "assets/slides/lecture21/015.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p015-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 15,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide15.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p015-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_6, b1_7, b1_9, b1_10, b1_12, b1_13, b1_15, b1_16, b1_18, b1_19, b1_21, b1_22, b1_24, b1_25, b1_27, b1_28, b1_30, b1_31, b1_33, b1_34, b1_36, b1_37, b1_39, b1_40, b1_42, b1_43",
+       "sourceDerived": true,
+       "sourcePage": 15,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide15.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p015-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_5, b2_8, b2_11, b2_14, b2_17, b2_20, b2_23, b2_26, b2_29, b2_32, b2_35, b2_38, b2_41",
+       "sourceDerived": true,
+       "sourcePage": 15,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide15.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p015-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_44",
+       "sourceDerived": true,
+       "sourcePage": 15,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide15.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p015-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_45",
+       "sourceDerived": true,
+       "sourcePage": 15,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide15.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p015-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_46",
+       "sourceDerived": true,
+       "sourcePage": 15,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide15.xml · click state 5"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p015-stage-06.webp",
+       "type": "image",
+       "label": "Original click state 6 · Click 6 · shows b6_47",
+       "sourceDerived": true,
+       "sourcePage": 15,
+       "sourceStage": 6,
+       "animated": false,
+       "originalFilename": "slide15.xml · click state 6"
+      }
+     ],
+     "sourceText": "Inner monologue: Moshi writes its words as it speaks them\n\n\nMoshi’s words                    ·     Hello       ·          ·     how        ·      are    you        ·          ·          ·          ·\n\nMoshi’s sound\n\nUser’s sound\n\n\nEach word is writte n at the tick where Moshi begins to say it.\n\nThe  dots are padding: nothing new to write. About 65% of this row is padding.\n\nInside each tick the word comes first, then its sound.\n\nOnly Moshi’s own words are writte n. The  user’s speech stays as sound.\n\n\n          1 Mimi                 2 Two streams         3 Inner monologue         4 Two transformers                                                               15\n\nNative slide text:\nInner monologue: Moshi writes its words as it speaks them\n1  Mimi\n2  Two streams\n3  Inner monologue\n4  Two transformers\nMoshi’s words\nMoshi’s sound\nUser’s sound\n·\n\n\nHello\n\n\n·\n\n\n·\n\n\nhow\n\n\n·\n\n\nare\n\n\nyou\n\n\n·\n\n\n·\n\n\n·\n\n\n·\n\n\nEach word is written at the tick where Moshi begins to say it.\nThe dots are padding: nothing new to write. About 65% of this row is padding.\nInside each tick the word comes first, then its sound.\nOnly Moshi’s own words are written. The user’s speech stays as sound.\n15",
+     "speakerNotes": "Here are the two rows we had. Now add a third row on top: the text of what Moshi itself is saying. Each word sits at the tick where its sound begins. Between words there is nothing new to write, so the row is filled with a padding token, shown as a dot. The order inside a tick matters: Moshi first settles the word, then produces the sound of it. So the choice of words is made in text, where LLMs are strong, and the sound follows. This is why the makers call it an inner monologue: Moshi is silently writing what it is saying aloud. (For the curious: there is also a small marker token just before each new word. We leave it out of the picture.)",
+     "issues": [
+      "The speaker notes mention a small marker token just before each new word. It is left out of the slide and out of the teaching."
+     ],
+     "core": true,
+     "coreReason": "Explain how the inner monologue keeps the words sensible by settling each word before its sound."
+    },
+    {
+     "id": "lecture21-p016",
+     "page": 16,
+     "title": "Training in four steps",
+     "kind": "mechanism",
+     "teaching": [
+      "Training uses the same SGD in four steps. In step one, **Helium**, a text LLM with 7 billion weights, learns language. In step two, 7 million hours of audio as a single stream teach the model to speak and to line words up with sound.",
+      "In step three, audio separated by speaker and 2,000 hours of phone calls, with each side on its own **channel** (a separate recording), teach overlap. In step four, over 20,000 hours of scripted dialogues teach it to help in one steady voice. At every step the job is to **predict the next tokens**."
+     ],
+     "image": "assets/slides/lecture21/016.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p016-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 16,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide16.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p016-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_1, b1_2, b1_3, b1_4",
+       "sourceDerived": true,
+       "sourcePage": 16,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide16.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p016-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_5, b2_6, b2_7, b2_8",
+       "sourceDerived": true,
+       "sourcePage": 16,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide16.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p016-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_9, b3_10, b3_11, b3_12",
+       "sourceDerived": true,
+       "sourcePage": 16,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide16.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p016-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_13, b4_14, b4_15, b4_16",
+       "sourceDerived": true,
+       "sourcePage": 16,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide16.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p016-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_17",
+       "sourceDerived": true,
+       "sourcePage": 16,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide16.xml · click state 5"
+      }
+     ],
+     "sourceText": "Training: the same SGD, in four steps\n\n\n\n                                                                              4  An assistant\n\n                                                                                           Over 20,000 hours of                                                     3  Two speakers\n                                                                                                                 scripted dialogues, spoken\n                                                               Audio separated by speaker.                            2  A lot of speech                                    by a speech synthesizer. It\n                                                                                                               learns to help, in one steady                                                                                         The n 2,000 hours of phone\n                                                                                                                     voice.                                   7 million hours of audio, as    1   Text only                                                               calls, each side on its own\n                                                                        channel. It learns overlap.                                   a single stream. It learns to\n                                      speak, and to line words up   Helium, a text LLM with 7\n                                  with sound.   billion weights. It learns\n   language.\n\n\n\nAt every step the job is the same: predict the next tokens.\n\n\n                                                                                                                                                                        16\n\nNative slide text:\nTraining: the same SGD, in four steps\n\n1\nText only\nHelium, a text LLM with 7 billion weights. It learns language.\n\n2\nA lot of speech\n7 million hours of audio, as a single stream. It learns to speak, and to line words up with sound.\n\n3\nTwo speakers\nAudio separated by speaker. Then 2,000 hours of phone calls, each side on its own channel. It learns overlap.\n\n4\nAn assistant\nOver 20,000 hours of scripted dialogues, spoken by a speech synthesizer. It learns to help, in one steady voice.\nAt every step the job is the same: predict the next tokens.\n16",
+     "speakerNotes": "How do you train such a thing? In steps, each one building on the last. First a plain text LLM, called Helium. It becomes the large transformer. Then enormous amounts of recorded speech, with the words placed in time, so the model learns to talk. That audio has only one row. To learn two rows, the recordings are split by speaker, and then come 2,000 hours of telephone calls where each person was recorded on a separate channel. That is where overlap and interruption are learned. Finally, scripted dialogues in a single consistent voice teach it to behave as a helpful assistant. Throughout, the method is the third thing the audience knew: SGD.",
+     "issues": [],
+     "core": false,
+     "coreReason": ""
+    },
+    {
+     "id": "lecture21-p017",
+     "page": 17,
+     "title": "What the three ideas became",
+     "kind": "concept",
+     "teaching": [
+      "The three ideas each became a part of Moshi. The sequence is a conversation of **17 tokens every 80 milliseconds** with both voices in it. The many networks are Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer. All are trained by SGD, always predicting what comes next.",
+      "**Duplex is not an extra feature added on top.** It is what the sequence looks like when both voices are in it."
+     ],
+     "image": "assets/slides/lecture21/017.webp",
+     "assets": [
+      {
+       "file": "assets/slides/lecture21/stages/p017-stage-00.webp",
+       "type": "image",
+       "label": "Original click state 0 · Starting state",
+       "sourceDerived": true,
+       "sourcePage": 17,
+       "sourceStage": 0,
+       "animated": false,
+       "originalFilename": "slide17.xml · click state 0"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p017-stage-01.webp",
+       "type": "image",
+       "label": "Original click state 1 · Click 1 · shows b1_1, b1_2, b1_3",
+       "sourceDerived": true,
+       "sourcePage": 17,
+       "sourceStage": 1,
+       "animated": false,
+       "originalFilename": "slide17.xml · click state 1"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p017-stage-02.webp",
+       "type": "image",
+       "label": "Original click state 2 · Click 2 · shows b2_4, b2_5, b2_6",
+       "sourceDerived": true,
+       "sourcePage": 17,
+       "sourceStage": 2,
+       "animated": false,
+       "originalFilename": "slide17.xml · click state 2"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p017-stage-03.webp",
+       "type": "image",
+       "label": "Original click state 3 · Click 3 · shows b3_7, b3_8, b3_9",
+       "sourceDerived": true,
+       "sourcePage": 17,
+       "sourceStage": 3,
+       "animated": false,
+       "originalFilename": "slide17.xml · click state 3"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p017-stage-04.webp",
+       "type": "image",
+       "label": "Original click state 4 · Click 4 · shows b4_10",
+       "sourceDerived": true,
+       "sourcePage": 17,
+       "sourceStage": 4,
+       "animated": false,
+       "originalFilename": "slide17.xml · click state 4"
+      },
+      {
+       "file": "assets/slides/lecture21/stages/p017-stage-05.webp",
+       "type": "image",
+       "label": "Original click state 5 · Click 5 · shows b5_11",
+       "sourceDerived": true,
+       "sourcePage": 17,
+       "sourceStage": 5,
+       "animated": false,
+       "originalFilename": "slide17.xml · click state 5"
+      }
+     ],
+     "sourceText": "The whole picture\n\n\n                                                  The sequence is a conversation: 17 tokens every 80 ms, with\n LLMs learn sequence regularity\n                                      both voices in it.\n\n\n                                     Mimi’s encoder and decoder, the Temporal Transformer, the\n    Many neural networks\n                                   Depth Transformer.\n\n\n                                           All of them, step by step, always predicting what comes\n        Trained by SGD\n                                           next.\n\nDuplex is not an extra feature added on top.\nIt is what the sequence looks like when both voices are in it.\n\nNative slide text:\nThe whole picture\nLLMs learn sequence regularity\n\nThe sequence is a conversation: 17 tokens every 80 ms, with both voices in it.\nMany neural networks\n\nMimi’s encoder and decoder, the Temporal Transformer, the Depth Transformer.\nTrained by SGD\n\nAll of them, step by step, always predicting what comes next.\nDuplex is not an extra feature added on top.\nIt is what the sequence looks like when both voices are in it.",
+     "speakerNotes": "Return to the three things from the start, and show what each one turned into. Nothing was added to the list. The sequence became a conversation. The many networks got names. SGD did the rest. Then the two closing lines. Listening and speaking at the same time did not need a special mechanism. It followed from putting both voices into the sequence and letting the model learn it.",
+     "issues": [
+      "The slide gives 17 tokens every 80 milliseconds and does not break the number down. The teaching states the number as given.",
+      "The slide names the Temporal Transformer and the Depth Transformer without explaining what each one does. The teaching adds no outside explanation."
+     ],
+     "core": true,
+     "coreReason": "Say what each of the three ideas became and why duplex is not an extra feature."
+    },
+    {
+     "id": "lecture21-p018",
+     "page": 18,
+     "title": "Trying it out",
+     "kind": "prompt",
+     "teaching": [],
+     "image": "assets/slides/lecture21/018.webp",
+     "assets": [],
+     "sourceText": "Let’s try it out\n\n\n\n\n\n                                     http s://www.sesame.com/journal/crossing-the-uncanny-valley-of-voice\n\nNative slide text:\nLet’s try it out\nhttps://www.sesame.com/journal/crossing-the-uncanny-valley-of-voice",
+     "speakerNotes": "",
+     "issues": [
+      "The page holds only a web link to a different voice demo. It is not taught."
+     ],
+     "core": false,
+     "coreReason": ""
+    }
+   ],
+   "moduleId": "module3",
+   "workspaceGroup": "lectures"
   }
  ],
  "questions": [
@@ -2934,7 +4258,7 @@
    ],
    "correctOption": "a",
    "edition": "2026-10-20-v4",
-   "priority": 1.335511
+   "priority": 1.336014
   },
   {
    "id": "ling285-l19-mcq-002",
@@ -2981,7 +4305,7 @@
    ],
    "correctOption": "a",
    "edition": "2026-10-20-v4",
-   "priority": 1.560964
+   "priority": 1.561093
   },
   {
    "id": "ling285-l19-mcq-003",
@@ -3075,7 +4399,7 @@
    ],
    "correctOption": "c",
    "edition": "2026-10-20-v4",
-   "priority": 1.574088
+   "priority": 1.567345
   },
   {
    "id": "ling285-l19-mcq-005",
@@ -3122,7 +4446,7 @@
    ],
    "correctOption": "b",
    "edition": "2026-10-20-v4",
-   "priority": 1.430292
+   "priority": 1.435147
   },
   {
    "id": "ling285-l19-mcq-006",
@@ -3216,7 +4540,7 @@
    ],
    "correctOption": "b",
    "edition": "2026-10-20-v4",
-   "priority": 1.31596
+   "priority": 1.315622
   },
   {
    "id": "ling285-l19-mcq-008",
@@ -3263,7 +4587,7 @@
    ],
    "correctOption": "c",
    "edition": "2026-10-20-v4",
-   "priority": 1.308767
+   "priority": 1.31071
   },
   {
    "id": "ling285-l19-mcq-009",
@@ -3310,7 +4634,7 @@
    ],
    "correctOption": "d",
    "edition": "2026-10-20-v4",
-   "priority": 1.322419
+   "priority": 1.321432
   },
   {
    "id": "ling285-l19-mcq-010",
@@ -3357,7 +4681,7 @@
    ],
    "correctOption": "b",
    "edition": "2026-10-20-v4",
-   "priority": 1.596308
+   "priority": 1.584498
   },
   {
    "id": "ling285-l19-mcq-011",
@@ -3404,7 +4728,7 @@
    ],
    "correctOption": "a",
    "edition": "2026-10-20-v4",
-   "priority": 1.573894
+   "priority": 1.571373
   },
   {
    "id": "ling285-l19-mcq-012",
@@ -3451,7 +4775,7 @@
    ],
    "correctOption": "a",
    "edition": "2026-10-20-v4",
-   "priority": 1.309959
+   "priority": 1.309581
   },
   {
    "id": "ling285-l19-mcq-013",
@@ -3498,7 +4822,7 @@
    ],
    "correctOption": "d",
    "edition": "2026-10-20-v4",
-   "priority": 1.541372
+   "priority": 1.537414
   },
   {
    "id": "ling285-l19-mcq-014",
@@ -3545,7 +4869,7 @@
    ],
    "correctOption": "d",
    "edition": "2026-10-20-v4",
-   "priority": 1.357768
+   "priority": 1.359633
   },
   {
    "id": "ling285-l19-mcq-015",
@@ -3639,7 +4963,7 @@
    ],
    "correctOption": "c",
    "edition": "2026-10-20-v4",
-   "priority": 1.339417
+   "priority": 1.335891
   },
   {
    "id": "ling285-l19-mcq-017",
@@ -3686,7 +5010,7 @@
    ],
    "correctOption": "a",
    "edition": "2026-10-20-v4",
-   "priority": 1.604498
+   "priority": 1.605489
   },
   {
    "id": "ling285-l19-mcq-018",
@@ -3733,7 +5057,7 @@
    ],
    "correctOption": "c",
    "edition": "2026-10-20-v4",
-   "priority": 1.222919
+   "priority": 1.221348
   },
   {
    "id": "ling285-l19-mcq-019",
@@ -3780,7 +5104,7 @@
    ],
    "correctOption": "d",
    "edition": "2026-10-20-v4",
-   "priority": 1.561373
+   "priority": 1.554606
   },
   {
    "id": "ling285-l19-mcq-020",
@@ -3827,7 +5151,7 @@
    ],
    "correctOption": "c",
    "edition": "2026-10-20-v4",
-   "priority": 1.356456
+   "priority": 1.358528
   },
   {
    "id": "ling285-l19-mcq-021",
@@ -3874,7 +5198,7 @@
    ],
    "correctOption": "b",
    "edition": "2026-10-20-v4",
-   "priority": 1.542258
+   "priority": 1.538048
   },
   {
    "id": "ling285-l19-mcq-022",
@@ -3921,7 +5245,7 @@
    ],
    "correctOption": "a",
    "edition": "2026-10-20-v4",
-   "priority": 1.331436
+   "priority": 1.329915
   },
   {
    "id": "ling285-l19-mcq-023",
@@ -3968,7 +5292,7 @@
    ],
    "correctOption": "d",
    "edition": "2026-10-20-v4",
-   "priority": 1.612138
+   "priority": 1.598027
   },
   {
    "id": "ling285-l19-mcq-024",
@@ -4015,7 +5339,7 @@
    ],
    "correctOption": "b",
    "edition": "2026-10-20-v4",
-   "priority": 1.324393
+   "priority": 1.322931
   },
   {
    "id": "ling285-l19-mcq-025",
@@ -4062,7 +5386,7 @@
    ],
    "correctOption": "a",
    "edition": "2026-10-20-v4",
-   "priority": 1.173607
+   "priority": 1.16514
   },
   {
    "id": "ling285-l19-written-001",
@@ -4086,7 +5410,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.17441
+   "priority": 1.165583
   },
   {
    "id": "ling285-l19-written-002",
@@ -4110,7 +5434,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.542815
+   "priority": 1.53838
   },
   {
    "id": "ling285-l19-written-003",
@@ -4134,7 +5458,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.558734
+   "priority": 1.561235
   },
   {
    "id": "ling285-l19-written-004",
@@ -4158,7 +5482,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.576935
+   "priority": 1.567739
   },
   {
    "id": "ling285-l19-written-005",
@@ -4182,7 +5506,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.124192
+   "priority": 1.1262
   },
   {
    "id": "ling285-l19-written-006",
@@ -4206,7 +5530,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.533881
+   "priority": 1.533643
   },
   {
    "id": "ling285-l19-written-007",
@@ -4230,7 +5554,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.136055
+   "priority": 1.135496
   },
   {
    "id": "ling285-l19-written-008",
@@ -4254,7 +5578,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.682531
+   "priority": 1.667746
   },
   {
    "id": "ling285-l19-written-009",
@@ -4278,7 +5602,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.323581
+   "priority": 1.321249
   },
   {
    "id": "ling285-l19-written-010",
@@ -4302,7 +5626,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.542624
+   "priority": 1.542041
   },
   {
    "id": "ling285-l19-written-011",
@@ -4326,7 +5650,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.376454
+   "priority": 1.375415
   },
   {
    "id": "ling285-l19-written-012",
@@ -4350,7 +5674,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.346044
+   "priority": 1.341763
   },
   {
    "id": "ling285-l19-written-013",
@@ -4374,7 +5698,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.524278
+   "priority": 1.524973
   },
   {
    "id": "ling285-l19-written-014",
@@ -4398,7 +5722,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.559045
+   "priority": 1.559763
   },
   {
    "id": "ling285-l19-written-015",
@@ -4422,7 +5746,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.308247
+   "priority": 1.309437
   },
   {
    "id": "ling285-l19-written-016",
@@ -4446,7 +5770,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.375062
+   "priority": 1.366104
   },
   {
    "id": "ling285-l19-written-017",
@@ -4470,7 +5794,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.367351
+   "priority": 1.367778
   },
   {
    "id": "ling285-l19-written-018",
@@ -4494,7 +5818,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.330644
+   "priority": 1.32933
   },
   {
    "id": "ling285-l19-written-019",
@@ -4518,7 +5842,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.551808
+   "priority": 1.552512
   },
   {
    "id": "ling285-l19-written-020",
@@ -4542,7 +5866,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.567044
+   "priority": 1.563968
   },
   {
    "id": "ling285-l19-written-021",
@@ -4566,7 +5890,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.551593
+   "priority": 1.552556
   },
   {
    "id": "ling285-l19-written-022",
@@ -4590,7 +5914,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.55191
+   "priority": 1.553199
   },
   {
    "id": "ling285-l19-written-023",
@@ -4614,7 +5938,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.159461
+   "priority": 1.161513
   },
   {
    "id": "ling285-l19-written-024",
@@ -4638,7 +5962,7 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.409986
+   "priority": 1.411695
   },
   {
    "id": "ling285-l19-written-025",
@@ -4662,7 +5986,1782 @@
    "examKeyRefs": [],
    "examReviewRefs": [],
    "edition": "2026-10-20-v4",
-   "priority": 1.417668
+   "priority": 1.419483
+  },
+  {
+   "id": "ling285-l21-mcq-001",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What does an LLM learn about a sequence?",
+   "answer": "Its regularity, which is what tends to come next given what has come so far.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    }
+   ],
+   "topic": "Sequence regularity",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "The meaning of each word, one word at a time, with no order.",
+     "feedback": "Order is the point. The LLM learns what tends to come next in the sequence.",
+     "id": "a"
+    },
+    {
+     "text": "A fixed list of rules that a person wrote for it.",
+     "feedback": "Nobody writes the rules. The LLM learns what tends to come next from the sequences it is trained on.",
+     "id": "b"
+    },
+    {
+     "text": "Its regularity, which is what tends to come next given what has come so far.",
+     "feedback": "Its regularity, which is what tends to come next given what has come so far.",
+     "id": "c"
+    },
+    {
+     "text": "Only the first item of each sequence.",
+     "feedback": "The LLM uses everything that has come so far to predict what tends to come next.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "c",
+   "edition": "2026-10-20-v4",
+   "priority": 1.37422
+  },
+  {
+   "id": "ling285-l21-mcq-002",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "In terms of LLMs, what is a voice assistant?",
+   "answer": "A group of LLMs put together to converse with humans.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    }
+   ],
+   "topic": "Voice assistant",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "A group of LLMs put together to converse with humans.",
+     "feedback": "A group of LLMs put together to converse with humans.",
+     "id": "a"
+    },
+    {
+     "text": "A text LLM with no sound in it.",
+     "feedback": "A voice assistant converses with humans in sound. It is a group of LLMs put together for that job.",
+     "id": "b"
+    },
+    {
+     "text": "A list of recorded answers that are played back.",
+     "feedback": "Nothing is played back from a list. A group of LLMs produces the conversation.",
+     "id": "c"
+    },
+    {
+     "text": "One neuron with a very large number of weights.",
+     "feedback": "A voice assistant is a group of LLMs, and each LLM is many neural networks working together.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "a",
+   "edition": "2026-10-20-v4",
+   "priority": 1.3
+  },
+  {
+   "id": "ling285-l21-mcq-003",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Ben says “mm-hm” while Ana is still talking. What is Ben doing?",
+   "answer": "He is listening out loud.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    }
+   ],
+   "topic": "Listening out loud",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "He has stopped listening.",
+     "feedback": "The “mm-hm” means the opposite. Ben is listening, and he says so out loud.",
+     "id": "a"
+    },
+    {
+     "text": "He is taking the turn away from Ana.",
+     "feedback": "Ana keeps talking. The “mm-hm” only tells her that Ben is listening.",
+     "id": "b"
+    },
+    {
+     "text": "He is listening out loud.",
+     "feedback": "He is listening out loud.",
+     "id": "c"
+    },
+    {
+     "text": "He is waiting for Ana to say “over.”",
+     "feedback": "Saying “over” belongs to a walkie-talkie. In real talk Ben can make a sound while Ana is speaking.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "c",
+   "edition": "2026-10-20-v4",
+   "priority": 1.3
+  },
+  {
+   "id": "ling285-l21-mcq-004",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "About how long is the gap between turns when people talk?",
+   "answer": "About 0.2 seconds on average, and often there is no gap at all.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    }
+   ],
+   "topic": "Gap between turns",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "About 2 seconds on average.",
+     "feedback": "People answer in a fraction of a second. The average gap is about 0.2 seconds.",
+     "id": "a"
+    },
+    {
+     "text": "About 0.2 seconds on average, and often there is no gap at all.",
+     "feedback": "About 0.2 seconds on average, and often there is no gap at all.",
+     "id": "b"
+    },
+    {
+     "text": "There is always a long, clean gap.",
+     "feedback": "Often there is no gap at all, and one person can start before the other has finished.",
+     "id": "c"
+    },
+    {
+     "text": "About 80 milliseconds, every time.",
+     "feedback": "The number 80 milliseconds is the length of one of Mimi’s slices. The average gap between turns is about 0.2 seconds.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "b",
+   "edition": "2026-10-20-v4",
+   "priority": 1.370273
+  },
+  {
+   "id": "ling285-l21-mcq-005",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What does half-duplex mean?",
+   "answer": "One direction is open at a time, as on a walkie-talkie.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 4
+    }
+   ],
+   "topic": "Half-duplex",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "Half of the words are lost.",
+     "feedback": "Half-duplex is about direction. One direction is open at a time, and the other waits.",
+     "id": "a"
+    },
+    {
+     "text": "Two people share one voice.",
+     "feedback": "Each person has a voice. They take turns because only one direction is open at a time.",
+     "id": "b"
+    },
+    {
+     "text": "Both directions are open all the time.",
+     "feedback": "That is full-duplex, as on a telephone. Half-duplex carries one direction at a time.",
+     "id": "c"
+    },
+    {
+     "text": "One direction is open at a time, as on a walkie-talkie.",
+     "feedback": "One direction is open at a time, as on a walkie-talkie.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "d",
+   "edition": "2026-10-20-v4",
+   "priority": 1.31485
+  },
+  {
+   "id": "ling285-l21-mcq-006",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What does full-duplex mean?",
+   "answer": "Both directions are open all the time, as on a telephone.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 4
+    }
+   ],
+   "topic": "Full-duplex",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "The line is open only while someone is silent.",
+     "feedback": "Both directions stay open all the time, whether a person is talking or silent.",
+     "id": "a"
+    },
+    {
+     "text": "Both directions are open all the time, as on a telephone.",
+     "feedback": "Both directions are open all the time, as on a telephone.",
+     "id": "b"
+    },
+    {
+     "text": "One direction is open at a time.",
+     "feedback": "That is half-duplex, as on a walkie-talkie. In full-duplex both directions are open all the time.",
+     "id": "c"
+    },
+    {
+     "text": "Each person waits for the other to say “over.”",
+     "feedback": "Waiting for “over” belongs to half-duplex. In full-duplex nobody has to wait.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "b",
+   "edition": "2026-10-20-v4",
+   "priority": 1.340698
+  },
+  {
+   "id": "ling285-l21-mcq-007",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "In the relay of four systems, which order do the systems work in?",
+   "answer": "Voice activity detection, then speech recognition, then a text LLM, then speech synthesis.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    }
+   ],
+   "topic": "Order of the relay",
+   "pattern": "procedure",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "All four systems work at the same time.",
+     "feedback": "Each system waits for the one before it to finish, so they work one after another.",
+     "id": "a"
+    },
+    {
+     "text": "Speech recognition, then voice activity detection, then speech synthesis, then a text LLM.",
+     "feedback": "The relay first decides that the person has stopped talking. The text LLM writes the reply before it is turned into speech.",
+     "id": "b"
+    },
+    {
+     "text": "Voice activity detection, then speech recognition, then a text LLM, then speech synthesis.",
+     "feedback": "Voice activity detection, then speech recognition, then a text LLM, then speech synthesis.",
+     "id": "c"
+    },
+    {
+     "text": "Speech synthesis, then a text LLM, then speech recognition, then voice activity detection.",
+     "feedback": "That is the order backward. The relay starts by deciding that the person has stopped talking and ends by turning the reply into speech.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "c",
+   "edition": "2026-10-20-v4",
+   "priority": 1.184004
+  },
+  {
+   "id": "ling285-l21-mcq-008",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "In the relay of four systems, which part reasons?",
+   "answer": "The text LLM that writes the reply.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    }
+   ],
+   "topic": "The part that reasons",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "Voice activity detection.",
+     "feedback": "Voice activity detection only decides whether the person has stopped talking.",
+     "id": "a"
+    },
+    {
+     "text": "The text LLM that writes the reply.",
+     "feedback": "The text LLM that writes the reply.",
+     "id": "b"
+    },
+    {
+     "text": "Speech synthesis.",
+     "feedback": "Speech synthesis only turns the reply into speech.",
+     "id": "c"
+    },
+    {
+     "text": "Speech recognition.",
+     "feedback": "Speech recognition only turns the speech into text.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "b",
+   "edition": "2026-10-20-v4",
+   "priority": 1.378375
+  },
+  {
+   "id": "ling285-l21-mcq-009",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why does the relay lose the tone of a voice?",
+   "answer": "The speech is turned into text, and text carries the words only.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "topic": "Tone",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "The microphone cannot pick up a sigh or a laugh.",
+     "feedback": "The sound is picked up. The tone is lost at the step where speech becomes text.",
+     "id": "a"
+    },
+    {
+     "text": "The speech is turned into text, and text carries the words only.",
+     "feedback": "The speech is turned into text, and text carries the words only.",
+     "id": "b"
+    },
+    {
+     "text": "The delays between the systems add up.",
+     "feedback": "The delays explain the loss of time. Tone is lost because text carries the words only.",
+     "id": "c"
+    },
+    {
+     "text": "The text LLM removes the tone on purpose.",
+     "feedback": "The text LLM never receives the tone. Text carries the words only.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "b",
+   "edition": "2026-10-20-v4",
+   "priority": 1.543867
+  },
+  {
+   "id": "ling285-l21-mcq-010",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why does the relay answer more slowly than a person?",
+   "answer": "Each system waits for the one before it, so the delays add up to seconds.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "topic": "Time",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "People answer slowly too, so the relay matches them.",
+     "feedback": "People answer in a fraction of a second. The relay takes seconds.",
+     "id": "a"
+    },
+    {
+     "text": "The text LLM needs seconds to choose each word.",
+     "feedback": "The delay does not come from one part. Each of the four systems adds its own delay, and the delays add up.",
+     "id": "b"
+    },
+    {
+     "text": "The relay waits for the person to say “over.”",
+     "feedback": "The relay waits for its own systems. Each one has to finish before the next one starts.",
+     "id": "c"
+    },
+    {
+     "text": "Each system waits for the one before it, so the delays add up to seconds.",
+     "feedback": "Each system waits for the one before it, so the delays add up to seconds.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "d",
+   "edition": "2026-10-20-v4",
+   "priority": 1.563427
+  },
+  {
+   "id": "ling285-l21-mcq-011",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What is the idea behind Moshi?",
+   "answer": "A conversation is a sequence, so one LLM can learn its regularity directly in sound, with both voices in it.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ],
+   "topic": "One model",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "A conversation is a set of rules, so a person writes them into the program.",
+     "feedback": "Nobody writes the rules. One LLM learns the regularity of the conversation.",
+     "id": "a"
+    },
+    {
+     "text": "A conversation has one voice at a time, so the other voice is left out.",
+     "feedback": "Both voices are in the sequence that Moshi learns.",
+     "id": "b"
+    },
+    {
+     "text": "A conversation is text, so four systems pass it along.",
+     "feedback": "Passing text along four systems is the relay. Moshi is one model with sound in and sound out.",
+     "id": "c"
+    },
+    {
+     "text": "A conversation is a sequence, so one LLM can learn its regularity directly in sound, with both voices in it.",
+     "feedback": "A conversation is a sequence, so one LLM can learn its regularity directly in sound, with both voices in it.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "d",
+   "edition": "2026-10-20-v4",
+   "priority": 1.410388
+  },
+  {
+   "id": "ling285-l21-mcq-012",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Which of the four parts of Moshi answers the question of how it can listen and speak at once?",
+   "answer": "The two streams.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ],
+   "topic": "Two streams",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "The inner monologue.",
+     "feedback": "The inner monologue answers how Moshi keeps its words sensible.",
+     "id": "a"
+    },
+    {
+     "text": "The two LLMs.",
+     "feedback": "The two LLMs answer how Moshi can be fast enough.",
+     "id": "b"
+    },
+    {
+     "text": "Mimi.",
+     "feedback": "Mimi answers a different question, which is how sound becomes tokens.",
+     "id": "c"
+    },
+    {
+     "text": "The two streams.",
+     "feedback": "The two streams.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "d",
+   "edition": "2026-10-20-v4",
+   "priority": 1.307006
+  },
+  {
+   "id": "ling285-l21-mcq-013",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why can an LLM not read sound the way it reads text?",
+   "answer": "Sound is 24,000 numbers every second, with no fixed list and no symbols.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 9
+    }
+   ],
+   "topic": "Sound as numbers",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "Sound is 24,000 numbers every second, with no fixed list and no symbols.",
+     "feedback": "Sound is 24,000 numbers every second, with no fixed list and no symbols.",
+     "id": "a"
+    },
+    {
+     "text": "Sound cannot be measured.",
+     "feedback": "A microphone measures it 24,000 times every second. The problem is that the measurements are not symbols.",
+     "id": "b"
+    },
+    {
+     "text": "Sound is already a short row of symbols.",
+     "feedback": "That describes text. Sound is 24,000 numbers every second, with no list and no symbols.",
+     "id": "c"
+    },
+    {
+     "text": "Sound has too few numbers for an LLM to use.",
+     "feedback": "Sound has a great many numbers, 24,000 every second, and none of them is taken from a fixed list.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "a",
+   "edition": "2026-10-20-v4",
+   "priority": 1.566737
+  },
+  {
+   "id": "ling285-l21-mcq-014",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "In Mimi, what may pass between the encoder and the decoder?",
+   "answer": "Only tokens.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "topic": "The narrow gate",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "The raw sound.",
+     "feedback": "The raw sound stops at the encoder. Only tokens may pass to the decoder.",
+     "id": "a"
+    },
+    {
+     "text": "Anything, because the gate is wide.",
+     "feedback": "The gate is narrow. Only tokens may pass through it.",
+     "id": "b"
+    },
+    {
+     "text": "Only tokens.",
+     "feedback": "Only tokens.",
+     "id": "c"
+    },
+    {
+     "text": "Written words.",
+     "feedback": "Mimi does not pass words. Only tokens may pass.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "c",
+   "edition": "2026-10-20-v4",
+   "priority": 1.3
+  },
+  {
+   "id": "ling285-l21-mcq-015",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "With what main goal does SGD train Mimi’s two networks?",
+   "answer": "What comes out should sound like what went in.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "topic": "Goal of Mimi",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "What comes out should sound like what went in.",
+     "feedback": "What comes out should sound like what went in.",
+     "id": "a"
+    },
+    {
+     "text": "What comes out should be louder than what went in.",
+     "feedback": "Loudness is not the goal. The sound coming out should be like the sound going in.",
+     "id": "b"
+    },
+    {
+     "text": "What comes out should be text.",
+     "feedback": "Mimi gives back sound. The goal is that the sound coming out matches the sound going in.",
+     "id": "c"
+    },
+    {
+     "text": "What comes out should be silence.",
+     "feedback": "The goal is a match. The sound coming out should be like the sound going in.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "a",
+   "edition": "2026-10-20-v4",
+   "priority": 1.432585
+  },
+  {
+   "id": "ling285-l21-mcq-016",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "After Mimi, how many tokens stand for one second of speech?",
+   "answer": "100 tokens, which is 12.5 slices times 8 tokens.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ],
+   "topic": "Tokens per second",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "24,000 tokens.",
+     "feedback": "The number 24,000 is the count of numbers per second before Mimi. After Mimi there are 100 tokens.",
+     "id": "a"
+    },
+    {
+     "text": "100 tokens, which is 12.5 slices times 8 tokens.",
+     "feedback": "100 tokens, which is 12.5 slices times 8 tokens.",
+     "id": "b"
+    },
+    {
+     "text": "12.5 tokens.",
+     "feedback": "There are 12.5 slices per second. Each slice gives 8 tokens, so one second gives 100 tokens.",
+     "id": "c"
+    },
+    {
+     "text": "3 or 4 tokens.",
+     "feedback": "That is one second of talk as text. As sound, one second is 100 tokens.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "b",
+   "edition": "2026-10-20-v4",
+   "priority": 1.311763
+  },
+  {
+   "id": "ling285-l21-mcq-017",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "When one voice is quiet, what happens in its stream?",
+   "answer": "The stream keeps going, because silence is tokens too.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "topic": "Silence",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "The stream stops until the voice starts again.",
+     "feedback": "The stream does not stop. Quiet has its own tokens.",
+     "id": "a"
+    },
+    {
+     "text": "The clock stops ticking.",
+     "feedback": "The clock keeps ticking every 80 milliseconds, and each tick holds tokens for both streams.",
+     "id": "b"
+    },
+    {
+     "text": "The stream keeps going, because silence is tokens too.",
+     "feedback": "The stream keeps going, because silence is tokens too.",
+     "id": "c"
+    },
+    {
+     "text": "The stream is handed to the other voice.",
+     "feedback": "Nobody is handed the turn. Both streams run all the time.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "c",
+   "edition": "2026-10-20-v4",
+   "priority": 1.368479
+  },
+  {
+   "id": "ling285-l21-mcq-018",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "How often does the clock tick for Moshi’s two streams?",
+   "answer": "Every 80 milliseconds.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "topic": "The clock",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "Every 20 milliseconds.",
+     "feedback": "One tick is 80 milliseconds, the same length as one of Mimi’s slices.",
+     "id": "a"
+    },
+    {
+     "text": "Once per second.",
+     "feedback": "One second holds 12.5 ticks, because each tick is 80 milliseconds.",
+     "id": "b"
+    },
+    {
+     "text": "Every 0.2 seconds.",
+     "feedback": "About 0.2 seconds is the average gap between human turns. The clock ticks every 80 milliseconds.",
+     "id": "c"
+    },
+    {
+     "text": "Every 80 milliseconds.",
+     "feedback": "Every 80 milliseconds.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "d",
+   "edition": "2026-10-20-v4",
+   "priority": 1.352516
+  },
+  {
+   "id": "ling285-l21-mcq-019",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "The user pauses in the middle of a thought. What does Moshi do?",
+   "answer": "Moshi stays quiet and waits.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "topic": "Mid-thought pause",
+   "pattern": "prediction",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "Moshi stays quiet and waits.",
+     "feedback": "Moshi stays quiet and waits.",
+     "id": "a"
+    },
+    {
+     "text": "Moshi asks the user to say “over.”",
+     "feedback": "Nobody has to say “over.” Moshi waits because more speech usually follows a pause in mid-sentence.",
+     "id": "b"
+    },
+    {
+     "text": "Moshi answers almost at once.",
+     "feedback": "That is what Moshi does when the user finishes a question. After a pause in mid-thought it waits.",
+     "id": "c"
+    },
+    {
+     "text": "Moshi stops talking.",
+     "feedback": "Moshi was not talking. It stays quiet and waits for the user to go on.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "a",
+   "edition": "2026-10-20-v4",
+   "priority": 1.218598
+  },
+  {
+   "id": "ling285-l21-mcq-020",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Where does Moshi’s sense of when to speak come from?",
+   "answer": "From the regularities of real conversations, which SGD found.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "topic": "Learned timing",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "From the regularities of real conversations, which SGD found.",
+     "feedback": "From the regularities of real conversations, which SGD found.",
+     "id": "a"
+    },
+    {
+     "text": "From voice activity detection.",
+     "feedback": "Voice activity detection belongs to the relay. Moshi learned its timing from real conversations.",
+     "id": "b"
+    },
+    {
+     "text": "From rules that the programmers wrote.",
+     "feedback": "Nobody wrote these rules. They are regularities of real conversations, and SGD found them.",
+     "id": "c"
+    },
+    {
+     "text": "From a timer that waits a fixed number of seconds.",
+     "feedback": "There is no fixed timer. The timing is a regularity that SGD found in real conversations.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "a",
+   "edition": "2026-10-20-v4",
+   "priority": 1.548793
+  },
+  {
+   "id": "ling285-l21-mcq-021",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What happens to a model that learns from sound tokens alone?",
+   "answer": "It talks smoothly, but what it says makes less sense.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 14
+    }
+   ],
+   "topic": "Sound alone",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "It talks smoothly, but what it says makes less sense.",
+     "feedback": "It talks smoothly, but what it says makes less sense.",
+     "id": "a"
+    },
+    {
+     "text": "It makes good sense, but it talks in a broken way.",
+     "feedback": "It is the other way around. The talk is smooth, and the sense is weaker.",
+     "id": "b"
+    },
+    {
+     "text": "It learns language faster than a text LLM.",
+     "feedback": "Sound tokens alone are a hard way to learn language, because the words are spread thinly over many tokens.",
+     "id": "c"
+    },
+    {
+     "text": "It cannot produce any sound.",
+     "feedback": "It does produce smooth talk. What suffers is the sense of the words.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "a",
+   "edition": "2026-10-20-v4",
+   "priority": 1.575177
+  },
+  {
+   "id": "ling285-l21-mcq-022",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Inside each tick, which comes first, the word or its sound?",
+   "answer": "The word comes first, then its sound.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "topic": "Word first",
+   "pattern": "procedure",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "They come at exactly the same moment, with no order.",
+     "feedback": "There is an order inside the tick. The word comes first, then its sound.",
+     "id": "a"
+    },
+    {
+     "text": "The sound comes first, then the word.",
+     "feedback": "Moshi settles the word first. The sound of the word follows.",
+     "id": "b"
+    },
+    {
+     "text": "Only the sound is produced, and no word is written.",
+     "feedback": "Moshi writes each of its own words at the tick where it begins to say it.",
+     "id": "c"
+    },
+    {
+     "text": "The word comes first, then its sound.",
+     "feedback": "The word comes first, then its sound.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "d",
+   "edition": "2026-10-20-v4",
+   "priority": 1.136309
+  },
+  {
+   "id": "ling285-l21-mcq-023",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "In the inner monologue, whose words are written as text?",
+   "answer": "Only Moshi’s own words.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "topic": "Whose words",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "Only the user’s words.",
+     "feedback": "The user’s speech stays as sound. Only Moshi’s own words are written.",
+     "id": "a"
+    },
+    {
+     "text": "Only Moshi’s own words.",
+     "feedback": "Only Moshi’s own words.",
+     "id": "b"
+    },
+    {
+     "text": "Nobody’s words.",
+     "feedback": "Moshi writes its own words as it speaks them.",
+     "id": "c"
+    },
+    {
+     "text": "The words of both voices.",
+     "feedback": "There is one text row, and it holds Moshi’s words. The user’s speech stays as sound.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "b",
+   "edition": "2026-10-20-v4",
+   "priority": 1.381927
+  },
+  {
+   "id": "ling285-l21-mcq-024",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Which training step teaches Moshi overlap?",
+   "answer": "Step 3, with audio separated by speaker and 2,000 hours of phone calls with each side on its own channel.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ],
+   "topic": "Learning overlap",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "Step 2, with 7 million hours of audio as a single stream.",
+     "feedback": "A single stream has one row. Overlap needs two rows, which come in step 3.",
+     "id": "a"
+    },
+    {
+     "text": "Step 4, with scripted dialogues.",
+     "feedback": "Step 4 teaches Moshi to help, in one steady voice. Overlap is learned in step 3.",
+     "id": "b"
+    },
+    {
+     "text": "Step 3, with audio separated by speaker and 2,000 hours of phone calls with each side on its own channel.",
+     "feedback": "Step 3, with audio separated by speaker and 2,000 hours of phone calls with each side on its own channel.",
+     "id": "c"
+    },
+    {
+     "text": "Step 1, with text only.",
+     "feedback": "Step 1 trains Helium, a text LLM. It learns language there, not overlap.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "c",
+   "edition": "2026-10-20-v4",
+   "priority": 1.359164
+  },
+  {
+   "id": "ling285-l21-mcq-025",
+   "type": "mcq",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Is duplex an extra feature added on top of Moshi?",
+   "answer": "No. It is what the sequence looks like when both voices are in it.",
+   "rubric": [
+    "Identify the source-supported relationship.",
+    "Distinguish it from the stated alternative explanations."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "topic": "Duplex",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "options": [
+    {
+     "text": "Yes. A separate system for interruptions was added at the end.",
+     "feedback": "No separate system was added. Duplex follows from having both voices in the sequence.",
+     "id": "a"
+    },
+    {
+     "text": "No. Moshi is half-duplex.",
+     "feedback": "Moshi listens and speaks at the same time. That comes from both voices being in the sequence.",
+     "id": "b"
+    },
+    {
+     "text": "No. It is what the sequence looks like when both voices are in it.",
+     "feedback": "No. It is what the sequence looks like when both voices are in it.",
+     "id": "c"
+    },
+    {
+     "text": "Yes. It comes from voice activity detection.",
+     "feedback": "Voice activity detection belongs to the relay. Moshi has both voices in one sequence.",
+     "id": "d"
+    }
+   ],
+   "correctOption": "c",
+   "edition": "2026-10-20-v4",
+   "priority": 1.334268
+  },
+  {
+   "id": "ling285-l21-written-001",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Name the three ideas that a voice assistant is built from.",
+   "answer": "The first idea is that LLMs learn the regularity of sequences, which is what tends to come next given what has come so far. The second idea is that an LLM is many neural networks working together, and each one does a small part of the job. The third idea is that they are trained by SGD, which is a small correction repeated a very great number of times.",
+   "rubric": [
+    "Give sequence regularity and many neural networks working together.",
+    "Give training by SGD as a small correction repeated many times."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 2
+    }
+   ],
+   "topic": "Three ideas",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.441205
+  },
+  {
+   "id": "ling285-l21-written-002",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why is a conversation described as two streams of sound running side by side?",
+   "answer": "A conversation is two streams of sound because both people can make sound at the same time. Ben says “mm-hm” while Ana is still talking, which is listening out loud. Ben also starts before Ana has finished. Between turns the gap is only about 0.2 seconds on average, and often there is no gap at all.",
+   "rubric": [
+    "Give the “mm-hm” during the other person’s turn or the early start.",
+    "Give the very short gap between turns."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    }
+   ],
+   "topic": "Two streams of sound",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.345647
+  },
+  {
+   "id": "ling285-l21-written-003",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What is the similarity between half-duplex and full-duplex, and what is the difference?",
+   "answer": "The similarity is that both carry speech in two directions between two people. The difference is when each direction is open. In half-duplex only one direction is open at a time, so each person waits for the other to say “over,” as on a walkie-talkie. In full-duplex both directions are open all the time, as on a telephone.",
+   "rubric": [
+    "State that both carry speech in two directions.",
+    "Contrast one direction at a time with both directions open all the time."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 4
+    }
+   ],
+   "topic": "Half and full",
+   "pattern": "comparison",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.159496
+  },
+  {
+   "id": "ling285-l21-written-004",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What is a Duplex Conversation System?",
+   "answer": "A duplex conversation system is a system that listens and speaks at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says. This is because both directions are open all the time, as on a telephone, so nobody is handed the turn. There is never a moment when the system is not listening, and never a moment when it is not producing something, because silence is tokens too.",
+   "rubric": [
+    "State that it listens and speaks at the same time, with both directions always open.",
+    "Describe the two streams that both run all the time, with silence as tokens."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "topic": "Duplex conversation system",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.424683
+  },
+  {
+   "id": "ling285-l21-written-005",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Describe the relay of four systems in the order they work.",
+   "answer": "The relay is four separate systems that work one after another. First, voice activity detection decides whether the person has stopped talking. Next, speech recognition turns the speech into text. Then a text LLM writes a reply, and it is the only part that reasons. Last, speech synthesis turns the reply into speech. Each system waits for the one before it to finish.",
+   "rubric": [
+    "Give the four systems in order.",
+    "State that each system waits for the one before it."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    }
+   ],
+   "topic": "The relay",
+   "pattern": "procedure",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.167782
+  },
+  {
+   "id": "ling285-l21-written-006",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Name the three things the relay loses, and say why each one is lost.",
+   "answer": "The relay loses time, tone and overlap. It loses time because each system adds its own delay, so the delays add up to seconds, while people answer in a fraction of a second. It loses tone because text carries the words only, so a sigh, a laugh or a worried voice is gone. It loses overlap because it needs clean turns, so it cannot say “mm-hm” and cannot be interrupted gracefully.",
+   "rubric": [
+    "Name time, tone and overlap.",
+    "Give the cause of each loss."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "topic": "Three losses",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.372709
+  },
+  {
+   "id": "ling285-l21-written-007",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why can the relay not say “mm-hm” while a person is talking?",
+   "answer": "The relay cannot say “mm-hm” because it needs clean turns. It has to know that the person has stopped talking before the next system can start. In real conversation both people can make sound at the same time, so the relay cannot do what people do.",
+   "rubric": [
+    "State that the relay needs clean turns.",
+    "Connect this to waiting until the person has stopped talking."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 6
+    }
+   ],
+   "topic": "Clean turns",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.625627
+  },
+  {
+   "id": "ling285-l21-written-008",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What is the similarity between the relay and Moshi, and what is the difference?",
+   "answer": "The similarity is that both take in a person’s speech and give speech back. The difference is how many systems do the work and what they pass along. The relay is four systems that wait for each other, and it turns the speech into text in the middle. Moshi is one model with sound in and sound out, and both happen all the time.",
+   "rubric": [
+    "State that both take speech in and give speech back.",
+    "Contrast four waiting systems that pass text with one model that works in sound."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ],
+   "topic": "Relay and Moshi",
+   "pattern": "comparison",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.210187
+  },
+  {
+   "id": "ling285-l21-written-009",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
+   "answer": "The first difficulty is that sound does not come as tokens. It is 24,000 numbers every second, so it has to be turned into tokens first. The second difficulty is listening and speaking at once, which needs two streams that both run all the time. The third difficulty is keeping the words sensible, because the words are spread thinly over many sound tokens. The fourth difficulty is being fast enough, because people answer in a fraction of a second.",
+   "rubric": [
+    "Give turning sound into tokens and listening and speaking at once.",
+    "Give keeping the words sensible and being fast enough."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ],
+   "topic": "Difficulties of duplex",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.335207
+  },
+  {
+   "id": "ling285-l21-written-010",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Name the four parts of Moshi and the question each one answers.",
+   "answer": "The first part is Mimi, which answers how sound becomes tokens. The second part is the two streams, which answer how Moshi can listen and speak at once. The third part is the inner monologue, which answers how Moshi keeps its words sensible. The fourth part is the two LLMs, which answer how Moshi can be fast enough.",
+   "rubric": [
+    "Name Mimi and the two streams with their questions.",
+    "Name the inner monologue and the two LLMs with their questions."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 8
+    }
+   ],
+   "topic": "Four parts",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.353024
+  },
+  {
+   "id": "ling285-l21-written-011",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What is the similarity between text and sound as input for an LLM, and what is the difference?",
+   "answer": "The similarity is that both are sequences that an LLM could learn the regularity of. The difference is the form they arrive in. Text is already symbols, and each symbol is taken from a fixed list. Sound is 24,000 numbers every second, with no list and no symbols. So sound has to be turned into tokens before an LLM can learn from it.",
+   "rubric": [
+    "State that text is already symbols from a fixed list.",
+    "State that sound is 24,000 numbers per second with no list, so it must become tokens."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 9
+    }
+   ],
+   "topic": "Text and sound",
+   "pattern": "comparison",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.16552
+  },
+  {
+   "id": "ling285-l21-written-012",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Describe how Mimi turns sound into tokens and back into sound.",
+   "answer": "Mimi is two neural networks with a narrow gate between them. The encoder takes the sound in and turns it into tokens. Only tokens may pass through the gate. The decoder takes the tokens and turns them back into sound. Mimi cuts the sound into slices of 80 milliseconds, which makes 12.5 slices per second.",
+   "rubric": [
+    "Describe the encoder, the gate for tokens and the decoder.",
+    "Give the slices of 80 milliseconds."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "topic": "How Mimi works",
+   "pattern": "procedure",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.238675
+  },
+  {
+   "id": "ling285-l21-written-013",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why must the tokens in the middle of Mimi carry everything that matters about the sound?",
+   "answer": "The tokens must carry everything that matters because of how Mimi is trained. SGD trains both networks so that what comes out sounds like what went in. Only tokens may pass from the encoder to the decoder. So the decoder can only rebuild the sound from what the tokens hold.",
+   "rubric": [
+    "Give the goal that the output should sound like the input.",
+    "State that only tokens pass, so they must hold what matters."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 10
+    }
+   ],
+   "topic": "What the tokens carry",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.589698
+  },
+  {
+   "id": "ling285-l21-written-014",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why does one second of speech become 100 tokens?",
+   "answer": "One second of speech becomes 100 tokens because of how Mimi slices the sound. Each slice is 80 milliseconds, so there are 12.5 slices in one second. Each slice gives 8 tokens. So one second gives 12.5 times 8, which is 100 tokens.",
+   "rubric": [
+    "Give 12.5 slices per second from slices of 80 milliseconds.",
+    "Give 8 tokens per slice."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ],
+   "topic": "One hundred tokens",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.341088
+  },
+  {
+   "id": "ling285-l21-written-015",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "How can Moshi listen and speak at the same time?",
+   "answer": "Moshi can listen and speak at the same time because it keeps two streams on one clock. One stream is what Moshi hears, and the other stream is what Moshi says. The clock ticks every 80 milliseconds, and both streams move forward together at every tick. Both streams run all the time, so nobody is handed the turn.",
+   "rubric": [
+    "Name the two streams, what it hears and what it says.",
+    "State that both advance at every tick and run all the time."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "topic": "Listening and speaking at once",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.354373
+  },
+  {
+   "id": "ling285-l21-written-016",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What does it mean that silence is tokens too?",
+   "answer": "It means that a quiet moment is still written into the sequence. When someone is quiet, the stream does not stop, because quiet has its own tokens. So silence is not a gap in the sequence. This is why Moshi is always listening and always producing something, even when what it produces is silence.",
+   "rubric": [
+    "State that the stream does not stop when a voice is quiet.",
+    "State that silence is part of the sequence, not a gap in it."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "topic": "Silence is tokens",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.312172
+  },
+  {
+   "id": "ling285-l21-written-017",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Describe what Moshi does when the user pauses in mid-thought, finishes a question, and cuts in.",
+   "answer": "When the user pauses in mid-thought, Moshi stays quiet and waits. When the user finishes a question, Moshi answers almost at once. When the user cuts in while Moshi is talking, Moshi stops talking. Nobody wrote these rules. They are regularities of real conversations, and SGD found them.",
+   "rubric": [
+    "Give the response in each of the three situations.",
+    "State that the timing was learned, not programmed."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "topic": "Three situations",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.320097
+  },
+  {
+   "id": "ling285-l21-written-018",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why does Moshi wait when the user pauses in the middle of a sentence?",
+   "answer": "Moshi waits because of a regularity in real conversations. A short pause in the middle of a sentence is usually followed by more speech from the same person. Moshi learned this from sequences with two streams, so it stays quiet. A relay system would jump in at the pause.",
+   "rubric": [
+    "State that a mid-sentence pause is usually followed by more speech from the same person.",
+    "State that this is a learned regularity."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 13
+    }
+   ],
+   "topic": "Waiting after a pause",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.532404
+  },
+  {
+   "id": "ling285-l21-written-019",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why are sound tokens alone a hard way to learn language?",
+   "answer": "Sound tokens alone are a hard way to learn language because the words are spread thinly over many sound tokens. One second of talk is about 3 or 4 tokens as text, and the same second is 100 tokens as sound. So to learn that one word follows another, the model has to look across hundreds of sound tokens. A model that learns from sound alone talks smoothly, but what it says makes less sense.",
+   "rubric": [
+    "Compare about 3 or 4 text tokens with 100 sound tokens for one second.",
+    "State that the model talks smoothly but makes less sense."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 14
+    }
+   ],
+   "topic": "Sound tokens alone",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.555415
+  },
+  {
+   "id": "ling285-l21-written-020",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What is the inner monologue, and how does it keep Moshi’s words sensible?",
+   "answer": "The inner monologue is a text row in which Moshi writes its own words as it speaks them. Each word is written at the tick where Moshi begins to say it. Inside each tick the word comes first, and then its sound. So the choice of words is made in text, where LLMs already handle words very well, and the sound follows.",
+   "rubric": [
+    "Describe the text row of Moshi’s own words, written as it speaks.",
+    "State that the word comes before its sound, so words are chosen in text."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "topic": "Inner monologue",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.353587
+  },
+  {
+   "id": "ling285-l21-written-021",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "In the row of Moshi’s words, what are the dots, and why is most of the row dots?",
+   "answer": "The dots are padding, which means there is nothing new to write at that tick. A word is written only at the tick where Moshi begins to say it. Between words there is nothing new to write, so those ticks hold padding. About 65 percent of the row is padding.",
+   "rubric": [
+    "Define padding as nothing new to write.",
+    "Connect it to a word being written only at the tick where it begins."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "topic": "Padding",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.360859
+  },
+  {
+   "id": "ling285-l21-written-022",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "These are the four training steps, out of order. (a) Audio separated by speaker, then phone calls with each side on its own channel. (b) Text only, with Helium. (c) Scripted dialogues spoken by a speech synthesizer. (d) A lot of speech as a single stream. Put them in the right order and say what is learned at each step.",
+   "answer": "The right order is (b), (d), (a), (c). First, Helium, a text LLM, is trained on text only and learns language. Next, the model is trained on 7 million hours of audio as a single stream, and it learns to speak and to line words up with sound. Then it is trained on audio separated by speaker and on 2,000 hours of phone calls with each side on its own channel, and it learns overlap. Last, it is trained on over 20,000 hours of scripted dialogues, and it learns to help, in one steady voice.",
+   "rubric": [
+    "Give the order b, d, a, c.",
+    "Name what is learned at each step."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ],
+   "topic": "Order of training",
+   "pattern": "procedure",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.15997
+  },
+  {
+   "id": "ling285-l21-written-023",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What stays the same at every one of the four training steps?",
+   "answer": "The job stays the same at every step. The model predicts the next tokens, and SGD corrects it. Only the training data changes from step to step, from text, to speech, to two speakers, to scripted dialogues.",
+   "rubric": [
+    "State that the job is to predict the next tokens.",
+    "State that the data is what changes."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    }
+   ],
+   "topic": "Same job",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.371466
+  },
+  {
+   "id": "ling285-l21-written-024",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "What did each of the three ideas become in Moshi?",
+   "answer": "The idea that LLMs learn sequence regularity became a conversation as the sequence, with 17 tokens every 80 milliseconds and both voices in it. The idea of many neural networks became Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer. The idea of training by SGD became all of them trained step by step, always predicting what comes next.",
+   "rubric": [
+    "Give the conversation as the sequence with both voices in it.",
+    "Give the named networks and step-by-step training by SGD."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "topic": "What the ideas became",
+   "pattern": "interpretation",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.430807
+  },
+  {
+   "id": "ling285-l21-written-025",
+   "type": "written",
+   "moduleId": "module3",
+   "lectureId": "lecture21",
+   "prompt": "Why is duplex not an extra feature added on top of Moshi?",
+   "answer": "Duplex is not an extra feature because it follows from the sequence itself. Both voices are put into the sequence, and the model learns the regularity of that sequence. So listening and speaking at the same time is what the sequence looks like when both voices are in it.",
+   "rubric": [
+    "State that both voices are in the sequence.",
+    "State that duplex follows from learning that sequence."
+   ],
+   "sources": [
+    {
+     "collection": "lecture21",
+     "page": 17
+    }
+   ],
+   "topic": "Not an extra feature",
+   "pattern": "cause-effect",
+   "examKeyRefs": [],
+   "examReviewRefs": [],
+   "edition": "2026-10-20-v4",
+   "priority": 1.532998
   },
   {
    "id": "ling285-l20-mcq-001",
@@ -6562,6 +9661,116 @@
     {
      "collection": "lecture20",
      "page": 19
+    }
+   ],
+   "kind": "readiness",
+   "moduleIds": [
+    "module3"
+   ]
+  },
+  {
+   "title": "Explain what a duplex conversation system is",
+   "explanation": "Describe how people really talk, with listening out loud, early starts and almost no gap between turns. Explain half-duplex and full-duplex, and say why a duplex system is always listening and always producing something, with silence as tokens.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 3
+    },
+    {
+     "collection": "lecture21",
+     "page": 4
+    },
+    {
+     "collection": "lecture21",
+     "page": 12
+    }
+   ],
+   "kind": "readiness",
+   "moduleIds": [
+    "module3"
+   ]
+  },
+  {
+   "title": "Explain what the relay of four systems loses",
+   "explanation": "Give the four systems in order and say which one reasons. Explain why the relay loses time, tone and overlap, and how one model with sound in and sound out differs from it.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 5
+    },
+    {
+     "collection": "lecture21",
+     "page": 6
+    },
+    {
+     "collection": "lecture21",
+     "page": 7
+    }
+   ],
+   "kind": "readiness",
+   "moduleIds": [
+    "module3"
+   ]
+  },
+  {
+   "title": "Turn sound into tokens with Mimi",
+   "explanation": "Explain why sound does not come as tokens. Describe the encoder, the narrow gate and the decoder, the goal that what comes out should sound like what went in, and why one second of speech becomes 100 tokens.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 9
+    },
+    {
+     "collection": "lecture21",
+     "page": 10
+    },
+    {
+     "collection": "lecture21",
+     "page": 11
+    }
+   ],
+   "kind": "readiness",
+   "moduleIds": [
+    "module3"
+   ]
+  },
+  {
+   "title": "Explain two streams and the inner monologue",
+   "explanation": "Explain how two streams on one clock let Moshi listen and speak at once, and why when to speak is learned. Explain why sound tokens alone are a hard way to learn language and how writing the word before its sound keeps the words sensible.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 12
+    },
+    {
+     "collection": "lecture21",
+     "page": 13
+    },
+    {
+     "collection": "lecture21",
+     "page": 14
+    },
+    {
+     "collection": "lecture21",
+     "page": 15
+    }
+   ],
+   "kind": "readiness",
+   "moduleIds": [
+    "module3"
+   ]
+  },
+  {
+   "title": "Follow the four training steps",
+   "explanation": "Give the four training steps in order with what is learned at each one, and say what stays the same at every step. Say what each of the three ideas about LLMs became in Moshi.",
+   "refs": [
+    {
+     "collection": "lecture21",
+     "page": 16
+    },
+    {
+     "collection": "lecture21",
+     "page": 17
     }
    ],
    "kind": "readiness",

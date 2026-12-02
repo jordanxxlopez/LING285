@@ -1,0 +1,376 @@
+{
+  "lecture21": {
+    "title": "Moshi, a Voice Assistant",
+    "sections": [
+      {
+        "page": 1,
+        "title": "Moshi, a voice assistant",
+        "kind": "title",
+        "teaching": [],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 2,
+        "title": "Three ideas behind a voice assistant",
+        "kind": "concept",
+        "teaching": [
+          "A voice assistant is a group of LLMs put together to converse with people. It rests on three ideas. LLMs learn the **regularity of sequences**, which is what tends to come next given what has come so far. An LLM is **many neural networks** working together, each doing a small part of the job.",
+          "The networks are **trained by SGD**, a small correction repeated a very great number of times. The only new thing in a voice assistant is **the kind of sequence**."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 3,
+        "title": "How people really talk",
+        "kind": "concept",
+        "teaching": [
+          "Ana and Ben each have a row over time. Ben says **“mm-hm”** while Ana is still talking, which is listening out loud. Ben also **starts before Ana has finished**.",
+          "Between turns the gap is only **about 0.2 seconds** on average, and often there is no gap at all. A conversation is **two streams of sound running side by side**, where a stream is one continuous line of sound over time."
+        ],
+        "issues": [
+          "The slide gives the average gap between turns as about 0.2 seconds. The speaker notes give about 230 milliseconds, quoted from the Moshi paper. The teaching uses about 0.2 seconds."
+        ],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 4,
+        "title": "Half-duplex and full-duplex",
+        "kind": "comparison",
+        "teaching": [
+          "**Duplex** is an old telephone word for sound going in two directions. In **half-duplex**, one direction is open at a time, as on a walkie-talkie, and you wait for the other person to say “over.” In **full-duplex**, both directions are open all the time, as on a telephone.",
+          "A duplex conversation system is never not listening and never not producing something. **Silence counts as something it produces.**"
+        ],
+        "issues": [
+          "The speaker notes refer to a dark box that holds a working definition of duplex. No such box is on the slide. The definition in the teaching is built from this slide and from the two-stream slide on page 12."
+        ],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 5,
+        "title": "The older voice assistant as a relay of four systems",
+        "kind": "mechanism",
+        "teaching": [
+          "Before 2024, a voice assistant was a **relay** of four separate systems, each handing its result to the next like a baton. **Voice activity detection** decides whether the person has stopped talking. **Speech recognition** turns the speech into text.",
+          "A **text LLM** writes a reply, and it is the only part that reasons. **Speech synthesis** turns the reply into speech. **Each system waits** for the one before it to finish."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 6,
+        "title": "What the relay loses",
+        "kind": "concept",
+        "teaching": [
+          "The relay loses **time**, because the delays of the four systems add up to seconds while people answer in a fraction of a second. It loses **tone**, because text holds the words only, so a sigh, a laugh and a worried voice are gone.",
+          "It loses **overlap**, because it needs clean turns and has to know whose turn it is. It cannot say “mm-hm,” and it cannot be interrupted gracefully."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 7,
+        "title": "Moshi as one model with sound in and sound out",
+        "kind": "concept",
+        "teaching": [
+          "Moshi is **one model** with sound in and sound out, and both happen all the time. It takes the place of the four systems of the relay.",
+          "**A conversation is a sequence**, so one LLM can learn its regularity directly, in sound, with both voices in it. Moshi was made by Kyutai, a research lab in Paris, and released openly in 2024 (Défossez et al. 2024)."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 8,
+        "title": "Four parts of Moshi",
+        "kind": "concept",
+        "teaching": [
+          "Moshi has four parts, and each answers one question. **Mimi** answers how sound becomes **tokens** (symbols from a fixed list that an LLM takes as input). The **two streams** answer how Moshi can listen and speak at once.",
+          "The **inner monologue**, the text of Moshi’s own words, answers how it keeps its words sensible. The **two LLMs**, also called the two transformers, answer how it can be fast enough."
+        ],
+        "issues": [
+          "Part four is called “Two LLMs” here and “Two transformers” on the strip at the bottom of pages 9 to 15. No slide explains part four. The teaching repeats its question and its names and adds no outside explanation."
+        ],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 9,
+        "title": "Sound does not come as tokens",
+        "kind": "concept",
+        "teaching": [
+          "An LLM wants a few symbols per second, each taken from a fixed list. Such a symbol is a **token**. **Text** is already symbols from a fixed list, as in “the cat sat down.”",
+          "**Sound** is 24,000 numbers every second, with no list and no symbols. The first job is therefore to **turn sound into tokens**."
+        ],
+        "issues": [
+          "The strip at the bottom of pages 9 to 15 calls part four “Two transformers,” while page 8 calls it “Two LLMs.” No slide explains part four."
+        ],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 10,
+        "title": "Mimi turns sound into tokens",
+        "kind": "mechanism",
+        "teaching": [
+          "**Mimi** is Moshi’s ear and mouth. It is two neural networks with a narrow gate between them. The **encoder** listens and turns sound into tokens, only tokens may pass the gate, and the **decoder** turns the tokens back into sound.",
+          "SGD trains both networks so that what comes out sounds like what went in. The tokens must therefore hold **everything that matters about the sound**. Mimi cuts the sound into slices of **80 milliseconds**, which makes 12.5 slices per second."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 11,
+        "title": "One second of speech becomes 100 tokens",
+        "kind": "concept",
+        "teaching": [
+          "Before Mimi, one second of speech is 24,000 numbers. After Mimi, it is **100 tokens**, because 12.5 slices times 8 tokens is 100. Each token is taken from a fixed list.",
+          "Speech is now **a sequence of tokens**, so an LLM can begin to learn its regularity. The LLM never touches raw sound. It only reads and writes Mimi’s tokens."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 12,
+        "title": "Two streams on one clock",
+        "kind": "mechanism",
+        "teaching": [
+          "Moshi keeps **two streams** on one clock that ticks every 80 milliseconds. A **tick** is one step of the clock. One row is what Moshi hears and the other is what Moshi says, and both rows move forward together at every tick.",
+          "Both streams run all the time, and nobody is handed the turn. **Silence is tokens too**, so it is not a gap in the sequence. Moshi is never not listening and never not producing something."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 13,
+        "title": "When to speak is learned",
+        "kind": "concept",
+        "teaching": [
+          "When the user pauses in mid-thought, **Moshi stays quiet and waits**, because a short pause in mid-sentence is usually followed by more speech from the same person. When the user finishes a question, **Moshi answers almost at once**. When the user cuts in, **Moshi stops talking**.",
+          "Nobody wrote these rules. They are **regularities of real conversations**, and SGD found them."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 14,
+        "title": "Sound tokens alone are a hard way to learn language",
+        "kind": "concept",
+        "teaching": [
+          "One second of talk is about 3 or 4 tokens as text and **100 tokens as sound**. The words are spread thinly over many sound tokens, so the regularity of language is diluted.",
+          "A model that learns from sound alone **talks smoothly, but what it says makes less sense**. Text LLMs already handle words very well, and Moshi borrows that skill by adding a text stream."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 15,
+        "title": "Inner monologue",
+        "kind": "mechanism",
+        "teaching": [
+          "The **inner monologue** is a third row in which Moshi writes its own words as it speaks them. Each word is written at the tick where Moshi begins to say it. The dots are **padding** (a token for nothing new to write), and about 65 percent of the row is padding.",
+          "Inside each tick **the word comes first, then its sound**, so the choice of words is made in text, where LLMs are strong. Only Moshi’s own words are written, and the user’s speech stays as sound."
+        ],
+        "issues": [
+          "The speaker notes mention a small marker token just before each new word. It is left out of the slide and out of the teaching."
+        ],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 16,
+        "title": "Training in four steps",
+        "kind": "mechanism",
+        "teaching": [
+          "Training uses the same SGD in four steps. In step one, **Helium**, a text LLM with 7 billion weights, learns language. In step two, 7 million hours of audio as a single stream teach the model to speak and to line words up with sound.",
+          "In step three, audio separated by speaker and 2,000 hours of phone calls, with each side on its own **channel** (a separate recording), teach overlap. In step four, over 20,000 hours of scripted dialogues teach it to help in one steady voice. At every step the job is to **predict the next tokens**."
+        ],
+        "issues": [],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 17,
+        "title": "What the three ideas became",
+        "kind": "concept",
+        "teaching": [
+          "The three ideas each became a part of Moshi. The sequence is a conversation of **17 tokens every 80 milliseconds** with both voices in it. The many networks are Mimi’s encoder and decoder, the Temporal Transformer and the Depth Transformer. All are trained by SGD, always predicting what comes next.",
+          "**Duplex is not an extra feature added on top.** It is what the sequence looks like when both voices are in it."
+        ],
+        "issues": [
+          "The slide gives 17 tokens every 80 milliseconds and does not break the number down. The teaching states the number as given.",
+          "The slide names the Temporal Transformer and the Depth Transformer without explaining what each one does. The teaching adds no outside explanation."
+        ],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      },
+      {
+        "page": 18,
+        "title": "Trying it out",
+        "kind": "prompt",
+        "teaching": [],
+        "issues": [
+          "The page holds only a web link to a different voice demo. It is not taught."
+        ],
+        "review": {
+          "pageInspected": true,
+          "assetsInspected": true,
+          "method": "Reviewed native slide text and speaker notes, every embedded raster asset, all eighteen rendered source pages and the click-state exports of pages 2 to 17. Every page is new. No Lecture 21 classroom transcript is available.",
+          "limitations": [
+            "No Lecture 21 classroom recording or transcript was supplied; the notes are authored from the deck and its speaker notes.",
+            "The deck has no audio or video. Page 18 holds only a web link to a voice demo, which was not opened or reviewed.",
+            "The speaker notes for page 4 refer to a dark box with a working definition that is not on the slide."
+          ]
+        }
+      }
+    ]
+  }
+}

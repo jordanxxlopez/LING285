@@ -11,7 +11,7 @@ Then restore the locked files:                   python3 ling285/authoring/modul
 """
 from pathlib import Path
 import json,subprocess,sys
-ROOT=Path(__file__).resolve().parents[2];REPO=ROOT.parent;OUT=ROOT/'module3';KEY='lecture19';MODULE='module3'
+ROOT=Path(__file__).resolve().parents[2];REPO=ROOT.parent;OUT=ROOT/'module3';KEYS=['lecture19','lecture21'];MODULE='module3'   # Lecture 20 is added afterwards by add_lecture20.py
 
 def head(rel):return subprocess.run(['git','show',f'HEAD:ling285/{rel}'],capture_output=True,text=True,check=True,cwd=REPO).stdout
 def dump(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=1)+'\n')
@@ -21,10 +21,10 @@ def editions():
     files=sorted(p.name for p in ROOT.glob('transcripts-*.json'))+sorted('modern/'+p.name for p in (ROOT/'modern').glob('transcripts-*.json'))
     for rel in files:
         new=json.loads((ROOT/rel).read_text())
-        if KEY not in new.get('collections',{}):continue
+        if not all(k in new.get('collections',{}) for k in KEYS):continue
         old=json.loads(head(rel))
         for cid,c in old['collections'].items():assert new['collections'][cid]==c,(rel,cid,'an earlier lecture changed')
-        layer={'id':new['id'],'collections':{KEY:new['collections'][KEY]}}
+        layer={'id':new['id'],'collections':{k:new['collections'][k] for k in KEYS}}
         if new.get('availableModules')!=old.get('availableModules'):layer['availableModules']=new['availableModules']
         dump(OUT/rel,layer)
     return files
@@ -38,7 +38,7 @@ def data():
            'collections':[c for c in new['collections'] if c['id'] not in old_ids],
            'questions':[q for q in new['questions'] if q['id'] not in old_q],
            'guide':[g for g in new['guide'] if g not in old['guide']]}
-    assert all(q['moduleId']==MODULE for q in layer['questions']) and [c['id'] for c in layer['collections']]==[KEY]
+    assert all(q['moduleId']==MODULE for q in layer['questions']) and [c['id'] for c in layer['collections']]==KEYS
     dump(OUT/'data.json',layer)
 
 def content():
