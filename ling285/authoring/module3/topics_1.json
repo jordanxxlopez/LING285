@@ -58,7 +58,7 @@
  {
   "id": "m3-llm-sequences",
   "tier": "Kept for the final",
-  "lectures": "Lectures 17 and 18 · repeated in Lecture 19",
+  "lectures": "Lectures 17 and 18 · repeated in Lectures 19 and 20",
   "title": "From the vowel network to an LLM: many vectors in, the next item out",
   "blocks": [
    {
@@ -67,14 +67,14 @@
      "The vectors can be words, frames of a spectrogram (short time slices of a display of a sound's frequencies), patches of an image or the amino acids of a protein.",
      "The LLM only ever works with lists of numbers, so the same design works for all of them."
     ],
-    "ref": "Lecture 17 · p5 · Lecture 18 · p5 · Lecture 19 · p5"
+    "ref": "Lecture 17 · p5 · Lecture 18 · p5 · Lecture 19 · p5 · Lecture 20 · p5"
    },
    {
     "main": "**Language depends on connections between words that are far apart.** In \"the dog that my parents, who I love very much, ...\", the next word is **barks**. Barks goes with the singular word dog, no matter how many words come in between.",
     "sub": [
      "An LLM learns this from data, not from a rule someone teaches it."
     ],
-    "ref": "Lecture 17 · p4 · Lecture 18 · p2 · Lecture 19 · p2"
+    "ref": "Lecture 17 · p4 · Lecture 18 · p2 · Lecture 19 · p2 · Lecture 20 · p2"
    },
    {
     "main": "**An LLM learns by predicting the next word, such as mat after \"the cat sat on the\".** When the prediction is wrong, backpropagation adjusts the weights. This is repeated with a huge number of sentences.",
@@ -82,7 +82,7 @@
      "Underneath everything, **inference** (using the network to make a prediction) is done with inner products. Learning is done with stochastic gradient descent plus **dynamic programming** (reusing calculations already done, which is how backpropagation works backward through the layers).",
      "An LLM predicts from past data. So when something is not covered by its data, it can make things up, which is called **hallucination**."
     ],
-    "ref": "Lecture 17 · p4 · Lecture 18 · p2 · Lecture 19 · p2"
+    "ref": "Lecture 17 · p4 · Lecture 18 · p2 · Lecture 19 · p2 · Lecture 20 · p2"
    }
   ],
   "questions": [
@@ -96,7 +96,7 @@
  {
   "id": "m3-gestalt-cloze",
   "tier": "Kept for the final",
-  "lectures": "Lecture 17 · repeated in Lecture 19",
+  "lectures": "Lecture 17 · repeated in Lectures 19 and 20",
   "title": "Gestalt completion and the cloze test",
   "blocks": [
    {
@@ -104,7 +104,7 @@
     "sub": [
      "**Closure** is the Gestalt term for completing a familiar pattern that is not quite finished. For example, people see a broken circle as a whole circle."
     ],
-    "ref": "Lecture 17 · p5 · Lecture 18 · p5 · Lecture 19 · p5"
+    "ref": "Lecture 17 · p5 · Lecture 18 · p5 · Lecture 19 · p5 · Lecture 20 · p5"
    },
    {
     "main": "**In a cloze test, words are removed from a text, and people fill them in.** The name cloze comes from closure. The test measures knowledge by asking someone to complete a sequence.",
@@ -112,7 +112,7 @@
      "An LLM (large language model) that predicts the next word is doing a cloze test again and again."
     ],
     "end": "So training a system only to predict the missing piece turns out to copy human thinking.",
-    "ref": "Lecture 17 · p5 · Lecture 18 · p5 · Lecture 19 · p5"
+    "ref": "Lecture 17 · p5 · Lecture 18 · p5 · Lecture 19 · p5 · Lecture 20 · p5"
    }
   ],
   "questions": [
@@ -124,7 +124,7 @@
  {
   "id": "m3-heads-layers",
   "tier": "Kept for the final",
-  "lectures": "Lecture 18 · repeated in Lecture 19",
+  "lectures": "Lecture 18 · repeated in Lectures 19 and 20",
   "title": "Heads and layers",
   "blocks": [
    {
@@ -133,7 +133,7 @@
      "Each head gives its own opinion on how to improve the vectors.",
      "The layer combines the opinions of all its heads into improved vectors. Then the next layer does the same thing again with those improved vectors."
     ],
-    "ref": "Lecture 18 · p3 · Lecture 19 · p3"
+    "ref": "Lecture 18 · p3 · Lecture 19 · p3 · Lecture 20 · p3"
    },
    {
     "main": "**Heads and layers work like visiting a series of classes to improve yourself.** The classes you visit one after another are the **layers**. The students in each class, who each give you an opinion, are the **heads**.",
@@ -141,14 +141,14 @@
      "Layers give an LLM **depth**, which means one round of improvement after another.",
      "Heads give an LLM **width**, which means many experts are asked at the same time in each round."
     ],
-    "ref": "Lecture 18 · p3 · Lecture 19 · p3"
+    "ref": "Lecture 18 · p3 · Lecture 19 · p3 · Lecture 20 · p3"
    },
    {
     "main": "**Predicting the next word is so hard that large systems have a hundred or more layers, with about a hundred heads in each layer.** Every one of those heads learns.",
     "sub": [
      "If the predicted next word is wrong, every head in every layer adjusts its weights using backpropagation (the method that calculates how much each weight contributed to the error). This makes the next prediction closer to the right word."
     ],
-    "ref": "Lecture 18 · p3 · Lecture 19 · p3"
+    "ref": "Lecture 18 · p3 · Lecture 19 · p3 · Lecture 20 · p3"
    }
   ],
   "questions": [
@@ -163,7 +163,7 @@
  {
   "id": "m3-recurrent-dynamical",
   "tier": "Kept for the final",
-  "lectures": "Lectures 17 and 18 · repeated in Lecture 19",
+  "lectures": "Lectures 17 and 18 · repeated in Lectures 19 and 20",
   "title": "The LLM as a dynamical system",
   "blocks": [
    {
@@ -172,7 +172,7 @@
      "In the **harmonic oscillator** (a mass on a spring moving back and forth), the two numbers are position and velocity (speed and direction). They take turns updating.",
      "When the rule is repeated step by step, the position traces out a **cosine** shape."
     ],
-    "ref": "Lecture 18 · p4 · Lecture 19 · p4"
+    "ref": "Lecture 18 · p4 · Lecture 19 · p4 · Lecture 20 · p4"
    },
    {
     "main": "**An LLM (large language model) can be treated as a dynamical system.** Each layer is the rule, and the depth of the layers plays the role of time. The input vectors are the **initial conditions** (the starting numbers).",
@@ -181,7 +181,7 @@
      "Each layer has its own learned weights. So each step passes its output to the next step, but each step uses different weights."
     ],
     "end": "So in both systems, the output of one step is the input to the next step.",
-    "ref": "Lecture 18 · p4 · Lecture 19 · p4"
+    "ref": "Lecture 18 · p4 · Lecture 19 · p4 · Lecture 20 · p4"
    }
   ],
   "questions": [
@@ -192,7 +192,7 @@
  {
   "id": "m3-phonotactics",
   "tier": "Kept for the final",
-  "lectures": "Lectures 17 and 18 · repeated in Lecture 19",
+  "lectures": "Lectures 17 and 18 · repeated in Lectures 19 and 20",
   "title": "Phonotactics and guessing the next letter",
   "blocks": [
    {
@@ -202,7 +202,7 @@
      "The pattern is about sounds, not letters. So the silent e at the end of shave does not count, because it makes no sound.",
      "Ship, chin and bath also count. This is because sh, ch and th are each one sound, even though each is spelled with two letters."
     ],
-    "ref": "Lecture 17 · p6 · Lecture 18 · p6 · Lecture 19 · p6"
+    "ref": "Lecture 17 · p6 · Lecture 18 · p6 · Lecture 19 · p6 · Lecture 20 · p6"
    },
    {
     "main": "**Consonants can also form clusters (groups of consonants in a row) before or after the vowel.** A cluster before the vowel is an **onset**, as in split, flat, black and glad. A cluster after the vowel is a **coda**, as in desk, help, milk and lamp.",
@@ -211,21 +211,21 @@
      "Each real word has an impossible version that puts the wrong consonant next to the vowel, such as help and hepl, or lamp and lapm.",
      "Sblit and desb are impossible too. That is why a product called desb would sound un-English."
     ],
-    "ref": "Lecture 17 · p6 · Lecture 18 · p6 · Lecture 19 · p6"
+    "ref": "Lecture 17 · p6 · Lecture 18 · p6 · Lecture 19 · p6 · Lecture 20 · p6"
    },
    {
     "main": "**A pair of consonants can be fine across a syllable break but impossible at the start of a syllable.** Atlantic is a word because t and l are on opposite sides of a syllable break (At-lan-tic). Tlantic is impossible because tl cannot start an English syllable.",
     "sub": [
      "The sound ng can end a syllable, but it can never start one."
     ],
-    "ref": "Lecture 17 · p6 · Lecture 18 · p6 · Lecture 19 · p6"
+    "ref": "Lecture 17 · p6 · Lecture 18 · p6 · Lecture 19 · p6 · Lecture 20 · p6"
    },
    {
     "main": "**Each language has its own phonotactics.** Mandarin allows only nasal sounds (sounds made with air going out through the nose, like n and ng) at the end of a syllable. Russian and Polish allow clusters like zb or dl at the start of a word.",
     "sub": [
      "Spanish speakers add an e before st at the start of a word, as in estadio."
     ],
-    "ref": "Lecture 17 · p6 · Lecture 18 · p6 · Lecture 19 · p6"
+    "ref": "Lecture 17 · p6 · Lecture 18 · p6 · Lecture 19 · p6 · Lecture 20 · p6"
    },
    {
     "main": "**Guessing the next letter of a word depends on phonotactics, and each guess is a probability distribution.** After a vowel, almost any letter can come next, so the distribution is **flat** (the probability is spread out over many letters). At the start of a word, the choices narrow down to what an English onset allows.",
@@ -234,7 +234,7 @@
      "After skr, the distribution is **sharply peaked** (most of the probability goes to a few vowels)."
     ],
     "end": "So a GPT trained only on this guessing game learns English syllable structure. This is because guessing the next letter is the same task as an LLM predicting the sixteenth item from the first fifteen.",
-    "ref": "Lecture 17 · p7 · Lecture 18 · p7 · Lecture 19 · p7"
+    "ref": "Lecture 17 · p7 · Lecture 18 · p7 · Lecture 19 · p7 · Lecture 20 · p7"
    },
    {
     "main": "**At the start of a word, each first letter or cluster allows only a few next letters.** After sp, only l, r or a vowel can come next, never n. After k, a vowel or n can come next, as in knee, but never t.",
@@ -243,21 +243,21 @@
      "After sh, only a vowel or r can come next, as in shrimp.",
      "After skr, or after m at the start of a word, only a vowel can come next."
     ],
-    "ref": "Lecture 17 · p7 · Lecture 18 · p7 · Lecture 19 · p7"
+    "ref": "Lecture 17 · p7 · Lecture 18 · p7 · Lecture 19 · p7 · Lecture 20 · p7"
    },
    {
     "main": "**Inside a word, the letters so far can make one next letter almost certain.** After bram, the next letter is almost certainly b, as in bramble.",
     "sub": [
      "A new syllable could also start there, so b is not the only possible next letter."
     ],
-    "ref": "Lecture 17 · p7 · Lecture 18 · p7 · Lecture 19 · p7"
+    "ref": "Lecture 17 · p7 · Lecture 18 · p7 · Lecture 19 · p7 · Lecture 20 · p7"
    },
    {
     "main": "**After pl, st and th at the start of a word, the next letter is limited too.** After pl, only a vowel can come next, as in play. After st, a vowel or r can come next, as in star and street, but not l or k.",
     "sub": [
      "After th, r, w or a vowel can come next, as in three, thwart and thin, but not l or n."
     ],
-    "ref": "Lecture 17 · p7 · Lecture 18 · p7 · Lecture 19 · p7"
+    "ref": "Lecture 17 · p7 · Lecture 18 · p7 · Lecture 19 · p7 · Lecture 20 · p7"
    }
   ],
   "questions": [
@@ -279,7 +279,7 @@
  {
   "id": "m3-agentic",
   "tier": "Kept for the final",
-  "lectures": "Lectures 17 and 18 · repeated in Lecture 19",
+  "lectures": "Lectures 17 and 18 · repeated in Lectures 19 and 20",
   "title": "Agentic systems and Software 3.0",
   "blocks": [
    {
@@ -288,7 +288,7 @@
      "A critic LLM checks the draft, and a revision LLM works back and forth with the critic.",
      "A final LLM produces the answer that the user sees."
     ],
-    "ref": "Lecture 17 · p4 · Lecture 18 · p2 · Lecture 19 · p2"
+    "ref": "Lecture 17 · p4 · Lecture 18 · p2 · Lecture 19 · p2 · Lecture 20 · p2"
    },
    {
     "main": "**The critic loop sends the draft back and forth between the critic and the reviser.** The loop continues until the critic is satisfied or a limit is reached. This loop greatly reduced **hallucination** (when an LLM makes up false statements).",
@@ -296,7 +296,7 @@
      "Once each LLM is trained, its weights usually do not change.",
      "The agents share a common memory, where they write and read information."
     ],
-    "ref": "Lecture 17 · p4 · Lecture 18 · p2 · Lecture 19 · p2"
+    "ref": "Lecture 17 · p4 · Lecture 18 · p2 · Lecture 19 · p2 · Lecture 20 · p2"
    },
    {
     "main": "**Software 1.0, 2.0 and 3.0 are three ways to build a program.** **Software 1.0** is writing a program in a programming language such as Python. **Software 2.0** is training a neural network on input and output data, so the program is the network's weights.",
@@ -304,7 +304,7 @@
      "**Software 3.0** is having an agentic system build and run the program from instructions written in plain English.",
      "Building a program this way is called **vibe coding**."
     ],
-    "ref": "Lecture 18 · p8 · Lecture 19 · p8"
+    "ref": "Lecture 18 · p8 · Lecture 19 · p8 · Lecture 20 · p8"
    }
   ],
   "questions": [

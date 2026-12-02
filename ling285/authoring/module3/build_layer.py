@@ -3,7 +3,8 @@
 The locked studio files cover Lectures 01 to 18. This script runs the standard builders on a
 working copy that temporarily includes Lecture 19, moves the Lecture 19 parts into the Module
 III layer, and then restores every locked file to its committed version. It stops if any
-earlier lecture would change.
+earlier lecture would change. Lecture 20, which repeats the Lecture 19 slides, is then added
+to the layer by add_lecture20.py.
 
 Run from the repository root:  python3 ling285/authoring/module3/build_layer.py
 It needs LibreOffice and Tesseract for the deck extraction. Add --stages to re-render the click states.
@@ -37,6 +38,7 @@ def main():
     finally:
         run(HERE/'extract_overlay.py','--restore')
     run(A/'lecture19_v2.py')   # the v2 versions, which add the class of November 17
+    run(A/'lecture20_practice.py',cwd=A);run(HERE/'add_lecture20.py')   # Lecture 20 repeats the Lecture 19 slides and reuses each version's text
     run(HERE/'make_module3.py');run(A/'module_template.py',A/'module3')
     left=subprocess.run(['git','ls-files','-m','ling285'],capture_output=True,text=True,cwd=REPO).stdout.split()
     print('Module III layer rebuilt. Locked JSON files still modified:',[f for f in left if f.endswith('.json') and f!='ling285/modern/build-manifest.json' and not f.startswith(('ling285/module3/','ling285/authoring/module3/'))] or 'none')

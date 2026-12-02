@@ -2,11 +2,11 @@
  {
   "id": "m3-hidden-word",
   "tier": "New on November 17",
-  "lectures": "Lecture 19",
+  "lectures": "Lectures 19 and 20",
   "title": "What an LLM learns: guessing a hidden word",
   "blocks": [
    {
-    "ref": "Lecture 19 · p9",
+    "ref": "Lecture 19 · p9 · Lecture 20 · p9",
     "main": "**An LLM (large language model) learns by guessing a hidden word and then changing its weights a little.** In the sentence \"The chef cracks the,\" the last word is hidden. The model reads the four words before the gap. Then it has to predict the word that fills the gap.",
     "sub": [
      "Each word before the gap gives a clue about the hidden word. These clue relationships are called **interdependencies** (one part of a sequence helps predict another part).",
@@ -25,11 +25,11 @@
  {
   "id": "m3-conversion",
   "tier": "New on November 17",
-  "lectures": "Lecture 19",
+  "lectures": "Lectures 19 and 20",
   "title": "Turning speech and images into rows of vectors",
   "blocks": [
    {
-    "ref": "Lecture 19 · p10",
+    "ref": "Lecture 19 · p10 · Lecture 20 · p10",
     "main": "**An LLM can only read a row of vectors (lists of numbers), so speech and images have to be converted first.** Text, speech and images arrive in three different forms.",
     "sub": [
      "**Text** is already a row of pieces, such as \"Now,\" \"crack,\" \"the\" and \"egg,\" and each piece can become one vector.",
@@ -39,7 +39,7 @@
     "end": "So the first job is a conversion. Speech and images both have to become rows of vectors, because that is all the LLM can read."
    },
    {
-    "ref": "Lecture 19 · p11",
+    "ref": "Lecture 19 · p11 · Lecture 20 · p11",
     "main": "**Speech is turned into a row of vectors by slicing it in time.** The sound is cut into short slices, and each slice is called a **frame**. Each slice is about 20 milliseconds long.",
     "sub": [
      "The slices go through a **speech encoder** (a neural network that was trained on a large amount of audio). One vector comes out for each slice.",
@@ -49,7 +49,7 @@
     "end": "So speech is now a row, just like a sentence, and the LLM can read it one vector after another."
    },
    {
-    "ref": "Lecture 19 · p12",
+    "ref": "Lecture 19 · p12 · Lecture 20 · p12",
     "main": "**An image is turned into a row of vectors by cutting it into patches.** A **patch** is one small square of the image. A grid cuts the image of an egg in a pan into 16 patches.",
     "sub": [
      "The patches are laid out in a row in **reading order** (left to right along the top, then left to right along the next line down). This turns the image into a sequence, like a sentence.",
@@ -71,11 +71,11 @@
  {
   "id": "m3-one-row",
   "tier": "New on November 17",
-  "lectures": "Lecture 19",
+  "lectures": "Lectures 19 and 20",
   "title": "One row, three senses: cross-modal dependencies",
   "blocks": [
    {
-    "ref": "Lecture 19 · p13",
+    "ref": "Lecture 19 · p13 · Lecture 20 · p13",
     "main": "**Image patches, speech frames and words can all be placed in one row, and the model guesses the hidden piece.** The image patches come first, the speech frames come next, and the words come last. The words are \"Now,\" \"crack\" and \"the,\" and the word after them is hidden.",
     "sub": [
      "The words before the gap still give clues, the same as in a row that holds only text.",
@@ -85,7 +85,7 @@
     "end": "So the game is exactly the same as before. The only new thing is that some of the clues come from other senses."
    },
    {
-    "ref": "Lecture 19 · p14",
+    "ref": "Lecture 19 · p14 · Lecture 20 · p14",
     "main": "**\"Three cute puppies\" is one event given in three forms, and training puts all three in one row.** The first form is an image of three puppies, cut into 18 patches. The second form is the phrase spoken aloud. The third form is the three written words.",
     "sub": [
      "The spoken phrase is shown as a **spectrogram** (a display of a sound laid out in time). Time runs from left to right. Higher up means a higher frequency. A darker area means more energy.",
@@ -105,11 +105,11 @@
  {
   "id": "m3-training",
   "tier": "New on November 17",
-  "lectures": "Lecture 19",
+  "lectures": "Lectures 19 and 20",
   "title": "The three training examples: hidden word, hidden sound frame, hidden image patch",
   "blocks": [
    {
-    "ref": "Lecture 19 · p15",
+    "ref": "Lecture 19 · p15 · Lecture 20 · p15",
     "main": "**In training example 1, the hidden piece is a word, and the image and the sound settle the guess.** The row holds the image, then the sound, then the words \"three\" and \"cute.\" The word after \"cute\" is hidden.",
     "sub": [
      "With the words alone, the bets are spread out. This is because many endings fit after \"three cute,\" such as \"kittens,\" \"puppies\" and \"babies.\"",
@@ -119,7 +119,7 @@
     "end": "So the nudge to the weights is small. This is because the model bet a lot on the true word, so the error is small, and a small error moves the weights only a little."
    },
    {
-    "ref": "Lecture 19 · p16",
+    "ref": "Lecture 19 · p16 · Lecture 20 · p16",
     "main": "**In training example 2, the hidden piece is a frame of sound, and three clues help the model guess it.** The row is put in a new order, with the image first, then the words, then the sound. This is like teaching the model to speak a sentence it was given. The sound is predicted frame by frame, from left to right.",
     "sub": [
      "The frames already heard are the first clue. The voice and the **formants** (frequency regions with strong energy) change smoothly, so the last few frames say a lot about the next one.",
@@ -130,7 +130,7 @@
     "end": "So the error is how far each guessed number is from the true number, and that error nudges the weights."
    },
    {
-    "ref": "Lecture 19 · p17",
+    "ref": "Lecture 19 · p17 · Lecture 20 · p17",
     "main": "**In training example 3, the hidden piece is a patch of the image, and the biggest error is the colour.** The row is put in a new order again, with the words first, then the sound, then the image. This is like teaching the model to draw what it was told. The patches are predicted in reading order.",
     "sub": [
      "The patches already drawn are the first clue. Above the hidden patch is background. To its left are two puppies, so the model has seen what a puppy in this image looks like.",
@@ -155,11 +155,11 @@
  {
   "id": "m3-clues",
   "tier": "New on November 17",
-  "lectures": "Lecture 19",
+  "lectures": "Lectures 19 and 20",
   "title": "Every piece can be the hidden one: two kinds of clue",
   "blocks": [
    {
-    "ref": "Lecture 19 · p18",
+    "ref": "Lecture 19 · p18 · Lecture 20 · p18",
     "main": "**Any piece of the row can be the hidden one, and each sense gives a clue for it.** The hidden piece can be a word, a sound frame or an image patch.",
     "sub": [
      "For a **hidden word**, the words \"three cute\" call for a plural noun, the sound has just spoken the word, and the image contains puppies.",
@@ -178,11 +178,11 @@
  {
   "id": "m3-talking-back",
   "tier": "New on November 17",
-  "lectures": "Lecture 19",
+  "lectures": "Lectures 19 and 20",
   "title": "Talking back, what is new and what stays the same",
   "blocks": [
    {
-    "ref": "Lecture 19 · p19",
+    "ref": "Lecture 19 · p19 · Lecture 20 · p19",
     "main": "**The model speaks by predicting codes for sound, and a decoder turns the codes back into sound.** First, sound is compressed into discrete codes (separate numbered units), such as 417, 82 and 903. Each code works like a new word added to the vocabulary.",
     "sub": [
      "The model predicts the next code exactly as it predicts the next word. So speaking is the same guessing game again.",
@@ -191,7 +191,7 @@
     "end": "So the model gives the codes, and the decoder gives the sound."
    },
    {
-    "ref": "Lecture 19 · p19",
+    "ref": "Lecture 19 · p19 · Lecture 20 · p19",
     "main": "**Three things are new when a model is trained on words, sounds and images, and one thing stays the same.** The first new thing is a **shared currency**, in which everything becomes vectors in one row. The second is **data where the senses appear together**. The third is **a schedule that protects what was already learned**.",
     "sub": [
      "What stays the same is the learning rule, which is to find the dependencies in the signal."

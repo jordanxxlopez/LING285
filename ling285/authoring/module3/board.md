@@ -71,3 +71,38 @@ what he said in class on November 17. Add the same to Study this first as a new 
 5. **Thursday (Nov 19):** he said the class will train an LLM and speak to it.
 
 **Sign-off (Margaret).** Signed off with the notes above.
+
+---
+
+# Board report · Lecture 20 as its own collection (2026-12-02)
+
+**Goal (Margaret).** Add Lecture 20 to Module III as its own collection in both workspaces, in every teaching version, with
+a quiz and the study pages, without changing anything for Lectures 01 to 19.
+**Rules in force.** The studio rules (every source slide in order, empty title and prompt-only pages, older versions never
+changed, a 50-question quiz for each lecture with 25 of each kind), the reuse rule for repeated slides, source-only content,
+the writing style guide and its simpler-explanations section, and the picture rule.
+
+| Member | Where | Problem | Fix |
+|---|---|---|---|
+| Vera | The deck | "Basically the same as Lecture 19" had to be checked, not assumed | The two decks were compared part by part. Only the title slide's last line differs. Slides 9 to 19 differ only in how the file was saved. The speaker notes and images are identical, and the rendered pages 2 to 19 are byte for byte the same. `add_lecture20.py` and a test stop the build if this stops being true |
+| Vera | Title slide | The file is named L20 and the slide says "Lecture 19" | Both labels are kept and the difference is stated on the collection |
+| Gideon | Quiz | Copying the 50 Lecture 19 questions would have put the same question twice in the Module III test | Lecture 20 has 50 different questions. A test rejects any prompt that repeats a Lecture 19 prompt |
+| Gideon | Quiz wording | Questions must follow the same banned-wording rules as the notes | A test checks every prompt, answer, option and feedback line for colons, semicolons, equals signs, arrows, "picture", and lecture or professor mentions. All pass |
+| Vera | Quiz, spectrogram questions | "Each word covers many frames" is not on the slide. The same line was removed from the Lecture 19 notes | Removed from the answer and the feedback |
+| Vera | Quiz, speech encoder | The slide does not call the vision encoder a network | Feedback reworded to "Images go through the vision encoder" |
+| Sage | Quiz, clue table | Formants needed the same gloss used elsewhere | "Formants (frequency regions with strong energy)" |
+| Rook | Version text | Lecture 20 has no text of its own | That is the rule for repeated slides. Each version reuses its own Lecture 19 text, and a test checks it for all 70 version files |
+| Rook | v2 versions | The class of November 17 was the Lecture 19 class | The slides are the same, so the v2 text is shown on Lecture 20 as well. The label still says "with the Nov 17 class" |
+| Flint | Size | Pages 2 to 19 are stored twice as images | 1.7 MB in total. Kept, so the collection has its own pages |
+| Ada | Study pages | Showing every slide twice would double the reading | Each slide is taught once and names both lectures |
+| Cato | Process | One writer played every role again | Flagged. The checks are automated in `add_lecture20.py` and `tests/module3.test.cjs` |
+
+## For Jordan (kept out of the notes)
+
+1. **The date of the Lecture 20 class is not stated anywhere in the deck**, so the studio does not give one. The file was last saved on November 17, fifteen minutes after the Lecture 19 file.
+2. **Two quiz answers go one step past the slide.** "The two puppies already drawn are the only clue about colour" and "because everything is a vector in the same row, a piece from one sense can be a clue for another" both follow from the slides, but he did not write them.
+3. **Two written questions use his Final Review wording** ("How are GPT systems for text trained?" and "How are multimodal systems trained?"). The answers are written from the slides. He gives his own answers in class on December 3, and these should be checked against them.
+4. **Not done here.** The Final Review sheet is not in the review guide yet. Lecture 21 is not added. There is no class transcript for Lecture 20. Version 7 · Your PDF notes stays empty for these slides. The notes PDFs and the outputs folder are not updated.
+
+**Sign-off (Margaret).** Every page is present in source order, every version carries the lecture, the quiz is complete and
+does not repeat Lecture 19, and the older files are unchanged. Signed off with the items above.

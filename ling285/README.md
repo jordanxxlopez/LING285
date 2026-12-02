@@ -225,3 +225,8 @@ The files for Lectures 01 to 18 are locked by hash, so Module III is published a
 python3 ling285/authoring/module3/build_layer.py
 node --test ling285/tests/module3.test.cjs
 ```
+
+## Lecture 20
+
+Lecture 20 (`Ling285_F26_L20.pptx`) is the Lecture 19 deck with a new last line on its title slide. It is its own collection in Module III. Every teaching version reuses its own Lecture 19 text for it, and it has its own 50-question quiz with questions that differ from the Lecture 19 quiz. `authoring/module3/add_lecture20.py` adds it to the layer, and `tests/module3.test.cjs` checks it. See `authoring/module3/README.md`.
+

@@ -1,6 +1,6 @@
 # Module III (Lecture 19 onward)
 
-Module III is everything after Exam 2. It starts with Lecture 19 (`Ling285_F26_L19.pptx`, November 17, 2026).
+Module III is everything after Exam 2. It starts with Lecture 19 (`Ling285_F26_L19.pptx`, November 17, 2026). Lecture 20 repeats the Lecture 19 slides and is its own collection.
 
 ## Lectures 17 and 18 are in Module III too
 
@@ -10,6 +10,18 @@ and are also listed by Module III (`lectureIds` and `carriedLectureIds` in `modu
 - **Individual collections.** The app treats a lecture as part of the open module when that module lists it, so Lectures 17 and 18 open inside Module III with every teaching version. Notes and read marks are saved per slide and are shared with Module II.
 - **Workspace panels and quizzes.** `module3/overlay.js` and `module3/modern/content.js` copy the Lecture 17 and 18 questions, Q&A, cards, contrasts, hard topics, connections and guide entries for Module III when the page loads, under ids ending in `-m3`. The copies use the plain wording where Module II has one. Practice progress is kept separately for each module.
 - **Study this first, Notes by topic and the review guide.** `make_module3.py` reuses the seven Module II Simpler v3 topics for Lectures 17 and 18 unchanged, then adds the six Lecture 19 topics. A slide that Lecture 19 repeats is shown once and names every lecture it appears in.
+
+## Lecture 20 (the Lecture 19 slides again)
+
+`Ling285_F26_L20.pptx` is the Lecture 19 deck saved again. Only the title slide differs: its last line reads
+"LLMs → Multimodal Systems", and it still says "Lecture 19". Pages 2 to 19 have the same slide text, speaker notes and
+images, and their rendered pages are byte for byte the same. Lecture 20 is still its own collection, as asked.
+
+- **Collection.** All 19 pages in source order, with its own preserved deck, PDF and rendered pages (`sources/lecture20.*`, `assets/slides/lecture20/`). Page 1 (title) and page 8 (prompt only) stay empty. The click states are the Lecture 19 exports, because the slides are the same.
+- **Teaching versions.** Every version reuses its own Lecture 19 text for Lecture 20, the way Lecture 16 reuses Lecture 15. That covers all 14 original-workspace and 22 modern versions and their v2 versions. The v2 versions can be chosen on Lecture 20 as well as Lecture 19.
+- **Quiz.** Lecture 20 has its own 50 questions (25 multiple-choice, 25 written) in `authoring/lecture20_practice.py`. None repeats a Lecture 19 question, so the Module III practice test does not ask the same question twice. Two written prompts use his wording from the Final Review (questions 17 and 18). Their answers are written from the slides.
+- **Study this first, Notes by topic and the review guide.** Each block that names a Lecture 19 page also names the same Lecture 20 page, and the slide is shown once.
+- **How it is built.** `authoring/module3/add_lecture20.py` checks that only the title slide differs and then writes Lecture 20 into the layer. `build_layer.py` runs it after the Lecture 19 steps.
 
 ## The v2 versions (Lecture 19 with the class of November 17)
 
@@ -73,7 +85,7 @@ node --test ling285/tests/module3.test.cjs ling285/tests/modern-content.test.cjs
 parts into `module3/`, and restores every locked file. It stops if an earlier lecture would change. It needs LibreOffice
 and Tesseract. Add `--stages` to re-render the click states.
 
-To add Lecture 20: add its deck to the upload manifest step in `build_layer.py`, write its `lectureNN_notes.py`,
+To add a lecture with new slides (Lecture 21 onward): add its deck to the upload manifest step in `build_layer.py`, write its `lectureNN_notes.py`,
 editions, notes and practice the same way, add its topics to `make_module3.py`, and rebuild.
 
 ## Known limits

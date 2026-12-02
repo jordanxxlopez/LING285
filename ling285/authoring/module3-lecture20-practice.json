@@ -1,0 +1,1680 @@
+{
+  "lectureId": "lecture20",
+  "questions": [
+    {
+      "id": "ling285-l20-mcq-001",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In “The chef cracks the ?”, which word gets the smallest bet?",
+      "answer": "“Code” gets the smallest bet.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 9
+        }
+      ],
+      "topic": "Smallest bet",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "“Code” gets the smallest bet.",
+          "feedback": "“Code” gets the smallest bet.",
+          "id": "a"
+        },
+        {
+          "text": "“Egg” gets the smallest bet.",
+          "feedback": "“Egg” gets the largest bet, because the earlier words make it the most likely word.",
+          "id": "b"
+        },
+        {
+          "text": "All three words get the same bet.",
+          "feedback": "The bets are unequal. The model bets the most on “egg,” less on “nut” and the least on “code.”",
+          "id": "c"
+        },
+        {
+          "text": "“Nut” gets the smallest bet.",
+          "feedback": "“Nut” gets a middle bet. It is less likely than “egg” and more likely than “code.”",
+          "id": "d"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "ling285-l20-mcq-002",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "When the signal holds sounds and images as well as words, what changes about how the model learns?",
+      "answer": "Only the signal changes. The model still guesses a hidden piece and nudges its weights.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 9
+        }
+      ],
+      "topic": "What changes",
+      "pattern": "comparison",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "The model learns each sense with a different rule.",
+          "feedback": "The rule is the same for every sense. The model guesses a hidden piece and nudges its weights.",
+          "id": "a"
+        },
+        {
+          "text": "Only the signal changes. The model still guesses a hidden piece and nudges its weights.",
+          "feedback": "Only the signal changes. The model still guesses a hidden piece and nudges its weights.",
+          "id": "b"
+        },
+        {
+          "text": "The weights are no longer changed.",
+          "feedback": "Learning still means nudging the weights so the guesses get better.",
+          "id": "c"
+        },
+        {
+          "text": "The model stops guessing and is told each answer.",
+          "feedback": "The model still guesses the hidden piece. Only the signal is different.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "b"
+    },
+    {
+      "id": "ling285-l20-mcq-003",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What is an image before it is converted for an LLM?",
+      "answer": "A grid of light, with no words in it.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 10
+        }
+      ],
+      "topic": "Image",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "A row of vectors that the LLM can already read.",
+          "feedback": "An image becomes a row of vectors only after it is cut into patches and passed through a vision encoder.",
+          "id": "a"
+        },
+        {
+          "text": "Air pressure changing in time.",
+          "feedback": "Air pressure changing in time describes speech. An image is a grid of light.",
+          "id": "b"
+        },
+        {
+          "text": "A grid of light, with no words in it.",
+          "feedback": "A grid of light, with no words in it.",
+          "id": "c"
+        },
+        {
+          "text": "A row of pieces that is already in order.",
+          "feedback": "A row of pieces describes text. An image is a grid of light.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "c"
+    },
+    {
+      "id": "ling285-l20-mcq-004",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What form must text, speech and images all take before an LLM can read them?",
+      "answer": "A row of vectors.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 10
+        }
+      ],
+      "topic": "Row of vectors",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "A grid of light.",
+          "feedback": "A grid of light is the form an image starts in. The LLM reads a row of vectors.",
+          "id": "a"
+        },
+        {
+          "text": "A row of vectors.",
+          "feedback": "A row of vectors.",
+          "id": "b"
+        },
+        {
+          "text": "A row of written words.",
+          "feedback": "Speech and images have no words in them. Each one has to become a row of vectors.",
+          "id": "c"
+        },
+        {
+          "text": "One single vector for the whole signal.",
+          "feedback": "Each piece gets its own vector, so the signal becomes a row of many vectors.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "b"
+    },
+    {
+      "id": "ling285-l20-mcq-005",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What does the speech encoder give back for each slice of speech?",
+      "answer": "One vector for each slice.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 11
+        }
+      ],
+      "topic": "Encoder output",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "One vector for each whole second.",
+          "feedback": "Each slice is about 20 milliseconds, and each slice gets its own vector.",
+          "id": "a"
+        },
+        {
+          "text": "One word for each slice.",
+          "feedback": "The encoder does not give back words. It gives back one vector for each slice.",
+          "id": "b"
+        },
+        {
+          "text": "One patch for each slice.",
+          "feedback": "Patches belong to images. A slice of speech becomes one vector.",
+          "id": "c"
+        },
+        {
+          "text": "One vector for each slice.",
+          "feedback": "One vector for each slice.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "d"
+    },
+    {
+      "id": "ling285-l20-mcq-006",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What is the speech encoder?",
+      "answer": "A network that was trained on lots of audio.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 11
+        }
+      ],
+      "topic": "Speech encoder",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "A network that was trained only on images.",
+          "feedback": "Images go through the vision encoder. The speech encoder was trained on audio.",
+          "id": "a"
+        },
+        {
+          "text": "A decoder that turns codes back into sound.",
+          "feedback": "A decoder produces sound at the output. The speech encoder takes slices of sound in and gives vectors back.",
+          "id": "b"
+        },
+        {
+          "text": "A list of rules that a person wrote by hand.",
+          "feedback": "The speech encoder is a network. It was trained on lots of audio.",
+          "id": "c"
+        },
+        {
+          "text": "A network that was trained on lots of audio.",
+          "feedback": "A network that was trained on lots of audio.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "d"
+    },
+    {
+      "id": "ling285-l20-mcq-007",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "How many patches is the image of the egg in a pan cut into?",
+      "answer": "16 patches, in a grid of 4 by 4.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 12
+        }
+      ],
+      "topic": "Egg grid",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "Hundreds of patches.",
+          "feedback": "Real systems give hundreds of vectors for one image. The egg example uses only 16 patches to keep it simple.",
+          "id": "a"
+        },
+        {
+          "text": "16 patches, in a grid of 4 by 4.",
+          "feedback": "16 patches, in a grid of 4 by 4.",
+          "id": "b"
+        },
+        {
+          "text": "18 patches, in 3 rows of 6.",
+          "feedback": "The grid with 18 patches belongs to the puppy image. The egg image has 16 patches.",
+          "id": "c"
+        },
+        {
+          "text": "50 patches.",
+          "feedback": "The number 50 is how many vectors one second of speech gives. The egg image has 16 patches.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "b"
+    },
+    {
+      "id": "ling285-l20-mcq-008",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What does the vision encoder give back?",
+      "answer": "One vector for each patch.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 12
+        }
+      ],
+      "topic": "Vision encoder",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "One vector for the whole image.",
+          "feedback": "Each patch gets its own vector, so the egg image gives 16 vectors.",
+          "id": "a"
+        },
+        {
+          "text": "One vector for each patch.",
+          "feedback": "One vector for each patch.",
+          "id": "b"
+        },
+        {
+          "text": "One frame for each patch.",
+          "feedback": "Frames belong to speech. A patch of an image becomes one vector.",
+          "id": "c"
+        },
+        {
+          "text": "One word for each patch.",
+          "feedback": "The encoder does not give back words. It gives back one vector for each patch.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "b"
+    },
+    {
+      "id": "ling285-l20-mcq-009",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In the one row for “Now crack the ?”, in what order are the three kinds of pieces placed?",
+      "answer": "The image patches come first, then the speech frames, then the words with the last one hidden.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 13
+        }
+      ],
+      "topic": "Row order",
+      "pattern": "procedure",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "Each sense is kept in its own separate row.",
+          "feedback": "Everything is put into one row, so that a piece from one sense can help predict a piece from another.",
+          "id": "a"
+        },
+        {
+          "text": "The image patches come first, then the speech frames, then the words with the last one hidden.",
+          "feedback": "The image patches come first, then the speech frames, then the words with the last one hidden.",
+          "id": "b"
+        },
+        {
+          "text": "The words come first, then the speech frames, then the image patches.",
+          "feedback": "In this row the image patches come first and the words come last, with the last word hidden.",
+          "id": "c"
+        },
+        {
+          "text": "The three kinds of pieces are mixed in a random order.",
+          "feedback": "The row has a fixed order. The image patches come first, then the speech frames, then the words.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "b"
+    },
+    {
+      "id": "ling285-l20-mcq-010",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "When image patches and speech frames are added to the row, which clue was already there with text alone?",
+      "answer": "The earlier words still help guess the hidden word.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 13
+        }
+      ],
+      "topic": "Old clues",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "The sound of cracking.",
+          "feedback": "The sound of cracking is a new clue. It comes from another sense.",
+          "id": "a"
+        },
+        {
+          "text": "An image patch containing an egg.",
+          "feedback": "A patch containing an egg is a new clue. It comes from another sense.",
+          "id": "b"
+        },
+        {
+          "text": "The earlier words still help guess the hidden word.",
+          "feedback": "The earlier words still help guess the hidden word.",
+          "id": "c"
+        },
+        {
+          "text": "No clue was there before, because text alone gives none.",
+          "feedback": "With text alone, each earlier word already gives a clue about the hidden word.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "c"
+    },
+    {
+      "id": "ling285-l20-mcq-011",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In “Now crack the ?”, which two clues from other senses help the model guess the hidden word?",
+      "answer": "An image patch containing an egg and the sound of cracking.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 13
+        }
+      ],
+      "topic": "Cross-modal clues",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "An image patch containing an egg and the sound of cracking.",
+          "feedback": "An image patch containing an egg and the sound of cracking.",
+          "id": "a"
+        },
+        {
+          "text": "The words “Now” and “crack.”",
+          "feedback": "Those are the earlier words. They are clues from the same sense as the hidden word.",
+          "id": "b"
+        },
+        {
+          "text": "The length of each slice and the size of each patch.",
+          "feedback": "The clues are what the pieces contain. A patch contains an egg, and the sound is the sound of cracking.",
+          "id": "c"
+        },
+        {
+          "text": "A patch containing a puppy and the spoken word “puppies.”",
+          "feedback": "Those clues belong to the “three cute puppies” example. Here the clues are the egg patch and the cracking sound.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "ling285-l20-mcq-012",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In the spectrogram of “three cute puppies,” what does a point higher up stand for?",
+      "answer": "A higher frequency.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 14
+        }
+      ],
+      "topic": "Height in a spectrogram",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "A louder speaker.",
+          "feedback": "Height does not stand for loudness. It stands for frequency.",
+          "id": "a"
+        },
+        {
+          "text": "More energy.",
+          "feedback": "Darkness stands for energy. Height stands for frequency.",
+          "id": "b"
+        },
+        {
+          "text": "A higher frequency.",
+          "feedback": "A higher frequency.",
+          "id": "c"
+        },
+        {
+          "text": "A later moment in time.",
+          "feedback": "Time runs from left to right. Height stands for frequency.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "c"
+    },
+    {
+      "id": "ling285-l20-mcq-013",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What is each thin column of the spectrogram?",
+      "answer": "A frame.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 14
+        }
+      ],
+      "topic": "Frame",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "A whole word.",
+          "feedback": "A word sits across a stretch of time. One thin column is one frame.",
+          "id": "a"
+        },
+        {
+          "text": "A patch.",
+          "feedback": "Patches are the small squares of an image. A thin column of the spectrogram is a frame.",
+          "id": "b"
+        },
+        {
+          "text": "A frame.",
+          "feedback": "A frame.",
+          "id": "c"
+        },
+        {
+          "text": "A weight.",
+          "feedback": "Weights belong to the model. A thin column of the spectrogram is a frame of sound.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "c"
+    },
+    {
+      "id": "ling285-l20-mcq-014",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What are the three views of one event in the “three cute puppies” example?",
+      "answer": "The image of three puppies, the spoken phrase and the words as text.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 14
+        }
+      ],
+      "topic": "Three views",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "Three different images of puppies.",
+          "feedback": "There is one image. The other two views are the spoken phrase and the words as text.",
+          "id": "a"
+        },
+        {
+          "text": "The guess, the truth and the error.",
+          "feedback": "Those belong to grading one hidden piece. The three views are the image, the spoken phrase and the text.",
+          "id": "b"
+        },
+        {
+          "text": "The image of three puppies, the spoken phrase and the words as text.",
+          "feedback": "The image of three puppies, the spoken phrase and the words as text.",
+          "id": "c"
+        },
+        {
+          "text": "The words “three,” “cute” and “puppies.”",
+          "feedback": "Those are the three words of one view, the text. The other views are the image and the spoken phrase.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "c"
+    },
+    {
+      "id": "ling285-l20-mcq-015",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In training example 1, how is the row ordered?",
+      "answer": "The image comes first, then the sound, then the words, with the last word hidden.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 15
+        }
+      ],
+      "topic": "Row in example 1",
+      "pattern": "procedure",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "The image comes first, then the sound, then the words, with the last word hidden.",
+          "feedback": "The image comes first, then the sound, then the words, with the last word hidden.",
+          "id": "a"
+        },
+        {
+          "text": "The words come first, then the sound, then the image.",
+          "feedback": "That is the order in training example 3, where an image patch is hidden.",
+          "id": "b"
+        },
+        {
+          "text": "The image comes first, then the words, then the sound.",
+          "feedback": "That is the order in training example 2, where a sound frame is hidden.",
+          "id": "c"
+        },
+        {
+          "text": "Only the words are in the row.",
+          "feedback": "The row holds all three senses. The image and the sound come before the words.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "ling285-l20-mcq-016",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "After the true word is revealed in training example 1, what is the model graded on?",
+      "answer": "How much it bet on the true word.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 15
+        }
+      ],
+      "topic": "Grading",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "Whether it used the image or the sound.",
+          "feedback": "The grade depends on the bet on the true word, not on which clue was used.",
+          "id": "a"
+        },
+        {
+          "text": "How many words it bet on.",
+          "feedback": "The grade does not count the words. It depends on how much the model bet on the true word.",
+          "id": "b"
+        },
+        {
+          "text": "How quickly it made its guess.",
+          "feedback": "Speed is not graded. The model is graded on how much it bet on the true word.",
+          "id": "c"
+        },
+        {
+          "text": "How much it bet on the true word.",
+          "feedback": "How much it bet on the true word.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "d"
+    },
+    {
+      "id": "ling285-l20-mcq-017",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "Why does the bet pile up on “puppies” once the image and the sound are added?",
+      "answer": "The image contains puppies, and the sound contains the spoken word “puppies.”",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 15
+        }
+      ],
+      "topic": "Bet piles up",
+      "pattern": "cause-effect",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "The image contains puppies, and the sound contains the spoken word “puppies.”",
+          "feedback": "The image contains puppies, and the sound contains the spoken word “puppies.”",
+          "id": "a"
+        },
+        {
+          "text": "The words “three cute” fit only “puppies.”",
+          "feedback": "With the words alone, “kittens,” “puppies” and “babies” all fit. The image and the sound are what settle it.",
+          "id": "b"
+        },
+        {
+          "text": "The word “puppies” is longer than “kittens” and “babies.”",
+          "feedback": "Word length is not a clue. The image and the sound both point to puppies.",
+          "id": "c"
+        },
+        {
+          "text": "The weights were already nudged for this example.",
+          "feedback": "The bet is made before the weights are nudged. It piles up because of the clues from the image and the sound.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "ling285-l20-mcq-018",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In training example 2 the row is ordered as image, words, then sound. What is this like teaching the model to do?",
+      "answer": "To speak a sentence it was given.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 16
+        }
+      ],
+      "topic": "Row in example 2",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "To pick the next word.",
+          "feedback": "That describes training example 1. Here the hidden piece is a sound frame.",
+          "id": "a"
+        },
+        {
+          "text": "To read a sentence it was shown.",
+          "feedback": "The words are already given in the row. The model predicts the sound of those words.",
+          "id": "b"
+        },
+        {
+          "text": "To draw what it was told.",
+          "feedback": "That describes training example 3, where the image comes last and a patch is hidden.",
+          "id": "c"
+        },
+        {
+          "text": "To speak a sentence it was given.",
+          "feedback": "To speak a sentence it was given.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "d"
+    },
+    {
+      "id": "ling285-l20-mcq-019",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "For the hidden sound frame, which clue is the weaker one?",
+      "answer": "The image, which backs up the words.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 16
+        }
+      ],
+      "topic": "Weaker clue",
+      "pattern": "comparison",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "All three clues are equally strong.",
+          "feedback": "The image only backs up the words, so it is the weaker clue for a sound frame.",
+          "id": "a"
+        },
+        {
+          "text": "The words.",
+          "feedback": "The words say which sound should come next. Here it is the vowel in “pup.”",
+          "id": "b"
+        },
+        {
+          "text": "The earlier frames.",
+          "feedback": "The last few frames say a lot about the next one, because the voice and the formants change smoothly.",
+          "id": "c"
+        },
+        {
+          "text": "The image, which backs up the words.",
+          "feedback": "The image, which backs up the words.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "d"
+    },
+    {
+      "id": "ling285-l20-mcq-020",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What do the words tell the model about the hidden sound frame?",
+      "answer": "They say which sound should come next, which is the vowel in “pup.”",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 16
+        }
+      ],
+      "topic": "Word clue for a frame",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "They say nothing, because words are not sound.",
+          "feedback": "Words are a clue from another sense. They say which sound should come next.",
+          "id": "a"
+        },
+        {
+          "text": "They say how loud the frame should be.",
+          "feedback": "The words do not give loudness. They say which sound should come next.",
+          "id": "b"
+        },
+        {
+          "text": "They say what colour the third puppy is.",
+          "feedback": "Colour belongs to the image example. For a sound frame, the words say which sound should come next.",
+          "id": "c"
+        },
+        {
+          "text": "They say which sound should come next, which is the vowel in “pup.”",
+          "feedback": "They say which sound should come next, which is the vowel in “pup.”",
+          "id": "d"
+        }
+      ],
+      "correctOption": "d"
+    },
+    {
+      "id": "ling285-l20-mcq-021",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In training example 3 the row is ordered as words, sound, then image. What is this like teaching the model to do?",
+      "answer": "To draw what it was told.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 17
+        }
+      ],
+      "topic": "Row in example 3",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "To draw what it was told.",
+          "feedback": "To draw what it was told.",
+          "id": "a"
+        },
+        {
+          "text": "To cut an image into patches.",
+          "feedback": "Cutting the image into patches is part of the conversion. Here the model predicts a patch.",
+          "id": "b"
+        },
+        {
+          "text": "To speak a sentence it was given.",
+          "feedback": "That describes training example 2, where the sound comes last and a frame is hidden.",
+          "id": "c"
+        },
+        {
+          "text": "To pick the next word.",
+          "feedback": "That describes training example 1. Here the hidden piece is an image patch.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "ling285-l20-mcq-022",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What does the model’s guess for the hidden patch look like?",
+      "answer": "A blurry puppy ear in the average colour of the first two puppies.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 17
+        }
+      ],
+      "topic": "Patch guess",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "A blurry puppy ear in the average colour of the first two puppies.",
+          "feedback": "A blurry puppy ear in the average colour of the first two puppies.",
+          "id": "a"
+        },
+        {
+          "text": "Plain background with no puppy in it.",
+          "feedback": "The clues say a third puppy must appear, so the guess is a puppy ear and not plain background.",
+          "id": "b"
+        },
+        {
+          "text": "A sharp, dark puppy ear that matches the truth exactly.",
+          "feedback": "The guess is blurry and has the wrong colour. The true patch is a dark puppy.",
+          "id": "c"
+        },
+        {
+          "text": "A kitten ear.",
+          "feedback": "The word “puppies” tells the model to expect dog ears.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "a"
+    },
+    {
+      "id": "ling285-l20-mcq-023",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "For a hidden word, which clue comes from the same sense?",
+      "answer": "The words “three cute” want a plural noun.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 18
+        }
+      ],
+      "topic": "Same sense for a word",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "The word was just spoken.",
+          "feedback": "That clue comes from the sound, which is another sense.",
+          "id": "a"
+        },
+        {
+          "text": "The words “three cute” want a plural noun.",
+          "feedback": "The words “three cute” want a plural noun.",
+          "id": "b"
+        },
+        {
+          "text": "The fur and the background carry on.",
+          "feedback": "That is the clue from the same sense for a hidden image patch, not for a hidden word.",
+          "id": "c"
+        },
+        {
+          "text": "The image contains puppies.",
+          "feedback": "That clue comes from another sense. It says what the thing is.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "b"
+    },
+    {
+      "id": "ling285-l20-mcq-024",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "When sound is compressed into codes, what is each code like?",
+      "answer": "A new word added to the vocabulary.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 19
+        }
+      ],
+      "topic": "Sound codes",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "A new patch added to the image.",
+          "feedback": "Patches belong to images. A sound code is like a new word in the vocabulary.",
+          "id": "a"
+        },
+        {
+          "text": "A new word added to the vocabulary.",
+          "feedback": "A new word added to the vocabulary.",
+          "id": "b"
+        },
+        {
+          "text": "A new weight added to the model.",
+          "feedback": "A code is not a weight. It is like a new word that the model can predict.",
+          "id": "c"
+        },
+        {
+          "text": "A whole sentence.",
+          "feedback": "One code is one small piece of sound. It is like one new word, not a sentence.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "b"
+    },
+    {
+      "id": "ling285-l20-mcq-025",
+      "type": "mcq",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What does the decoder do when the model talks back?",
+      "answer": "It turns the codes back into a sound wave.",
+      "rubric": [
+        "Identify the source-supported relationship.",
+        "Distinguish it from the stated alternative explanations."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 19
+        }
+      ],
+      "topic": "Decoder",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": [],
+      "options": [
+        {
+          "text": "It cuts the sound into slices of about 20 milliseconds.",
+          "feedback": "Slicing happens when speech comes in. The decoder turns codes back into a sound wave.",
+          "id": "a"
+        },
+        {
+          "text": "It turns the codes into text.",
+          "feedback": "The decoder produces sound. It turns the codes back into a sound wave.",
+          "id": "b"
+        },
+        {
+          "text": "It turns the codes back into a sound wave.",
+          "feedback": "It turns the codes back into a sound wave.",
+          "id": "c"
+        },
+        {
+          "text": "It predicts the next code.",
+          "feedback": "The model predicts the next code. The decoder then turns the codes back into a sound wave.",
+          "id": "d"
+        }
+      ],
+      "correctOption": "c"
+    },
+    {
+      "id": "ling285-l20-written-001",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What are interdependencies in a sentence? Use “The chef cracks the ?” as the example.",
+      "answer": "Interdependencies are the links between the parts of a sequence, in which one part helps predict another part. In “The chef cracks the ?”, each of the four earlier words gives a clue about the hidden word. This is why the model can bet more on “egg” than on “nut” or “code.”",
+      "rubric": [
+        "Describe an interdependency as one part of a sequence helping to predict another.",
+        "Use the four earlier words as clues for the hidden word."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 9
+        }
+      ],
+      "topic": "Interdependencies",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-002",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "How are GPT systems for text trained?",
+      "answer": "GPT systems for text are trained by hiding a word and making the model guess it. The model reads the words before the gap and spreads its bets over the words that could come next. Then the true word is revealed, and the weights are nudged so the right word gets a bigger bet next time.",
+      "rubric": [
+        "Describe hiding a word and betting on what it is.",
+        "Describe revealing the true word and nudging the weights."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 9
+        }
+      ],
+      "topic": "Training on text",
+      "pattern": "procedure",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-003",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What is the similarity between speech and an image before conversion, and what is the difference?",
+      "answer": "The similarity is that neither one has words in it, so neither is a row of pieces that an LLM can read. The difference is the form each one arrives in. Speech is air pressure changing in time, and an image is a grid of light.",
+      "rubric": [
+        "State that neither has words in it or comes as a row of pieces.",
+        "Contrast air pressure changing in time with a grid of light."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 10
+        }
+      ],
+      "topic": "Speech and image before conversion",
+      "pattern": "comparison",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-004",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What does the speech encoder do, and why is it able to do it?",
+      "answer": "The speech encoder takes the short slices of speech and gives back one vector for each slice. It is able to do this because it is a network that was trained on lots of audio. The result is a row of vectors in time order.",
+      "rubric": [
+        "State that it gives one vector for each slice.",
+        "State that it is a network trained on lots of audio."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 11
+        }
+      ],
+      "topic": "The speech encoder",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-005",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "Why is a row of speech vectors like a sentence?",
+      "answer": "A row of speech vectors is like a sentence because both are a row of pieces in a fixed order. In a sentence the pieces are the words. In speech the pieces are the vectors, one for each slice, placed in time order. This lets the LLM read speech the same way it reads text.",
+      "rubric": [
+        "State that both are a row of pieces in order.",
+        "Identify the speech pieces as one vector for each slice, in time order."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 11
+        }
+      ],
+      "topic": "Speech as a row",
+      "pattern": "comparison",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-006",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "These steps turn an image into a row of vectors, but they are out of order. (a) The vision encoder gives one vector for each patch. (b) The patches are laid out in a row, in reading order. (c) The image is cut into a grid of patches. (d) The patches go through the vision encoder. Put the steps in the right order.",
+      "answer": "The right order is (c), (b), (d), (a). First the image is cut into a grid of small squares called patches. Next the patches are laid out in a row, in reading order, so the image becomes a sequence. Then the patches go through the vision encoder, and one vector comes out for each patch.",
+      "rubric": [
+        "Give the order c, b, d, a.",
+        "State that the result is one vector for each patch, in a row."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 12
+        }
+      ],
+      "topic": "Order of the image steps",
+      "pattern": "procedure",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-007",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "The egg image gives 16 vectors and the puppy image gives 18. Why are the two numbers different?",
+      "answer": "The two numbers are different because the two images are cut into different grids. The egg image is cut into a grid of 4 by 4, which makes 16 patches. The puppy image is cut into 3 rows of 6, which makes 18 patches. Each patch becomes one vector, so the number of vectors equals the number of patches.",
+      "rubric": [
+        "Give the 4 by 4 grid and the 3 rows of 6.",
+        "State that each patch becomes one vector."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 12
+        }
+      ],
+      "topic": "Sixteen and eighteen",
+      "pattern": "comparison",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-008",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In “Now crack the ?”, name the clue that was already there with text alone and the two clues that are new.",
+      "answer": "The clue that was already there is the earlier words, which help guess the hidden word. The two new clues come from other senses. One is an image patch containing an egg, and the other is the sound of cracking.",
+      "rubric": [
+        "Name the earlier words as the old clue.",
+        "Name the egg patch and the cracking sound as the new clues."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 13
+        }
+      ],
+      "topic": "Old and new clues",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-009",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "How are multimodal systems trained?",
+      "answer": "Multimodal systems are trained with the same guessing game as text systems, on a row that holds more than one sense. First, speech is cut into frames and an image is cut into patches, and each piece becomes a vector, so everything sits in one row with the words. Then one piece is hidden, which can be a word, a sound frame or an image patch. The model guesses the hidden piece from the other pieces, including pieces from other senses, and the error nudges the weights.",
+      "rubric": [
+        "Describe putting words, speech frames and image patches into one row of vectors.",
+        "Describe hiding one piece, guessing it and nudging the weights with the error."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 13
+        }
+      ],
+      "topic": "Training on several senses",
+      "pattern": "procedure",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-010",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In the spectrogram of “three cute puppies,” where does each word sit, and what is a frame?",
+      "answer": "Each word sits in its own stretch of time, and time runs from left to right, so “three” comes first and “puppies” comes last. A frame is one thin column of the spectrogram.",
+      "rubric": [
+        "Place the words along time, from left to right.",
+        "Identify a frame as one thin column."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 14
+        }
+      ],
+      "topic": "Words in the spectrogram",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-011",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What does training do with the three views of “three cute puppies”?",
+      "answer": "Training puts all three views into one row. The model then plays the hide-and-guess game on that row. One piece is hidden, and the model guesses it from the other pieces.",
+      "rubric": [
+        "State that all three views go into one row.",
+        "Describe the hide-and-guess game on that row."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 14
+        }
+      ],
+      "topic": "One row in training",
+      "pattern": "procedure",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-012",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "With only the words “three cute,” why do “kittens,” “puppies” and “babies” all get a bet?",
+      "answer": "All three words get a bet because many endings fit the words “three cute.” The text alone does not say which ending is the true one. So the model spreads its bets over the endings that fit.",
+      "rubric": [
+        "State that many endings fit “three cute.”",
+        "State that the bets are spread because the text alone does not settle it."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 15
+        }
+      ],
+      "topic": "Spread bets with text alone",
+      "pattern": "cause-effect",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-013",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "In training example 1, where is the hidden piece in the row, and what comes before it?",
+      "answer": "The hidden piece is the last word in the row. The image comes first, then the sound, then the words “three cute.” So the model has the image patches, the sound frames and the two earlier words as clues before it guesses.",
+      "rubric": [
+        "Place the hidden word at the end of the row.",
+        "Name the image, the sound and the earlier words as what comes before it."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 15
+        }
+      ],
+      "topic": "Clues before the hidden word",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-014",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "Training example 2 is like teaching the model to speak a sentence it was given. Why?",
+      "answer": "It is like teaching the model to speak because the words are already given in the row, and the model has to produce their sound. The row is ordered as image, then words, then sound. The sound is predicted frame by frame, from left to right, and the frames to the right have not been heard yet.",
+      "rubric": [
+        "State that the words come before the sound in the row.",
+        "Describe predicting the sound frame by frame, left to right."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 16
+        }
+      ],
+      "topic": "Learning to speak",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-015",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "For a hidden sound frame, why are the words a stronger clue than the image?",
+      "answer": "The words are a stronger clue because they say which sound should come next. Here that sound is the vowel in “pup.” The image only contains puppies, so it backs up the words. It is the weaker clue for a sound frame.",
+      "rubric": [
+        "State that the words say which sound comes next.",
+        "State that the image only backs up the words."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 16
+        }
+      ],
+      "topic": "Words and image as clues for a frame",
+      "pattern": "comparison",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-016",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "Some systems do not predict the raw numbers of a sound frame. What do they predict, and which idea does that lead to?",
+      "answer": "Some systems predict a code for each frame. A code is one item from a set of discrete sound codes. This is the idea behind talking back, in which the model predicts the next code and a decoder turns the codes back into sound.",
+      "rubric": [
+        "State that a code is predicted for each frame.",
+        "Connect this to talking back with a decoder."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 16
+        }
+      ],
+      "topic": "Predicting a code",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-017",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "Training example 3 is like teaching the model to draw what it was told. Why?",
+      "answer": "It is like teaching the model to draw because the words and the sound come first in the row, and the image comes last. The model has been told “three cute puppies,” and it has to produce the image. The patches are predicted in reading order, and the patches that come later have not been drawn yet.",
+      "rubric": [
+        "State that the words and sound come before the image in the row.",
+        "Describe predicting the patches in reading order."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 17
+        }
+      ],
+      "topic": "Learning to draw",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-018",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What do the earlier patches tell the model about the hidden patch?",
+      "answer": "The earlier patches tell the model what is around the hidden patch. The patches above it are background. The patches to the left contain two puppies, so the model has seen what a puppy in this image looks like.",
+      "rubric": [
+        "Name the background above.",
+        "Name the two puppies to the left."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 17
+        }
+      ],
+      "topic": "Earlier patches",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-019",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "The model guesses a puppy ear in the average colour of the first two puppies. Why does it guess that colour?",
+      "answer": "The model guesses the average colour because the two puppies already drawn are the only clue it has about colour. No clue in the words, the sound or the earlier patches said that the third puppy is dark. So the guess has the wrong colour, and the colour is the biggest error.",
+      "rubric": [
+        "State that the two earlier puppies are the only colour clue.",
+        "State that no clue said the third puppy is dark."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 17
+        }
+      ],
+      "topic": "Why the average colour",
+      "pattern": "cause-effect",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-020",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What is the similarity between training example 2 and training example 3, and what is the difference?",
+      "answer": "The similarity is that in both, the hidden piece is not a word, and the model guesses it from earlier pieces of the same sense and from the other senses. In both, the error between the guess and the truth nudges the weights. The difference is the hidden piece and the order of the row. In example 2 a sound frame is hidden and the sound comes last. In example 3 an image patch is hidden and the image comes last.",
+      "rubric": [
+        "Give the shared method of guessing from same-sense and other-sense clues, with the error nudging the weights.",
+        "Contrast the hidden piece and the row order."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 17
+        }
+      ],
+      "topic": "Examples 2 and 3",
+      "pattern": "comparison",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-021",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "For a hidden word, a hidden sound frame and a hidden image patch, name the clue that comes from the same sense.",
+      "answer": "For a hidden word, the clue from the same sense is that the words “three cute” want a plural noun. For a hidden sound frame, it is that the voice and the formants (frequency regions with strong energy) carry on. For a hidden image patch, it is that the fur and the background carry on. Each of these says how the signal continues.",
+      "rubric": [
+        "Give the plural noun, the voice and formants, and the fur and background.",
+        "State that same-sense clues say how the signal continues."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 18
+        }
+      ],
+      "topic": "Clues from the same sense",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-022",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "For a hidden image patch, what do the words give the model, and what does the sound give?",
+      "answer": "The words give the model the word “three,” which says one more puppy must appear. The sound gives the same words, heard. Both are clues from other senses, so they say what the thing is.",
+      "rubric": [
+        "Give “three” as one more puppy.",
+        "Describe the sound as the same words, heard."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 18
+        }
+      ],
+      "topic": "Clues for a hidden patch",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-023",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "These steps let the model talk back, but they are out of order. (a) A decoder turns the codes back into a sound wave. (b) Sound is compressed into discrete codes. (c) The model predicts the next code. Put the steps in the right order.",
+      "answer": "The right order is (b), (c), (a). First, sound is compressed into discrete codes. Next, the model predicts the next code, exactly as it predicts the next word. Last, a decoder turns the codes back into a sound wave.",
+      "rubric": [
+        "Give the order b, c, a.",
+        "State that the next code is predicted like the next word."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 19
+        }
+      ],
+      "topic": "Order of talking back",
+      "pattern": "procedure",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-024",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "Why is a sound code described as a new word in the vocabulary?",
+      "answer": "A sound code is described as a new word because the model treats it the same way as a word. Each code is one discrete item, like a word in the vocabulary. The model predicts the next code exactly as it predicts the next word.",
+      "rubric": [
+        "State that each code is one discrete item, like a word.",
+        "State that the next code is predicted like the next word."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 19
+        }
+      ],
+      "topic": "Codes as words",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    },
+    {
+      "id": "ling285-l20-written-025",
+      "type": "written",
+      "moduleId": "module3",
+      "lectureId": "lecture20",
+      "prompt": "What does a shared currency mean when an LLM is trained on words, sounds and images?",
+      "answer": "A shared currency means that everything becomes vectors in one row. Words, sound frames and image patches each become a vector. Because they are all vectors in the same row, a piece from one sense can be a clue for a piece from another sense.",
+      "rubric": [
+        "State that everything becomes vectors in one row.",
+        "Name words, sound frames and image patches as the pieces."
+      ],
+      "sources": [
+        {
+          "collection": "lecture20",
+          "page": 19
+        }
+      ],
+      "topic": "Shared currency",
+      "pattern": "interpretation",
+      "examKeyRefs": [],
+      "examReviewRefs": []
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 """Write the Module III inputs for the per-module study template (see ../module_template.py).
 
-Module III starts with Lecture 19 (Nov 17, 2026), the first lecture after Exam 2.
+Module III starts with Lecture 19 (Nov 17, 2026), the first lecture after Exam 2. Lecture 20 repeats the
+Lecture 19 slides (only its title slide differs), so every block that names a Lecture 19 page also names
+the same Lecture 20 page and the slide is taught once.
   topics_1.json  the new material, Lecture 19 pages 9 to 19, written here
   topics_2.json  the Lecture 18 slides that Lecture 19 repeats (pages 2 to 8). Their notes and
                  questions are the Module II "Study this first" Simpler v3 text, reused unchanged,
@@ -20,7 +22,7 @@ P='Predicted'
 def q(question,answer):return dict(source=P,q=question,a=answer)
 
 TOPICS=[
-dict(id='m3-hidden-word',tier=NEW,lectures='Lecture 19',title='What an LLM learns: guessing a hidden word',
+dict(id='m3-hidden-word',tier=NEW,lectures='Lectures 19 and 20',title='What an LLM learns: guessing a hidden word',
  blocks=[
   dict(ref='Lecture 19 · p9',
    main='**An LLM (large language model) learns by guessing a hidden word and then changing its weights a little.** In the sentence "The chef cracks the," the last word is hidden. The model reads the four words before the gap. Then it has to predict the word that fills the gap.',
@@ -34,7 +36,7 @@ dict(id='m3-hidden-word',tier=NEW,lectures='Lecture 19',title='What an LLM learn
   q('Why does the model give "egg," "nut" and "code" different bets instead of one answer?','The model gives three different bets because it does not know the hidden word. All three words could follow "The chef cracks the." The words before the gap make "egg" the most likely. So "egg" gets the largest bet, "nut" gets a smaller bet and "code" gets the smallest bet.'),
   q('What does learning change in an LLM, and in which direction?','Learning changes the weights. Each weight is nudged, which means it changes a little. The weights change in the direction that gives the right word a bigger bet the next time.'),
  ]),
-dict(id='m3-conversion',tier=NEW,lectures='Lecture 19',title='Turning speech and images into rows of vectors',
+dict(id='m3-conversion',tier=NEW,lectures='Lectures 19 and 20',title='Turning speech and images into rows of vectors',
  blocks=[
   dict(ref='Lecture 19 · p10',
    main='**An LLM can only read a row of vectors (lists of numbers), so speech and images have to be converted first.** Text, speech and images arrive in three different forms.',
@@ -63,7 +65,7 @@ dict(id='m3-conversion',tier=NEW,lectures='Lecture 19',title='Turning speech and
   q('The egg example gives 16 vectors. Why does one image give hundreds of vectors in real systems?','One image gives hundreds of vectors in real systems because real systems use much smaller patches. Their patches are only 14 to 16 pixels. Smaller patches mean more patches for the same image. Each patch gives one vector, so there are hundreds of vectors.'),
   q('What is the similarity between converting speech and converting an image, and what is the difference?','The similarity is that both are cut into small pieces, the pieces are kept in order, and an encoder gives one vector for each piece.\n\nThe difference is what is cut. Speech is cut in time into frames of about 20 milliseconds. An image is cut in space into square patches, which are then placed in reading order.'),
  ]),
-dict(id='m3-one-row',tier=NEW,lectures='Lecture 19',title='One row, three senses: cross-modal dependencies',
+dict(id='m3-one-row',tier=NEW,lectures='Lectures 19 and 20',title='One row, three senses: cross-modal dependencies',
  blocks=[
   dict(ref='Lecture 19 · p13',
    main='**Image patches, speech frames and words can all be placed in one row, and the model guesses the hidden piece.** The image patches come first, the speech frames come next, and the words come last. The words are "Now," "crack" and "the," and the word after them is hidden.',
@@ -84,7 +86,7 @@ dict(id='m3-one-row',tier=NEW,lectures='Lecture 19',title='One row, three senses
   q('In the spectrogram of "three cute puppies," what do left to right, height and darkness mean?','Left to right is time, so "three" comes first and "puppies" comes last. Height is frequency, so higher up means a higher frequency. Darkness is energy, so a darker area means more energy. Each thin column is one frame.'),
   q('Why are the image, the spectrogram and the words called three views of one event?','They are called three views of one event because all three describe the same thing, which is three cute puppies. The image gives it as patches, the speech gives it as frames, and the text gives it as words. In training, all three go into one row.'),
  ]),
-dict(id='m3-training',tier=NEW,lectures='Lecture 19',title='The three training examples: hidden word, hidden sound frame, hidden image patch',
+dict(id='m3-training',tier=NEW,lectures='Lectures 19 and 20',title='The three training examples: hidden word, hidden sound frame, hidden image patch',
  blocks=[
   dict(ref='Lecture 19 · p15',
    main='**In training example 1, the hidden piece is a word, and the image and the sound settle the guess.** The row holds the image, then the sound, then the words "three" and "cute." The word after "cute" is hidden.',
@@ -117,7 +119,7 @@ dict(id='m3-training',tier=NEW,lectures='Lecture 19',title='The three training e
   q('What do the words "three" and "puppies" tell the model about the hidden image patch?','"Three" tells the model that a third puppy must appear, because only two puppies have been drawn so far. "Puppies" tells the model to expect dog ears. So the model guesses a puppy ear for the hidden patch.'),
   q('Are all systems trained to predict image patches?','No. Only systems that also produce images are trained to predict image patches. Systems that only read images usually skip this step. This is because predicting a patch is like teaching the model to draw what it was told.'),
  ]),
-dict(id='m3-clues',tier=NEW,lectures='Lecture 19',title='Every piece can be the hidden one: two kinds of clue',
+dict(id='m3-clues',tier=NEW,lectures='Lectures 19 and 20',title='Every piece can be the hidden one: two kinds of clue',
  blocks=[
   dict(ref='Lecture 19 · p18',
    main='**Any piece of the row can be the hidden one, and each sense gives a clue for it.** The hidden piece can be a word, a sound frame or an image patch.',
@@ -131,7 +133,7 @@ dict(id='m3-clues',tier=NEW,lectures='Lecture 19',title='Every piece can be the 
   q('For a hidden sound frame, which clue comes from the same sense, and what does it tell the model?','The clue from the same sense is that the voice and the formants carry on from the frames already heard. It tells the model how the sound continues. The words and the image are the other senses, and they say which word is being said.'),
   q('Why does training on words, sound and images together help?','Training on all three senses together helps because each sense fills gaps that the others leave. A clue from the same sense says how the signal continues. Clues from the other senses say what the thing is. So with all three senses, the model has both kinds of clue for every hidden piece.'),
  ]),
-dict(id='m3-talking-back',tier=NEW,lectures='Lecture 19',title='Talking back, what is new and what stays the same',
+dict(id='m3-talking-back',tier=NEW,lectures='Lectures 19 and 20',title='Talking back, what is new and what stays the same',
  blocks=[
   dict(ref='Lecture 19 · p19',
    main='**The model speaks by predicting codes for sound, and a decoder turns the codes back into sound.** First, sound is compressed into discrete codes (separate numbered units), such as 417, 82 and 903. Each code works like a new word added to the vocabulary.',
@@ -165,6 +167,12 @@ def with_lecture19(ref):
     m=re.search(r'Lecture 18 · p(\d+)',ref)
     return ref+f' · Lecture 19 · p{m.group(1)}' if m and 2<=int(m.group(1))<=8 else ref
 
+def with_lecture20(ref):
+    """Lecture 20 pages 2 to 19 are the Lecture 19 slides unchanged, so a block names both pages."""
+    import re
+    if 'class of Nov 17' in ref or 'Lecture 20' in ref:return ref
+    return re.sub(r'Lecture 19 · p(\d+)',lambda m:f'{m.group(0)} · Lecture 20 · p{m.group(1)}',ref)
+
 def carried_topics():
     raw=(ROOT/'modern/essentials.js').read_text();data=json.loads(raw[raw.index('{'):raw.rindex('}')+1])
     old={t['id']:t for t in data['versions']['exam2-v12']['topics']};out=[]
@@ -175,24 +183,25 @@ def carried_topics():
             if b['ref'].startswith('Also know'):
                 ref=next(r for (i,start),r in ALSO.items() if i==tid and b.get('main','').startswith(start))
             else:ref=b['ref']
-            nb['ref']=with_lecture19(ref)
+            nb['ref']=with_lecture20(with_lecture19(ref))
             blocks.append({k:v for k,v in nb.items() if v not in('',[],None) or k=='ref'})
         questions=[dict(source=x['source'],q=x['q'],a=x['a'],**({'img':x['img'],'alt':x.get('alt','')} if x.get('img') else {})) for x in t['questions']]
         repeated=any('Lecture 19' in b['ref'] for b in blocks)
-        out.append(dict(id='m3-'+tid,tier=OLD,lectures=t['lectures']+(' · repeated in Lecture 19' if repeated else ''),title=t['title'],blocks=blocks,questions=questions))
+        out.append(dict(id='m3-'+tid,tier=OLD,lectures=t['lectures']+(' · repeated in Lectures 19 and 20' if repeated else ''),title=t['title'],blocks=blocks,questions=questions))
     return out
 
 META={
- 'moduleId':'module3','title':'Module III','range':'Lectures 17 to 19',
+ 'moduleId':'module3','title':'Module III','range':'Lectures 17 to 20',
  'study':{'title':'Study this first · Module III',
-  'lead':'If you study only one page of Module III, study this one. It covers the LLM part of the course in order. Lectures 17 and 18 come first, because he said the LLM part is kept for the final. Lecture 19, the first lecture after Exam 2, comes next. Each topic has what to know, the slide beside the notes, and questions with their answers.',
-  'askLead':'Questions on Lectures 17 to 19 in the way he asks them, with answers. His own Lab 9 questions are marked. The questions marked Predicted are written from the slides. They are predictions, not confirmed exam questions.',
+  'lead':'If you study only one page of Module III, study this one. It covers the LLM part of the course in order. Lectures 17 and 18 come first, because he said the LLM part is kept for the final. Lecture 19, the first lecture after Exam 2, comes next. Lecture 20 uses the same slides as Lecture 19, so each of those slides is taught once and names both lectures. Each topic has what to know, the slide beside the notes, and questions with their answers.',
+  'askLead':'Questions on Lectures 17 to 20 in the way he asks them, with answers. His own Lab 9 questions are marked. The questions marked Predicted are written from the slides. They are predictions, not confirmed exam questions.',
   'focusLabel':'Module III focus (predicted questions, with answers)'},
  'scope':{'label':'On the final',
-  'covers':'Module III is the LLM part of the course. It holds Lectures 17 and 18, which also stay in Module II, and Lecture 19 from November 17, the first lecture after Exam 2. The final exam is cumulative, so Modules I and II come back too.',
+  'covers':'Module III is the LLM part of the course. It holds Lectures 17 and 18, which also stay in Module II, and Lecture 19 from November 17, the first lecture after Exam 2. It also holds Lecture 20, which repeats the Lecture 19 slides. The final exam is cumulative, so Modules I and II come back too.',
   'final':'',
-  'evidence':'On November 10 he said the review and homework questions go up to right before LLMs, and that the LLM part is kept for the final. That part is Lectures 17 and 18. Lecture 19 repeats seven Lecture 18 slides and then adds eleven new slides on training an LLM with words, sounds and images. No review sheet for the final has been handed out yet. Every question on the new slides is marked Predicted. They are predictions, not confirmed exam questions.'},
+  'evidence':'On November 10 he said the review and homework questions go up to right before LLMs, and that the LLM part is kept for the final. That part is Lectures 17 and 18. Lecture 19 repeats seven Lecture 18 slides and then adds eleven new slides on training an LLM with words, sounds and images. Lecture 20 is the same deck with a new last line on its title slide, LLMs to Multimodal Systems. Every question on the new slides is marked Predicted. They are predictions, not confirmed exam questions.'},
  'flags':[
+  'Lecture 20 has the same slides as Lecture 19. Only its title slide differs, and that slide still says Lecture 19. The notes for those slides are shown once and name both lectures. Lecture 20 has its own quiz of 50 questions, which are different from the Lecture 19 questions.',
   'The notes for Lectures 17 and 18 are the same notes as on the Module II study page, shown here again and not rewritten.',
   'On November 17 he said the final exam is cumulative, with material from all three exams, and that at least half of it will be the new LLM material. He called the basic structure of an LLM, which is heads and layers, exam questions.',
   'He also said that agentic systems are not being covered in this course, although he described how they work. They are kept here because the slides teach them.',
@@ -202,10 +211,10 @@ META={
   'The slides call the visual input the picture. These notes say image and image patch.',
   'The last slide lists a schedule that protects what was already learned, and it does not explain the schedule. These notes repeat the item and add nothing from outside the slides.'],
  'versions':[
-  {'key':'module3-v1','label':'Module III · Study this first (Lectures 17–19, notes with the slides beside them)','overlay':False,'notes':True},
-  {'key':'module3-v2','label':'Module III · Study this first (Lectures 17–19, with a My notes box under each block)','overlay':True,'notes':True},
-  {'key':'module3-v3','label':'Module III · Study this first · v2 (Lectures 17–19, with the Nov 17 class added)','overlay':True,'notes':True,'add':'class_nov17.json'}],
- 'bytopic':{'title':'Notes by topic · Lectures 17–19','lead':'Each topic brings together every slide that teaches it, from Lectures 17, 18 and 19, said once. Read the notes with their slide beside them, then answer the questions.'},
+  {'key':'module3-v1','label':'Module III · Study this first (Lectures 17–20, notes with the slides beside them)','overlay':False,'notes':True},
+  {'key':'module3-v2','label':'Module III · Study this first (Lectures 17–20, with a My notes box under each block)','overlay':True,'notes':True},
+  {'key':'module3-v3','label':'Module III · Study this first · v2 (Lectures 17–20, with the Nov 17 class added)','overlay':True,'notes':True,'add':'class_nov17.json'}],
+ 'bytopic':{'title':'Notes by topic · Lectures 17–20','lead':'Each topic brings together every slide that teaches it, from Lectures 17, 18, 19 and 20, said once. Read the notes with their slide beside them, then answer the questions.'},
 }
 
 CLASS_BLOCKS={  # topic -> [(Lecture 19 page, block number in lecture19_transcript.NOTES[page])]
@@ -246,6 +255,8 @@ def class_additions():
 
 if __name__=='__main__':
     carried=carried_topics()
+    for t in TOPICS:
+        for b in t['blocks']:b['ref']=with_lecture20(b['ref'])
     new_items=[];his_items=[];old_items=[]
     for topics in (carried,TOPICS):
         for t in topics:
@@ -256,12 +267,12 @@ if __name__=='__main__':
                 bucket.append(dict(number=len(bucket)+1,question=x['q'],answer=x['a'],**({'img':x['img'],'alt':x.get('alt','')} if x.get('img') else {})));ids.append(f'{prefix}-{len(bucket)}')
             t['questions']=ids
     exam={'review':{'title':'Final exam review guide · Module III',
-      'lead':'Every question on Lectures 17 to 19 with its answer, written in plain steps, the answer first and then the reason.',
-      'note':'No review sheet for the final has been handed out yet. The questions on the new Lecture 19 slides are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.',
+      'lead':'Every question on Lectures 17 to 20 with its answer, written in plain steps, the answer first and then the reason.',
+      'note':'His Final Review sheet from December 2 is not in this guide yet. The questions on the new Lecture 19 slides, which Lecture 20 repeats, are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.',
       'sets':[
        {'id':'his','title':f'Lectures 17 and 18 · {len(his_items)} of his questions','about':'His Lab 9 questions and the heads question he said is on the exam. On November 10 he said the LLM part is kept for the final.','prefix':'His question','items':his_items},
        {'id':'kept','title':f'Lectures 17 and 18 · {len(old_items)} predicted questions','about':'Predicted questions from the Module II study page for Lectures 17 and 18.','prefix':'Predicted (Lectures 17–18)','items':old_items},
-       {'id':'new','title':f'Lecture 19 · new slides · {len(new_items)} predicted questions','about':'Written from Lecture 19 pages 9 to 19 in the way he asks questions. These are predictions, not confirmed exam questions.','prefix':'Predicted (Lecture 19)','items':new_items}]}}
+       {'id':'new','title':f'Lectures 19 and 20 · new slides · {len(new_items)} predicted questions','about':'Written from pages 9 to 19 of Lectures 19 and 20 in the way he asks questions. These are predictions, not confirmed exam questions.','prefix':'Predicted (Lectures 19–20)','items':new_items}]}}
     dump=lambda name,value:(HERE/name).write_text(json.dumps(value,ensure_ascii=False,indent=1)+'\n')
     dump('topics_1.json',carried);dump('topics_2.json',TOPICS);dump('class_nov17.json',class_additions());dump('exam.json',exam);dump('meta.json',META)
     print('Module III inputs written:',len(TOPICS),'new topics,',len(carried),'repeated topics,',len(new_items),'+',len(his_items),'+',len(old_items),'questions')

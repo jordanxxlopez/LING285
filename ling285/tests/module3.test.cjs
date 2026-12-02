@@ -22,10 +22,10 @@ test('Lecture 19 keeps all nineteen original pages, in order, with its source fi
 
 test('the locked course files still end at Lecture 18, and the layer adds Module III beside them',()=>{
  assert(!locked.collections.some(x=>x.id==='lecture19'));assert.deepEqual(locked.modules.map(m=>m.id),['module1','module2']);
- assert.deepEqual(layer.modules.map(m=>m.id),['module3']);assert.deepEqual(layer.modules[0].lectureIds,['lecture17','lecture18','lecture19']);assert.deepEqual(layer.modules[0].carriedLectureIds,['lecture17','lecture18']);
+ assert.deepEqual(layer.modules.map(m=>m.id),['module3']);assert.deepEqual(layer.modules[0].lectureIds,['lecture17','lecture18','lecture19','lecture20']);assert.deepEqual(layer.modules[0].carriedLectureIds,['lecture17','lecture18']);
  assert.equal(locked.collections.find(x=>x.id==='lecture17').moduleId,'module2','Lectures 17 and 18 stay in Module II');
- for(const v of ORIGINAL)assert(!read(`transcripts-${v}.json`).collections.lecture19,v);
- for(const v of MODERN)assert(!read(`modern/transcripts-${v}.json`).collections.lecture19,v);
+ for(const v of ORIGINAL)for(const k of ['lecture19','lecture20'])assert(!read(`transcripts-${v}.json`).collections[k],v);
+ for(const v of MODERN)for(const k of ['lecture19','lecture20'])assert(!read(`modern/transcripts-${v}.json`).collections[k],v);
 });
 
 test('pages 2 to 8 reuse the Lecture 18 teaching, because the slides are identical',()=>{
@@ -62,7 +62,7 @@ test('every teaching version covers Lecture 19 in source order with its own text
 });
 
 test('Lecture 19 has a complete quiz of 25 multiple-choice and 25 written questions on the new pages',()=>{
- const qs=layer.questions;assert.equal(qs.length,50);assert.equal(qs.filter(q=>q.type==='mcq').length,25);assert.equal(new Set(qs.map(q=>q.id)).size,50);
+ const qs=layer.questions.filter(q=>q.lectureId==='lecture19');assert.equal(qs.length,50);assert.equal(qs.filter(q=>q.type==='mcq').length,25);assert.equal(new Set(qs.map(q=>q.id)).size,50);
  const old=new Set(locked.questions.map(q=>q.id));
  for(const q of qs){
   assert(!old.has(q.id));assert.equal(q.moduleId,'module3');assert.equal(q.lectureId,'lecture19');
@@ -82,7 +82,7 @@ test('the modern workspace gets Module III study pages and loads the layer befor
   const html=text(file);assert(html.indexOf('module3/overlay.js')>0&&html.indexOf('module3/overlay.js')<html.indexOf(`src="${app}`),file);
  }
  const html=text('modern/index.html');assert(html.indexOf('modern/content.js')<html.indexOf('module3/modern/content.js')&&html.indexOf('module3/modern/content.js')<html.indexOf('src="modern/app.js'));
- assert(text('app.js').includes("'lecture18','lecture19']"));
+ assert(text('app.js').includes("'lecture18','lecture19','lecture20']"));
  for(const f of ['app.js','modern/app.js'])assert(text(f).includes('const open=moduleMap?.get(state.activeModule);if(open && (open.lectureIds || []).includes(id))return open.id;'),f);
  assert(text('module3/overlay.js').includes("id: question.id + '-m3'"));assert(text('module3/modern/content.js').includes("const kept = new Set(['lecture17', 'lecture18'])"));assert(text('modern/app.js').includes('module3:window.LING285_MODULE3'));
 });
@@ -111,4 +111,51 @@ test('each version has a v2 that keeps its Lecture 19 text and adds the class of
  assert.equal(Object.keys(versions).length,3);const [one,,three]=Object.values(versions);
  for(const [i,t] of one.topics.entries()){const u=three.topics[i];assert.equal(JSON.stringify(u.blocks.slice(0,t.blocks.length).map(b=>b.main)),JSON.stringify(t.blocks.map(b=>b.main)));assert(u.blocks.length>=t.blocks.length&&u.questions.length>=t.questions.length);}
  assert(three.topics.reduce((n,t)=>n+t.blocks.length,0)>one.topics.reduce((n,t)=>n+t.blocks.length,0));
+});
+
+test('Lecture 20 is its own collection that reuses each version\'s Lecture 19 text, with its own quiz',()=>{
+ const m=read('module3/source-manifest.json').lecture20,l20=layer.collections.find(x=>x.id==='lecture20');
+ for(const [file,hash] of [[m.file,m.sha256],[m.rendered_pdf,m.pdfSha256]])assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),hash);
+ assert.deepEqual(layer.collections.map(x=>x.id),['lecture19','lecture20']);assert.equal(l20.moduleId,'module3');assert.equal(l20.number,'20');assert.equal(l20.sections.length,19);
+ assert(!locked.collections.some(x=>x.id==='lecture20'));assert.match(l20.issues[0],/still says Lecture 19/);
+ // Only the title slide differs between the two decks, so the extracted text and notes of pages 2 to 19 must match.
+ const n19=read('authoring/extracted/lecture19-native.json'),n20=read('authoring/extracted/lecture20-native.json');
+ assert.deepEqual(n20.filter((p,i)=>JSON.stringify(p)!==JSON.stringify(n19[i])).map(p=>p.page),[1]);assert.deepEqual(m.repeats.lecture19,[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]);
+ for(const [i,p] of l20.sections.entries()){
+  const q=c.sections[i];assert.equal(p.page,i+1);assert.equal(p.id,`lecture20-p${String(i+1).padStart(3,'0')}`);assert.equal(p.image,`assets/slides/lecture20/${String(i+1).padStart(3,'0')}.webp`);
+  assert(fs.existsSync(path.join(root,p.image)),p.image);for(const a of p.assets)assert(fs.existsSync(path.join(root,a.file)),a.file);
+  assert.deepEqual(p.teaching,q.teaching,'page '+(i+1));assert.equal(p.speakerNotes,q.speakerNotes);if(i)assert.equal(p.sourceText,q.sourceText);
+ }
+ assert.equal(l20.sections[0].teaching.length,0);assert.match(l20.sections[0].sourceText,/Multimodal Systems/);assert.equal(l20.sections[7].teaching.length,0);
+ // Every teaching version, the v2 versions included, carries Lecture 20 with that version's own Lecture 19 text.
+ const files=[...fs.readdirSync(path.join(root,'module3')).filter(f=>/^transcripts-.*\.json$/.test(f)).map(f=>'module3/'+f),...fs.readdirSync(path.join(root,'module3/modern')).filter(f=>/^transcripts-.*\.json$/.test(f)).map(f=>'module3/modern/'+f)];
+ assert.equal(files.length,70);
+ for(const f of files){
+  const e=read(f).collections;assert(e.lecture20,f);
+  assert.deepEqual(e.lecture20.sections.map(s=>[s.id,Number(s.page)]),l20.sections.map(s=>[s.id,s.page]),f);
+  assert.deepEqual(e.lecture20.sections.map(s=>s.teaching),e.lecture19.sections.map(s=>s.teaching),f);
+ }
+ // Its quiz has 25 multiple-choice and 25 written questions, and none repeats a Lecture 19 question.
+ const qs=layer.questions.filter(q=>q.lectureId==='lecture20'),taken=new Set(layer.questions.filter(q=>q.lectureId==='lecture19').map(q=>q.prompt));
+ assert.equal(qs.length,50);assert.equal(qs.filter(q=>q.type==='mcq').length,25);assert.equal(new Set(layer.questions.map(q=>q.id)).size,100);
+ assert.equal(layer.modules[0].questionCount,100);assert.equal(layer.modules[0].mcqCount,50);
+ const banned=/\bneed not\b|\blawful\b|\b(?:slides?|the lecture|this lecture|the professor|the class|he said|this shows|shows that|illustrat\w*|demonstrat\w*|let.s|remember that)\b|\bpictur|[;→=:]/i;
+ for(const q of qs){
+  assert.equal(q.moduleId,'module3');assert(!taken.has(q.prompt),q.prompt);assert(q.sources.every(s=>s.collection==='lecture20'&&s.page>=9&&s.page<=19));
+  const lines=[q.prompt,q.answer,...(q.options||[]).flatMap(o=>[o.text,o.feedback])];for(const line of lines)assert(!banned.test(line),`${q.id}: ${line.slice(0,70)}`);
+  if(q.type==='mcq'){assert.equal(q.options.length,4);assert.equal(new Set(q.options.map(o=>o.text)).size,4);assert(q.options.every(o=>o.text&&o.feedback));assert(q.options.some(o=>o.id===q.correctOption&&o.text===q.answer));}
+  else assert(q.answer&&q.rubric.length>=2);
+ }
+ // The modern workspace: page concepts, summary, core pages, reading questions and the quiz with three wordings.
+ const ctx={window:{LING285_MODERN:{concepts:{},guides:[],asked:[],qa:[],pageConcepts:{},cards:[],contrasts:[],hard:[],core:{},connections:[],figures:[],questions:[],writing:[],summaries:{},coverage:{}}}};
+ require('node:vm').runInNewContext(text('module3/modern/content.js'),ctx);const pack=ctx.window.LING285_MODERN;
+ assert.deepEqual(pack.pageConcepts.lecture20,pack.pageConcepts.lecture19);assert.deepEqual(pack.core.lecture20,pack.core.lecture19);assert(pack.summaries.lecture20);
+ const mq=pack.questions.filter(q=>q.lectureId==='lecture20');assert.equal(mq.length,50);assert.equal(mq.filter(q=>q.type==='mcq').length,25);assert.equal(pack.writing.filter(w=>w.lectureId==='lecture20').length,25);
+ for(const q of mq){assert(q.wordings.original&&q.wordings.college&&q.wordings.simple);assert.notEqual(q.wordings.simple,q.wordings.original);if(q.type==='mcq')assert(fs.existsSync(path.join(root,q.image)),q.image);}
+ assert.equal(pack.qa.filter(q=>q.lectureId==='lecture20').length,pack.qa.filter(q=>q.lectureId==='lecture19'&&q.kind==='slides').length);
+ assert.equal(pack.coverage.modulePages.module3,38);
+ // Study this first and Notes by topic name the Lecture 20 page beside every Lecture 19 page.
+ const mctx={window:{}};require('node:vm').runInNewContext(text('modern/module3.js'),mctx);const v=Object.values(mctx.window.LING285_MODULE3.versions)[0];
+ for(const b of v.topics.flatMap(t=>t.blocks)){const a=[...b.ref.matchAll(/Lecture 19 · p(\d+)/g)].map(x=>x[1]),z=[...b.ref.matchAll(/Lecture 20 · p(\d+)/g)].map(x=>x[1]);assert.deepEqual(z,a,b.ref);}
+ for(const f of ['app.js','modern/app.js'])assert(text(f).includes("['lecture19','lecture20'].includes(selected)"),f);
 });
