@@ -230,3 +230,7 @@ node --test ling285/tests/module3.test.cjs
 
 Lecture 20 (`Ling285_F26_L20.pptx`) is the Lecture 19 deck with a new last line on its title slide. It is its own collection in Module III. Every teaching version reuses its own Lecture 19 text for it, and it has its own 50-question quiz with questions that differ from the Lecture 19 quiz. `authoring/module3/add_lecture20.py` adds it to the layer, and `tests/module3.test.cjs` checks it. See `authoring/module3/README.md`.
 
+## Lecture 21 · Moshi, a Voice Assistant
+
+Lecture 21 (`Ling285_F26_L21.pptx`, 18 pages, all new) is in Module III. Pages 2 to 17 are taught in every teaching version in both workspaces. It has a 50-question quiz, readiness entries, core pages, and the modern study pages (Study this first, Notes by topic, the review guide and every workspace panel). His two Final Review questions on this lecture are included in his wording. It is built by the standard builders together with Lecture 19. See `authoring/module3/README.md` and the board report in `authoring/module3/board.md`.
+

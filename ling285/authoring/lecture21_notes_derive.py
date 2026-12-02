@@ -53,7 +53,7 @@ E92=[
  # p11
  ('**After this, the LLM never touches raw sound.**','**After this, the LLM never works with raw sound.**'),
  # p12
- ('The two rows advance together, one column per tick.','The two rows move forward together, one column per tick.'),
+ ('The two streams advance together, one step per tick.','The two streams move forward together, one step per tick.'),
  # p13
  ('Moshi behaves the way people do in three situations.','In three situations, Moshi does what people do.'),
  # p14
@@ -70,8 +70,8 @@ E93=[
  ('  - One correction changes the model only a little. The model gets good because the correction is repeated so many times.',
   '  - The model gets good even though one correction changes it only a little. This is because the correction is repeated so many times.'),
  # p3
- ('  - Inside the band, both rows have a bar, so both people are speaking at the same time.',
-  '  - Both people are speaking at the same time inside the band. This is because both rows have a bar there.'),
+ ('  - For that moment Ana has not stopped and Ben has already started, so both people are speaking at the same time.',
+  '  - Both people are speaking at the same time for that moment. This is because Ana has not stopped and Ben has already started.'),
  # p4
  ('  - Silence counts as something the system produces. So a system that is quiet is still producing, and it is still listening.',
   '  - A system that is quiet is still producing something. This is because silence counts as something the system produces. The quiet system is also still listening.'),
@@ -117,8 +117,8 @@ E93=[
 
 # Parallel item lists with labels, approved only for lists whose items answer the same question.
 LABELED_4_TO=('- **Half-duplex and full-duplex differ in how many directions are open at one time.**\n'
- '  - Half-duplex: A **half-duplex** line carries one direction at a time, as on a walkie-talkie. One person talks, and the other person waits for the word "over" before answering. The diagram has one solid arrow and one dashed arrow marked "later," because the reply can travel only after the first direction has stopped.\n'
- '  - Full-duplex: A **full-duplex** line keeps both directions open all the time, as on a telephone. Both people can talk and hear at the same moment, so nobody waits for "over." The diagram has two solid arrows, one for each direction.\n')
+ '  - Half-duplex: A **half-duplex** line carries one direction at a time, as on a walkie-talkie. One person talks, and the other person waits for the word "over" before answering. The reply travels later, only after the first direction has stopped.\n'
+ '  - Full-duplex: A **full-duplex** line keeps both directions open all the time, as on a telephone. Both people can talk and hear at the same moment, so nobody waits for "over." Neither direction has to stop for the other.\n')
 LABELED_5_TO=('- **The relay has four systems in a fixed order, and each one does one job.**\n'
  '  - Voice activity detection: **Voice activity detection** decides whether the person has stopped talking.\n'
  "  - Speech recognition: **Speech recognition** turns the person's speech into text.\n"
@@ -156,9 +156,9 @@ E94=[
   '  - A turn is one stretch of speech by one person. Ana has three turns, and Ben has two turns.'),
  # p4
  ('- **In half-duplex, the line carries one direction at a time.** A walkie-talkie is a **half-duplex** line. One person talks, and the other person waits for the word "over" before answering.\n'
-  '  - The diagram has one solid arrow and one dashed arrow. The dashed arrow carries the word "later," because the reply can travel only after the first direction has stopped.\n'
+  '  - The reply travels later, only after the first direction has stopped.\n'
   '- **In full-duplex, both directions are open all the time.** A telephone is a **full-duplex** line. Both people can talk and hear at the same moment, so nobody waits for "over."\n'
-  '  - The diagram has two solid arrows, one for each direction, because both directions work at once.\n',
+  '  - Neither direction has to stop for the other, because both directions work at once.\n',
   LABELED_4_TO),
  # p5
  ('- **The first system is voice activity detection.** **Voice activity detection** decides whether the person has stopped talking.\n'
@@ -227,17 +227,17 @@ E101=[
  ('SGD is a small correction, repeated a very great number of times.',
   'SGD is a training method. It makes a small correction to the weights, and it repeats that correction a very great number of times.'),
  # p3
- ('  - A bar marks a time when that person is speaking. Ana has three turns, and Ben has two turns.',
-  '  - A bar marks a time when that person is speaking. A turn is one stretch of speech by one person. Ana has three turns, and Ben has two turns.'),
+ ('  - Each person speaks in turns. Ana has three turns, and Ben has two turns.',
+  '  - Each person speaks in turns. A turn is one stretch of speech by one person. Ana has three turns, and Ben has two turns.'),
  # p4
  ('- **Half-duplex carries one direction at a time.**\n'
   '  - A walkie-talkie is a **half-duplex** line.\n'
   '  - One person talks, and the other person waits for the word "over."\n'
-  '  - The diagram has one solid arrow and one dashed arrow. The dashed arrow carries the word "later."\n'
+  '  - The reply travels later, only after the first direction has stopped.\n'
   '- **Full-duplex keeps both directions open all the time.**\n'
   '  - A telephone is a **full-duplex** line.\n'
   '  - Both people can talk and hear at the same moment.\n'
-  '  - The diagram has two solid arrows, one for each direction.\n',
+  '  - Neither direction has to stop for the other.\n',
   LABELED_4_TO),
  # p5
  ('- **The four systems work in a fixed order.**\n'

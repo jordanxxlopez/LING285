@@ -8,13 +8,13 @@
 - **A conversation is two streams of sound running side by side.** A **stream** is one unbroken row of sound through time, and here Ana's voice and Ben's voice are the two streams.
   - Ben says "mm-hm" while Ana is still talking, which is listening out loud. Ben also starts a turn before Ana has finished hers.
   - Between turns, the gap is only about 0.2 seconds on average, and often there is no gap at all.
-  - The diagram has a row for Ana and a row for Ben, and a shaded band marks where both speak at once.
+  - Ana has three turns and Ben has two, and Ben's first turn begins while Ana is still speaking.
 - **So a conversation is not a tidy alternation.** Both people often make sound at the same time.
 
 ## p4
 - **Duplex is a word from telephone engineering for how a line carries two directions.** A walkie-talkie is **half-duplex**, because it carries one direction at a time and each person waits for "over."
   - A telephone is **full-duplex**, because both directions are open all the time.
-  - The walkie-talkie has one solid arrow and one dashed arrow marked "later," and the telephone has two solid arrows.
+  - On a walkie-talkie the reply travels later, only after the first direction has stopped. On a telephone neither direction has to stop.
 - **A duplex conversation system is never not listening and never not producing something.** Silence counts as something it produces, so a quiet system is still producing.
 
 ## p5
@@ -60,8 +60,8 @@
 
 ## p12
 - **Moshi listens and speaks at once by keeping two streams on one clock.** One stream is what Moshi hears and the other is what Moshi says, and the clock ticks every 80 milliseconds. A **tick** is one step of the clock.
-  - Both streams have a cell at every tick, so both run all the time and nobody is handed the turn.
-  - In the diagram, dark cells are speech and pale cells are quiet, and neither row ever stops.
+  - Both streams advance together at every tick, so both run all the time and nobody is handed the turn.
+  - At every tick each stream holds tokens, whether that voice is speaking or quiet.
 - **Silence is not a gap in the sequence, because silence is tokens too.** So Moshi is never not listening and never not producing something, which is what duplex is.
 
 ## p13

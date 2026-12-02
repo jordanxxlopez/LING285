@@ -799,7 +799,7 @@
        ]
       },
       {
-       "text": "**Every tick fills a cell in both rows.** Dark cells are speech, and pale cells are quiet.",
+       "text": "**Every tick adds tokens to both streams.** A stream holds tokens when its voice is speaking and when its voice is quiet.",
        "children": [
         "Both streams run all the time, and nobody is handed the turn."
        ]

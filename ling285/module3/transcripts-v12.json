@@ -579,13 +579,13 @@
      "kind": "concept",
      "teaching": [
       {
-       "text": "**Two people in a conversation do not take tidy turns.** Ana and Ben are talking, and each of them has a row over time. A bar in a row marks a stretch when that person is speaking. Ana speaks three times and Ben speaks twice.",
+       "text": "**Two people in a conversation do not take tidy turns.** Ana and Ben are talking, and each of them speaks in stretches over time. Ana speaks three times and Ben speaks twice, and their speech overlaps.",
        "children": [
-        "**Ben makes a sound while Ana is still talking.** A small boxed bar sits in Ben’s row inside Ana’s first turn. It is “mm-hm,” which is listening out loud. Ben is not taking the turn, so both people are making sound at the same moment."
+        "**Ben makes a sound while Ana is still talking.** During Ana’s first turn, Ben says “mm-hm,” which is listening out loud. Ben is not taking the turn, so both people are making sound at the same moment."
        ]
       },
       {
-       "text": "**Ben starts before Ana has finished.** A shaded band marks the moment when the end of Ana’s first turn and the start of Ben’s first turn overlap. For that moment both are speaking, so one turn does not end cleanly before the next one begins.",
+       "text": "**Ben starts before Ana has finished.** The end of Ana’s first turn and the start of Ben’s first turn overlap. For that moment both are speaking, so one turn does not end cleanly before the next one begins.",
        "children": [
         "**The gap between turns is very short.** Between turns, the gap is only about 0.2 seconds on average, and often there is no gap at all. People answer each other in a fraction of a second.",
         "Ana has three turns and Ben has two, and Ben’s short “mm-hm” falls inside Ana’s first turn."
@@ -828,7 +828,7 @@
        ]
       },
       {
-       "text": "**Both streams run all the time, and nobody is handed the turn.** Across 12 ticks, each row has a cell at every tick. A dark cell is speech and a pale cell is quiet. At some ticks both rows are dark, so Moshi is hearing speech and speaking at the same tick.",
+       "text": "**Both streams run all the time, and nobody is handed the turn.** At every tick each stream holds tokens, whether that voice is speaking or quiet. At some ticks both voices are speaking, so Moshi is hearing speech and speaking at the same tick.",
        "children": [
         "**Silence is tokens too.** When someone is quiet, the row does not stop. Quiet has its own tokens, so silence is not a gap in the sequence. The sequence keeps going at every tick, whether a voice is speaking or not.",
         "The clock has 12 ticks in the example, and both rows have a cell at every one of the 12 ticks."
@@ -855,7 +855,7 @@
        ]
       },
       {
-       "text": "**When the user finishes a question, Moshi answers almost at once.** The question is complete, so an answer follows. Moshi does not need a long silence to know that it can speak.",
+       "text": "**When the user finishes a question, Moshi answers almost at once.** The user’s question is complete, so an answer follows. Moshi does not need a long silence to know that it can speak.",
        "children": [
         "**When the user cuts in, Moshi stops talking.** The user starts to speak while Moshi is still speaking. Moshi falls silent because that is what people do when someone speaks over them.",
         "In the three cases, Moshi stays quiet and waits, answers almost at once, and stops talking."

@@ -656,20 +656,20 @@
       {
        "text": "**A conversation is two streams of sound running side by side.** A **stream** is one unbroken row of sound that runs through time. Ana's voice is one stream, and Ben's voice is the other stream.",
        "children": [
-        "The diagram has one row for Ana and one row for Ben, and time runs from left to right. A bar in a row marks a stretch of time when that person is speaking.",
+        "Both streams run through the same stretch of time, so at any moment each person is either speaking or quiet.",
         "Ana has three turns, and Ben has two turns."
        ]
       },
       {
-       "text": "**People listen out loud while the other person talks.** A small boxed bar sits in Ben's row while Ana is still in her first turn. That bar is Ben saying \"mm-hm.\"",
+       "text": "**People listen out loud while the other person talks.** While Ana is still in her first turn, Ben says \"mm-hm.\"",
        "children": [
         "Saying \"mm-hm\" is listening out loud. Ben does not take the turn, so for that moment both people are making sound."
        ]
       },
       {
-       "text": "**People start before the other person has finished.** A shaded band marks the place where Ben begins his turn before Ana has ended hers.",
+       "text": "**People start before the other person has finished.** Ben begins his turn before Ana has ended hers.",
        "children": [
-        "Inside the band, both rows have a bar, so both people are speaking at the same time."
+        "For that moment Ana has not stopped and Ben has already started, so both people are speaking at the same time."
        ]
       },
       {
@@ -680,7 +680,7 @@
        "text": "**So a conversation is not a tidy alternation (a neat taking of turns).** In a neat taking of turns, one person would finish, and only then would the other person begin.",
        "children": [
         "Real talk has \"mm-hm,\" early starts and almost no gaps. So it is two streams side by side.",
-        "Two things in the diagram cannot happen in a tidy alternation. One is Ben saying \"mm-hm\" inside Ana's turn, and the other is Ben starting before Ana has finished."
+        "Two things in this conversation cannot happen in a tidy alternation. One is Ben saying \"mm-hm\" inside Ana's turn, and the other is Ben starting before Ana has finished."
        ]
       }
      ]
@@ -698,13 +698,13 @@
       {
        "text": "**In half-duplex, the line carries one direction at a time.** A walkie-talkie is a **half-duplex** line. One person talks, and the other person waits for the word \"over\" before answering.",
        "children": [
-        "The diagram has one solid arrow and one dashed arrow. The dashed arrow carries the word \"later,\" because the reply can travel only after the first direction has stopped."
+        "The reply travels later, only after the first direction has stopped."
        ]
       },
       {
        "text": "**In full-duplex, both directions are open all the time.** A telephone is a **full-duplex** line. Both people can talk and hear at the same moment, so nobody waits for \"over.\"",
        "children": [
-        "The diagram has two solid arrows, one for each direction, because both directions work at once."
+        "Neither direction has to stop for the other, because both directions work at once."
        ]
       },
       {
@@ -730,7 +730,7 @@
       {
        "text": "**Before 2024, a voice assistant was a relay of four systems.** A **relay** is a chain in which each system does its job and then passes its result on to the next system, the way runners pass a baton.",
        "children": [
-        "The diagram has four boxes in a row, and the result moves from left to right through them. The third box, the text LLM, is the only dark box."
+        "The four systems work one after another, and each result is handed to the next system."
        ]
       },
       {
@@ -804,7 +804,7 @@
        "text": "**Moshi is one model, with sound going in and sound coming out.** Moshi uses a single model in place of the four systems of the relay. What it hears goes in as sound, and what it says comes out as sound.",
        "children": [
         "Both happen all the time, so Moshi hears and speaks without waiting for a turn.",
-        "In the diagram, Moshi is one box. Sound marked \"what it hears\" goes into the box, and sound marked \"what it says\" comes out of it."
+        "What Moshi hears and what Moshi says are both sound, so no step turns the user's speech into text."
        ]
       },
       {
@@ -903,7 +903,7 @@
        "children": [
         "The **encoder** is the neural network that listens. It takes sound in and gives tokens out.",
         "The **decoder** is the neural network that speaks. It takes tokens in and gives sound out.",
-        "The diagram runs from left to right. Sound goes in, then comes the encoder, then four token squares, then the decoder, and then sound comes out."
+        "Sound goes into the encoder, tokens pass from the encoder to the decoder, and sound comes out of the decoder."
        ]
       },
       {
@@ -968,14 +968,14 @@
       {
        "text": "**The clock ticks every 80 milliseconds.** A **tick** is one step of the clock.",
        "children": [
-        "The two rows move forward together, one column per tick. So at every tick there is one cell for what Moshi hears and one cell for what Moshi says."
+        "The two streams move forward together, one step per tick. So every tick holds one piece of what Moshi hears and one piece of what Moshi says."
        ]
       },
       {
-       "text": "**Both streams run all the time, so nobody is handed the turn.** In the diagram, dark cells are speech and pale cells are quiet. Both rows have a cell at every one of the 12 ticks.",
+       "text": "**Both streams run all the time, so nobody is handed the turn.** At every tick each stream holds tokens, whether that voice is speaking or quiet.",
        "children": [
         "When someone is quiet, the row does not stop, because quiet has its own tokens.",
-        "In the row for what Moshi hears, a stretch of dark cells is followed by pale cells and then by dark cells again. In the row for what Moshi says, some dark cells sit under dark cells of the other row, so at those ticks both voices are speaking."
+        "At some ticks one voice is speaking and the other is quiet, and at some ticks both voices are speaking. The sequence holds all of these cases in the same way."
        ]
       },
       {
@@ -999,7 +999,7 @@
       {
        "text": "**Moshi learns when to speak, and nobody programs it.** In three situations, Moshi does what people do.",
        "children": [
-        "Each situation has its own small panel, with one line for the user and one line for Moshi. A bar on a line marks speech."
+        "In each situation, what Moshi does depends on what the user has just done."
        ]
       },
       {
@@ -1043,9 +1043,7 @@
       },
       {
        "text": "**As sound, the same second of talk is 100 tokens.** So the words are spread thinly over many sound tokens.",
-       "children": [
-        "The diagram has three squares for the text and a block of 100 squares for the sound."
-       ]
+       "children": []
       },
       {
        "text": "**In the sound sequence, the regularity of language is diluted.** To learn that one word follows another, the model must look across hundreds of sound tokens.",
@@ -1080,7 +1078,7 @@
       {
        "text": "**Each word is written at the tick where Moshi begins to say it.** In the example, the row of words holds \"Hello,\" \"how,\" \"are\" and \"you,\" with dots at the other ticks.",
        "children": [
-        "\"Hello\" is written at the second tick, and the dark cells of Moshi's sound also begin at the second tick."
+        "So the word \"Hello\" is written at the same tick where the sound of \"Hello\" begins."
        ]
       },
       {
@@ -1099,7 +1097,7 @@
        "text": "**Only Moshi's own words are written.** The user's speech stays as sound, and no row of text is kept for it.",
        "children": [
         "The makers call it an inner monologue because Moshi is silently writing what it is saying aloud.",
-        "A small marker token also comes just before each new word, and the diagram leaves it out."
+        "A small marker token also comes just before each new word."
        ]
       }
      ]
@@ -1113,7 +1111,7 @@
       {
        "text": "**Moshi is trained by the same SGD, in four steps.** Each step adds to what the step before it taught.",
        "children": [
-        "The diagram draws the four steps as rising stairs, with each step standing higher than the one before it."
+        "The training data changes at each step, and what the model can do grows at each step."
        ]
       },
       {

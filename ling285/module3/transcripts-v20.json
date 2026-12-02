@@ -775,7 +775,7 @@
        ]
       },
       {
-       "text": "**Both streams run all the time, and nobody is handed the turn.** The dark cells are speech and the pale cells are quiet, and both rows have a cell at every tick.",
+       "text": "**Both streams run all the time, and nobody is handed the turn.** Each stream gets tokens at every tick, for speech and for quiet alike.",
        "children": [
         "When someone is quiet, the row does not stop, because quiet has its own tokens."
        ]

@@ -619,20 +619,20 @@
       {
        "text": "**A conversation is two streams of sound.** A **stream** is one unbroken row of sound that runs through time. Ana's voice is one stream. Ben's voice is the other stream.",
        "children": [
-        "The two streams run side by side. The diagram has a row for Ana and a row for Ben.",
-        "A bar marks a time when that person is speaking. A turn is one stretch of speech by one person. Ana has three turns, and Ben has two turns."
+        "The two streams run side by side through the same stretch of time.",
+        "Each person speaks in turns. A turn is one stretch of speech by one person. Ana has three turns, and Ben has two turns."
        ]
       },
       {
-       "text": "**Ben says \"mm-hm\" while Ana is still talking.** A small boxed bar sits in Ben's row inside Ana's first turn.",
+       "text": "**Ben says \"mm-hm\" while Ana is still talking.** He says it inside Ana's first turn.",
        "children": [
         "Saying \"mm-hm\" is listening out loud. Ben is not taking the turn."
        ]
       },
       {
-       "text": "**Ben starts before Ana has finished.** A shaded band marks that place in the diagram.",
+       "text": "**Ben starts before Ana has finished.** Ben begins his turn while Ana is still in hers.",
        "children": [
-        "Inside the band, both people are speaking at the same time."
+        "For that moment, both people are speaking at the same time."
        ]
       },
       {
@@ -661,8 +661,8 @@
       {
        "text": "**Half-duplex and full-duplex differ in how many directions are open at one time.**",
        "children": [
-        "Half-duplex: A **half-duplex** line carries one direction at a time, as on a walkie-talkie. One person talks, and the other person waits for the word \"over\" before answering. The diagram has one solid arrow and one dashed arrow marked \"later,\" because the reply can travel only after the first direction has stopped.",
-        "Full-duplex: A **full-duplex** line keeps both directions open all the time, as on a telephone. Both people can talk and hear at the same moment, so nobody waits for \"over.\" The diagram has two solid arrows, one for each direction."
+        "Half-duplex: A **half-duplex** line carries one direction at a time, as on a walkie-talkie. One person talks, and the other person waits for the word \"over\" before answering. The reply travels later, only after the first direction has stopped.",
+        "Full-duplex: A **full-duplex** line keeps both directions open all the time, as on a telephone. Both people can talk and hear at the same moment, so nobody waits for \"over.\" Neither direction has to stop for the other."
        ]
       },
       {
@@ -689,8 +689,8 @@
       {
        "text": "**Before 2024, a voice assistant was a relay of four systems.** A **relay** is a chain of systems. Each system does its job and hands its result to the next one, the way runners pass a baton.",
        "children": [
-        "The diagram has four boxes in a row.",
-        "The result moves from one box to the next."
+        "The four systems work one after another.",
+        "Each one hands its result to the next system."
        ]
       },
       {
@@ -844,7 +844,7 @@
         "The **encoder** is the network that listens. Sound goes into it, and tokens come out.",
         "The **decoder** is the network that speaks. Tokens go into it, and sound comes out.",
         "Only tokens may pass through the gate in the middle.",
-        "The diagram goes from sound in, to the encoder, to the tokens, to the decoder, to sound out."
+        "Sound goes into the encoder, tokens pass through the gate, and sound comes out of the decoder."
        ]
       },
       {
@@ -912,16 +912,15 @@
       {
        "text": "**The clock ticks every 80 milliseconds.** A **tick** is one step of the clock. One tick lasts 80 milliseconds, the same as one of Mimi's slices.",
        "children": [
-        "Both rows move forward together, one column per tick.",
-        "So every tick has a cell in both rows."
+        "Both streams move forward together, one step per tick.",
+        "So every tick holds a piece of both streams."
        ]
       },
       {
        "text": "**Both streams run all the time.** Nobody is handed the turn.",
        "children": [
-        "In the diagram, dark cells are speech and pale cells are quiet.",
-        "A quiet row does not stop. Quiet has its own tokens.",
-        "Both rows have a cell at every one of the 12 ticks."
+        "At every tick each stream holds tokens, whether that voice is speaking or quiet.",
+        "A quiet row does not stop. Quiet has its own tokens."
        ]
       },
       {
@@ -946,7 +945,7 @@
       {
        "text": "**When to speak is learned, not programmed.** Three situations make this clear.",
        "children": [
-        "Each situation has a line for the user and a line for Moshi."
+        "In each one, what Moshi does depends on what the user has just done."
        ]
       },
       {
@@ -978,8 +977,7 @@
        "children": [
         "As text, one second of talk is about 3 or 4 tokens. The example is \"how are you.\"",
         "As sound, the same second is 100 tokens.",
-        "So the words are spread thinly over many sound tokens.",
-        "The diagram has three squares for the text and a block of 100 squares for the sound."
+        "So the words are spread thinly over many sound tokens."
        ]
       },
       {
@@ -1012,9 +1010,9 @@
       {
        "text": "**The inner monologue is a third row, and it is text.** In the **inner monologue**, Moshi writes its words as it speaks them.",
        "children": [
-        "The top row is Moshi's words.",
-        "The middle row is Moshi's sound.",
-        "The bottom row is the user's sound.",
+        "The first row is Moshi's words.",
+        "The second row is Moshi's sound.",
+        "The third row is the user's sound.",
         "All three rows run over the same 12 ticks."
        ]
       },

@@ -168,7 +168,7 @@ V18={
    ['**The 100 tokens are 12.5 slices times 8 tokens.** A second holds 12.5 slices of 80 milliseconds, and every slice gives 8 tokens.','That is 100 tokens for each second.'],
    ['**An LLM can now begin to learn the regularity of speech.** It reads and writes Mimi’s tokens and never touches raw sound.','Mimi changes the tokens back into sound when Moshi speaks.']],
 12:[['**Two rows of tokens share one clock.** One row is what Moshi hears, and the other is what Moshi says.','Each row is a **stream**, and the clock gives a **tick** (one step) every 80 milliseconds.'],
-   ['**Every tick fills a cell in both rows.** Dark cells are speech, and pale cells are quiet.','Both streams run all the time, and nobody is handed the turn.'],
+   ['**Every tick adds tokens to both streams.** A stream holds tokens when its voice is speaking and when its voice is quiet.','Both streams run all the time, and nobody is handed the turn.'],
    ['**A quiet cell still holds tokens.** Silence is not a gap in the sequence, because silence is tokens too.','Moshi is never not listening and never not producing something, and that is duplex.']],
 13:[['**Moshi waits through a pause in mid-thought.** In real conversations, a short pause in mid-sentence is usually followed by more speech from the same person.','A relay system would jump in at that pause.'],
    ['**Moshi answers a finished question almost at once.** When the user cuts in, Moshi stops talking.','It falls silent because that is what people do when someone speaks over them.'],

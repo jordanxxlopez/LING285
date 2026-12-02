@@ -106,3 +106,57 @@ the writing style guide and its simpler-explanations section, and the picture ru
 
 **Sign-off (Margaret).** Every page is present in source order, every version carries the lecture, the quiz is complete and
 does not repeat Lecture 19, and the older files are unchanged. Signed off with the items above.
+
+---
+
+# Board report · Lecture 21, Moshi, a voice assistant (2026-12-02)
+
+**Goal (Margaret).** Add Lecture 21 to Module III with everything the newest lecture has: every teaching version in both
+workspaces, a 50-question quiz with three wordings, the workspace panels, Study this first, Notes by topic and the review
+guide, without changing anything for Lectures 01 to 20.
+**Rules in force.** The 25-section teaching notes prompt, the LING285 teaching notes rules, the writing style guide and
+its simpler-explanations section, plain everyday wording, the picture rule, source-only content, full parity for a new
+lecture, and the studio rule that existing versions and saved study state are never changed.
+
+## Issues logged and what was done
+
+| Member | Where | Problem | Fix |
+|---|---|---|---|
+| Gideon | Notes 8 to 10.1, Versions 3, 4, 7, 10, 12, 18 and 20 | Lines described how the diagram looks ("the diagram has four boxes", "a shaded band marks", "dark cells are speech"). Figure narration is banned, and Lecture 19 has none | Rewritten to state the content directly. The brief given to the writers had listed what is on each slide, which invited it |
+| Gideon | Base notes, page 13 | "The question is complete" matched the banned opener "The question is" | Reworded to "The user's question is complete" |
+| Gideon | Slide title "The whole picture" | "Picture" as a noun | The page is titled "What the three ideas became". A test rejects the word in every version |
+| Gideon | Slide title "Mimi squeezes sound" | "Squeeze" is on the list of homemade stand-ins | Every version says narrow gate, which is his own image |
+| Gideon | Quiz | "No single part is blamed" used a borrowed idea | Reworded to "The delay does not come from one part" |
+| Vera | Page 14, base notes | "The talk is smooth because the model learns how speech sounds" is not in the slides or notes | Replaced with the reason the slide gives, that the words are spread thinly over the sound tokens |
+| Vera | Quiz, padding | "Saying one word takes several ticks" is read off the drawing, not stated | Replaced with the note's wording, that between words there is nothing new to write |
+| Vera | All versions | Outside facts about Moshi would be easy to add | An automated scan of all 110,000 words found no breakdown of the 17 tokens, no description of what either transformer does, and no outside technical terms |
+| Vera | Page 3 | The slide says about 0.2 seconds and the speaker notes say about 230 milliseconds | Every version says about 0.2 seconds. Version 20 and the 9.1 family add about 230 milliseconds once |
+| Sage | Page 4 | The speaker notes point to a dark box with a working definition that is not on the slide | The definition of a duplex system is built from pages 4 and 12 only, and the difference is recorded on the page |
+| Sage | Part four | It has two names and no explanation | Every version gives its question, both names and the two transformer names, and nothing more |
+| Rook | Whole lecture | No class transcript, so nothing shows what he stressed | Stated in the flags. Every question is marked Predicted except his two Final Review questions |
+| Rook | Final Review 27 and 28 | His sheet gives no answers, and he answers in class on December 3 | The answers are written from the slides and marked as such in the review guide |
+| Flint | The note about part four | It was repeated on seven pages | Kept on pages 8 and 9 only |
+| Flint | v2 versions | There is no Lecture 21 class to add | The v2 versions show the base text on Lecture 21 |
+| Ada | Study order and emphasis | The final asks what a duplex system is and what makes one hard to build | Study this first opens Lecture 21 with duplex, and the four parts are taught as the four difficulties |
+| Cato | Process | The versions were written by four separate writers working from one brief, then checked by one reviewer. The reviewer read the base notes, the quiz, Study this first and sample pages from six other versions in full, and checked the rest by automated scans. Not every line of every version was read by a second person | Flagged to Jordan here. The automated checks are in the builders, `check_v9.py` and `tests/module3.test.cjs` |
+
+## For Jordan (kept out of the notes)
+
+1. **Things in the notes that go one step past the slide.** These follow from the slides, but he did not write them: real conversation is full-duplex (pages 3 and 4 together); the four questions on page 8 are the difficulties of building a duplex system; a tick is the same 80 milliseconds as one of Mimi's slices; "four named networks" on page 17 is a count he does not give; "1,000 divided by 80 is 12.5" spells out his 12.5; similarities in the similarity-and-difference answers (for example that half-duplex and full-duplex both carry speech in two directions).
+2. **17 tokens every 80 milliseconds.** The slide does not break the number down, so the notes do not either. From the other slides it would be 8 sound tokens for Moshi, 8 for the user and 1 text token, which adds to 17. That is my reading, not his.
+3. **The two transformers.** Outside the slides, the Temporal Transformer is the large model that works across time and the Depth Transformer is a small one that produces the tokens within one time step, which is part of how Moshi answers quickly. None of this is on the slides, so it is not in the notes.
+4. **The last slide links to Sesame, a different voice demo, not to Moshi.** It is kept as an empty page.
+5. **Date.** The deck gives no date. The Version 8 header says Tuesday, December 1, taken from the syllabus line for Voice Assistants.
+6. **Lecture 19 question scores.** Rebuilding with a third lecture recalculated the study-ranking score of 47 Lecture 19 questions by a tiny amount. Their wording, ids and saved answers are unchanged.
+
+## Unresolved
+
+- No class transcript for Lecture 21. When there is one, a v2 of each version can be added.
+- Version 7 · Your PDF notes is empty for Lecture 21 until Jordan's own PDF notes exist.
+- The notes PDFs and the outputs folder are not updated for Lectures 19, 20 and 21.
+- The rest of the Final Review sheet (questions 1 to 26 and 29 to 33) is not in a review guide yet.
+- Practice Version 2 questions for Lecture 21 are written (`authoring/practice-v2-lecture21.json`) but, as for Lecture 19, the Version 2 practice screens are built for Module II only.
+
+**Sign-off (Margaret).** Every page is present in source order, every version teaches pages 2 to 17 in its own wording,
+the quiz and study pages are complete, and the older lectures are unchanged. Signed off with the items above.
+

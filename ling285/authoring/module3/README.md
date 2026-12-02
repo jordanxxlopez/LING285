@@ -23,6 +23,17 @@ images, and their rendered pages are byte for byte the same. Lecture 20 is still
 - **Study this first, Notes by topic and the review guide.** Each block that names a Lecture 19 page also names the same Lecture 20 page, and the slide is shown once.
 - **How it is built.** `authoring/module3/add_lecture20.py` checks that only the title slide differs and then writes Lecture 20 into the layer. `build_layer.py` runs it after the Lecture 19 steps.
 
+## Lecture 21 (Moshi, a voice assistant)
+
+`Ling285_F26_L21.pptx` has 18 pages and every page is new. Pages 2 to 17 are taught. Page 1 (title) and page 18 (a web link only) stay empty. The deck has no audio or video. There is no class transcript, so the text is written from the slides and their speaker notes only.
+
+- **Built by the standard builders, like Lecture 19.** `build_layer.py` runs Lectures 19 and 21 together (`LECTURES=[19,21]`) and `extract_overlay.py` moves both into the layer. Lecture 20 is still added afterwards by `add_lecture20.py`.
+- **Where the text is written.** `lecture21_notes.py` (Versions 1 to 4, 7, 10 and 12), `lecture21_editions.py` with `lecture21_editions_a.py` and `lecture21_editions_b.py` (Versions 14, 16, 18, 20, 21 and 22), `lecture21_modern.py` (the modern versions, concepts, Q&A, cards, contrasts, hard topics, connections, figures and core pages), `notes-v9.1/21-new.md`, `notes-v9/21-new.md` and `notes-v10/21-new.md` with `lecture21_notes_derive.py` (Versions 8 to 10.1), `lecture21_practice.py` (the 50-question quiz) and `module3/lecture21_topics.py` (Study this first, Notes by topic and the review guide).
+- **Click states.** `render_lecture21_stages.py` exports the 90 click states of pages 2 to 17 from the original shapes and timing.
+- **His two Final Review questions on this lecture** (27, what a duplex conversation system is, and 28, the difficulties of building one) are in the review guide and the quiz in his wording, marked as his. The answers are written from the slides.
+- **v2 versions.** The v2 versions belong to the Lecture 19 class of November 17. On Lecture 21 they show the base version's text. When a Lecture 21 class transcript exists, a v2 can be added the same way (`lecture19_transcript.py` and `lecture19_v2.py` are the model).
+- **What the slides leave unexplained, and the notes leave unexplained too.** Part four is called "Two LLMs" on page 8 and "Two transformers" on the strip of pages 9 to 15, and page 17 names the Temporal Transformer and the Depth Transformer. No slide says what they do. Page 17 gives "17 tokens every 80 ms" with no breakdown. The page 4 speaker notes mention a dark box with a definition that is not on the slide, so the definition of duplex is built from pages 4 and 12.
+
 ## The v2 versions (Lecture 19 with the class of November 17)
 
 The first Lecture 19 text was written before a class transcript existed. Every version keeps that text. Each version also
@@ -85,7 +96,7 @@ node --test ling285/tests/module3.test.cjs ling285/tests/modern-content.test.cjs
 parts into `module3/`, and restores every locked file. It stops if an earlier lecture would change. It needs LibreOffice
 and Tesseract. Add `--stages` to re-render the click states.
 
-To add a lecture with new slides (Lecture 21 onward): add its deck to the upload manifest step in `build_layer.py`, write its `lectureNN_notes.py`,
+To add another lecture with new slides, follow Lecture 21: add its number to `LECTURES` in `build_layer.py`, to `KEYS` in `extra_editions.py` and `extract_overlay.py`, to the two lecture lists in `build_studio.py`, to `REVIEW` in `build_weekly_teaching.py` and to `MODULE3_LECTURES` and `EMPTY_OK` in `check_v9.py`. Then add its deck to the upload manifest step in `build_layer.py`, write its `lectureNN_notes.py`,
 editions, notes and practice the same way, add its topics to `make_module3.py`, and rebuild.
 
 ## Known limits
