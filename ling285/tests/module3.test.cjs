@@ -76,7 +76,11 @@ test('the modern workspace gets Module III study pages and loads the layer befor
  assert.equal(m.moduleId,'module3');const v=Object.values(m.versions)[0];
  assert.equal(v.topics.length,20);assert(v.topics.slice(0,7).every(t=>t.tier==='Kept for the final'));assert(v.topics.slice(7,13).every(t=>t.tier==='New on November 17'));assert(v.topics.slice(13).every(t=>t.tier==='New in Lecture 21'));assert(v.topics.every(t=>t.blocks.length&&t.questions.length));
  assert(v.topics.every(t=>t.blocks.every(b=>/Lecture (?:1[789]|21) · p\d+/.test(b.ref)&&b.media&&fs.existsSync(path.join(root,b.media.image||b.media.poster)))));
- assert.equal(m.review.sets.reduce((n,s)=>n+s.items.length,0),95);assert.equal(m.review.sets.find(x=>x.id==='final').items.map(i=>i.number).join(),'27,28');
+ assert.equal(m.review.sets.reduce((n,s)=>n+s.items.length,0),126);
+ // His Final Review sheet: all 33 questions in his order, first in the guide, each with an answer, and his figures where he gives one.
+ const fr=m.review.sets[0];assert.equal(fr.id,'final');assert.equal(fr.items.map(i=>i.number).join(),Array.from({length:33},(_,i)=>i+1).join());
+ for(const it of fr.items){assert(it.question.length>15&&it.answer.length>60,'Final Review '+it.number);if(it.img)assert(fs.existsSync(path.join(root,it.img)),it.img);}
+ assert.equal(fr.items.filter(i=>i.img).map(i=>i.number).join(),'4,7,8,9,10,11,14,15,16,25,30,31');assert(fs.existsSync(path.join(root,'sources/final-review.pdf')));
  for(const [file,app] of [['index.html','app.js'],['modern/index.html','modern/app.js']]){
   const html=text(file);assert(html.indexOf('module3/overlay.js')>0&&html.indexOf('module3/overlay.js')<html.indexOf(`src="${app}`),file);
  }

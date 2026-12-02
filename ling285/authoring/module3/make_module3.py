@@ -18,6 +18,7 @@ import json,sys
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 sys.path.insert(0,str(HERE))
 from lecture21_topics import TOPICS21   # Lecture 21 (Moshi), written from its slides and speaker notes
+from final_review import FINAL         # his Final Review sheet, all 33 questions (27 and 28 are answered in the Lecture 21 topics)
 
 NEW='New on November 17';OLD='Kept for the final'
 P='Predicted'
@@ -330,14 +331,15 @@ if __name__=='__main__':
                 bucket,prefix=(new_items,'new') if topics is TOPICS else (old_items,'kept') if x['source']=='Predicted' else (his_items,'his')
                 bucket.append(dict(number=len(bucket)+1,question=x['q'],answer=x['a'],**({'img':x['img'],'alt':x.get('alt','')} if x.get('img') else {})));ids.append(f'{prefix}-{len(bucket)}')
             t['questions']=ids
+    final_items=sorted(final_items+[dict(x) for x in FINAL],key=lambda x:x['number']);assert [x['number'] for x in final_items]==list(range(1,34))
     exam={'review':{'title':'Final exam review guide · Module III',
       'lead':'Every question on Lectures 17 to 21 with its answer, written in plain steps, the answer first and then the reason.',
-      'note':'Questions 27 and 28 of his Final Review sheet are on Lecture 21 and are in this guide, with answers written from the slides and from what he said in class. The rest of that sheet is on other material and is not in this guide yet. The questions on the new Lecture 19 slides, which Lecture 20 repeats, are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.',
+      'note':'All 33 questions of his Final Review sheet are in this guide, with answers written from the course material. He gives his own answers in class on December 3, so check these against his. The questions on the new Lecture 19 slides, which Lecture 20 repeats, are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.',
       'sets':[
+       {'id':'final','title':f'His Final Review sheet · all {len(final_items)} questions','about':'Every question on his Final Review sheet, in his wording and in his order, with his figures. The sheet covers the whole course, so questions 1 to 14 and 20 to 26 and 29 to 33 are on material from Modules I and II. He gives his own answers in class on December 3. The answers here are written from the course material, and they agree with the answers already in the studio where he repeats a question from Exam 1 or the Exam 2 review. On December 1 he said the exam questions will not be exactly these questions.','prefix':'Final Review','items':final_items},
        {'id':'his','title':f'Lectures 17 and 18 · {len(his_items)} of his questions','about':'His Lab 9 questions and the heads question he said is on the exam. On November 10 he said the LLM part is kept for the final.','prefix':'His question','items':his_items},
        {'id':'kept','title':f'Lectures 17 and 18 · {len(old_items)} predicted questions','about':'Predicted questions from the Module II study page for Lectures 17 and 18.','prefix':'Predicted (Lectures 17–18)','items':old_items},
        {'id':'new','title':f'Lectures 19 and 20 · new slides · {len(new_items)} predicted questions','about':'Written from pages 9 to 19 of Lectures 19 and 20 in the way he asks questions. These are predictions, not confirmed exam questions.','prefix':'Predicted (Lectures 19–20)','items':new_items},
-       {'id':'final','title':f'Lecture 21 · {len(final_items)} of his Final Review questions','about':'Questions 27 and 28 of his Final Review sheet, in his wording. He gives his own answers in class on December 3. The answers here are written from the Lecture 21 slides and from what he said in class on December 1.','prefix':'Final Review','items':final_items},
        {'id':'moshi','title':f'Lecture 21 · {len(moshi_items)} predicted questions','about':'Written from the Lecture 21 slides in the way he asks questions. These are predictions, not confirmed exam questions.','prefix':'Predicted (Lecture 21)','items':moshi_items}]}}
     dump=lambda name,value:(HERE/name).write_text(json.dumps(value,ensure_ascii=False,indent=1)+'\n')
     dump('topics_1.json',carried);dump('topics_2.json',TOPICS);dump('topics_3.json',TOPICS21);dump('class_nov17.json',class_additions());dump('exam.json',exam);dump('meta.json',META)

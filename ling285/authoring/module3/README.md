@@ -34,6 +34,14 @@ images, and their rendered pages are byte for byte the same. Lecture 20 is still
 - **v2 versions.** The v2 versions belong to the Lecture 19 class of November 17. On Lecture 21 they show the base version's text. When a Lecture 21 class transcript exists, a v2 can be added the same way (`lecture19_transcript.py` and `lecture19_v2.py` are the model).
 - **What the slides leave unexplained, and the notes leave unexplained too.** Part four is called "Two LLMs" on page 8 and "Two transformers" on the strip of pages 9 to 15, and page 17 names the Temporal Transformer and the Depth Transformer. No slide says what they do. Page 17 gives "17 tokens every 80 ms" with no breakdown. The page 4 speaker notes mention a dark box with a definition that is not on the slide, so the definition of duplex is built from pages 4 and 12.
 
+## His Final Review sheet (all 33 questions)
+
+`sources/final-review.pdf` is the review sheet he handed out on December 2, 2026 ("answers in class on 12/3/2026"). All 33 questions are the first set in the Module III review guide, in his wording and order, with his five figures (`assets/final-review/`).
+
+- **Where the answers are written.** `module3/final_review.py` holds 31 of them. Questions 27 and 28 are in `module3/lecture21_topics.py`, because they belong to Lecture 21 topics. `make_module3.py` joins them into one set.
+- **Cumulative.** Most questions are on Module I and Module II material. Where he repeats a question from the Exam 1 key or the Exam 2 review, the answer agrees with the one already in the studio.
+- **Not his answers.** He answers in class on December 3. When Jordan has his answers, compare them and update `final_review.py`, starting with questions 4 and 8.
+
 ## The classes of November 19 and December 1 (v2 versions of Lectures 20 and 21)
 
 Jordan supplied the class transcripts for Lecture 20 (Thursday, November 19, on Zoom) and Lecture 21 (Tuesday, December 1, on Zoom) on December 2, 2026. They are handled the same way as the November 17 class for Lecture 19.

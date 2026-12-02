@@ -231,3 +231,37 @@ he said that is wrong or cannot be checked.
 **Sign-off (Margaret).** The class material is on the slides it belongs to, existing text is unchanged, and the items above
 are flagged. Signed off.
 
+---
+
+# Board report · His Final Review sheet (2026-12-02)
+
+**Goal (Margaret).** Put all 33 questions of his Final Review sheet into the review guide, in his wording, with his
+figures and with answers, before he gives his own answers on December 3.
+**Rules in force.** Answers in the approved shape (the direct answer first, then "This is because", one step at a time),
+agreement with answers already in the studio for repeated questions, and no answer stated with more confidence than
+the material supports.
+
+| Member | Where | Problem | Fix |
+|---|---|---|---|
+| Vera | Question 4 | The vowel has to be read from a small MRI image, and I could not match it to an image in the studio | The answer gives the way to decide (tongue height and frontness), reads the image as a back vowel, and says to check it against his answer |
+| Vera | Question 8 | The course teaches that stiffness matters where the string is stretched and does nothing at the top of a bump. Point B is the only marked point that is never at the top of a bump, so the answer is yes, point B. He may answer it differently | The answer gives the reasoning and says to check it |
+| Vera | Question 20 | It looks like the Exam 1 question, but the lists are different. On Exam 1 the valid list was (b). Here it is (a) | Answered from the lists on this sheet, with the sum of each list |
+| Vera | Questions 30 and 31 | The sheet's caption says points A, B, C and D are marked, but the figure marks X, one third, two thirds and the lips | The answers use the figure as it is |
+| Sage | Question 13 | The table has two different numberings, the printed step numbers and the order to write | The answer gives both: the order of the listed steps, and the numbers to write going down the table |
+| Sage | Question 26 | "Squeeze" is his word. The course term is constriction | The answer says constriction (a narrowing) and gives the rule that it adds both mass and stiffness |
+| Gideon | All answers | Writing rules | The study template's own checker passed every answer (no labels, arrows, equals signs, semicolons, or mentions of the lecture or professor) |
+| Rook | Questions 15 and 16 | On November 17 he said agentic systems are not covered in this course, and they are on his review | Answered in full. This is flagged because it changes what to study |
+| Flint | Placement | The sheet is cumulative, and the guide it sits in is the Module III guide | It is the final exam guide, so it is the first set there. The about line says which questions are on Modules I and II |
+| Ada | Timing | His answers arrive tomorrow | The answers are marked as written from the course material, and the README says which to compare first |
+| Cato | Process | One writer played every role | Flagged. I read each answer against the matching answer already in the studio where there was one |
+
+## For Jordan (kept out of the guide)
+
+1. **Check questions 4 and 8 against his answers first.** Those are the two I am least sure of.
+2. **Agentic systems are on the review** (questions 15 and 16), although he said on November 17 that they are not covered. Study them.
+3. **Question 21 is split on the sheet.** Its first words are printed at the end of question 20's line, on the page before.
+4. **New kinds of question on this sheet** that were not on the earlier reviews: putting scrambled steps in order (13), drawing a spectrogram of frequencies that change over time (11), and saying what goes in and out of a neuron, a network and an LLM as scalars and vectors (29).
+
+**Sign-off (Margaret).** All 33 questions are in the guide in his order with his figures. Signed off with questions 4 and 8
+marked for checking.
+

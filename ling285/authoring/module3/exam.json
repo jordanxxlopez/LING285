@@ -2,8 +2,205 @@
  "review": {
   "title": "Final exam review guide · Module III",
   "lead": "Every question on Lectures 17 to 21 with its answer, written in plain steps, the answer first and then the reason.",
-  "note": "Questions 27 and 28 of his Final Review sheet are on Lecture 21 and are in this guide, with answers written from the slides and from what he said in class. The rest of that sheet is on other material and is not in this guide yet. The questions on the new Lecture 19 slides, which Lecture 20 repeats, are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.",
+  "note": "All 33 questions of his Final Review sheet are in this guide, with answers written from the course material. He gives his own answers in class on December 3, so check these against his. The questions on the new Lecture 19 slides, which Lecture 20 repeats, are predictions written from the slides. The questions on Lectures 17 and 18 are the ones from the Module II study page, including his Lab 9 questions.",
   "sets": [
+   {
+    "id": "final",
+    "title": "His Final Review sheet · all 33 questions",
+    "about": "Every question on his Final Review sheet, in his wording and in his order, with his figures. The sheet covers the whole course, so questions 1 to 14 and 20 to 26 and 29 to 33 are on material from Modules I and II. He gives his own answers in class on December 3. The answers here are written from the course material, and they agree with the answers already in the studio where he repeats a question from Exam 1 or the Exam 2 review. On December 1 he said the exam questions will not be exactly these questions.",
+    "prefix": "Final Review",
+    "items": [
+     {
+      "number": 1,
+      "question": "Name a word that begins with an alveolar nasal.",
+      "answer": "A word that begins with an alveolar nasal is \"no.\" This is because the alveolar nasal is the sound n. It is alveolar because the tongue tip closes at the alveolar ridge, which is just behind the upper teeth. It is nasal because the velum is lowered, so the air goes out through the nose. Other words are \"neck\" and \"night.\""
+     },
+     {
+      "number": 2,
+      "question": "Name a word that begins with a voiced velar stop.",
+      "answer": "A word that begins with a voiced velar stop is \"go.\" This is because the voiced velar stop is the sound g. It is velar because the back of the tongue is raised to the velum. It is a stop because the air is blocked completely and then released. It is voiced because the vocal folds vibrate. Its voiceless partner is k."
+     },
+     {
+      "number": 3,
+      "question": "Name a word that begins with a postalveolar voiceless fricative.",
+      "answer": "A word that begins with a postalveolar voiceless fricative is \"ship.\" This is because the postalveolar voiceless fricative is the sound sh. It is postalveolar because the tongue is just behind the alveolar ridge. It is a fricative because the air is forced through a narrow gap, which makes noise. It is voiceless because the vocal folds do not vibrate. Other words are \"shoe\" and \"she.\""
+     },
+     {
+      "number": 4,
+      "question": "Name a word with one vowel whose vowel is the one in the image.",
+      "answer": "To answer this, look at where the tongue is. Vowels are distinguished by tongue height and by tongue frontness. If the tongue is high and at the front, the vowel is the one in \"mean.\" If the tongue is high and at the back, with rounded lips, the vowel is the one in \"moon.\" If the tongue is low, the vowel is the one in \"Dan\" or \"Don.\"\n\nIn this image the tongue is bunched toward the back of the mouth, and there is a large open space in the front of the mouth. So it is a back vowel, and a word such as \"moon\" or \"dune\" fits. The image is small, so check this one against his answer.",
+      "img": "assets/final-review/q04-mri.png",
+      "alt": "A side view of the head from an MRI scan during a vowel. The tongue is bunched toward the back of the mouth, with open space in front of it."
+     },
+     {
+      "number": 5,
+      "question": "What is a vibration mode?",
+      "answer": "A vibration mode is one way that a system can vibrate, in which every part moves at the same frequency. Each mode has its own pattern of motion and its own frequency. A system with several masses has several modes. A system with N masses has N modes. In one mode the masses move together, and in another mode they move against each other."
+     },
+     {
+      "number": 6,
+      "question": "Why do vibration modes have different frequencies, and which modes have higher frequencies?",
+      "answer": "Vibration modes have different frequencies because the masses move differently in each mode, so the springs are stretched by different amounts.\n\nThe modes in which the masses move against each other have the higher frequencies. This is because, when neighboring masses move in opposite directions, the springs between them are stretched and compressed more. So more stiffness is working, and more stiffness makes the system vibrate faster. In the lowest mode the masses all move together, so the springs between them are hardly stretched, and the frequency is lowest."
+     },
+     {
+      "number": 7,
+      "question": "The coming questions refer to the figure. At which point in the figure would raising mass lower all mode frequencies?",
+      "answer": "Raising the mass at point A would lower all three mode frequencies. This is because point A moves in all three modes. A heavier piece is harder to move, so a mode vibrates more slowly when the added mass is at a place that moves.\n\nPoint B does not move in Mode 3, and point C does not move in Mode 2. Added mass at a point that does not move has no effect on that mode. So only point A lowers all three.",
+      "img": "assets/final-review/q07-string-modes.png",
+      "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle."
+     },
+     {
+      "number": 8,
+      "question": "Is there a point at which raising stiffness raises all mode frequencies?",
+      "answer": "Yes, point B. This is because added stiffness matters where the string is being stretched, and it does nothing at the top of a bump, where the string moves the most and is hardly stretched.\n\nPoint A is at the top of a bump in Mode 3, and point C is at the top of a bump in Mode 1 and in Mode 3. So stiffness added there would not raise those modes. Point B is never at the top of a bump. In Mode 3 it is a point that does not move, which is where the string is stretched the most. So stiffness added at point B raises all three frequencies. He gives his own answer on December 3, so check this one.",
+      "img": "assets/final-review/q07-string-modes.png",
+      "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle."
+     },
+     {
+      "number": 9,
+      "question": "If I raise the mass at point B, what will happen to all 3 mode frequencies?",
+      "answer": "The frequencies of Mode 1 and Mode 2 go down, and the frequency of Mode 3 stays the same. This is because point B moves in Mode 1 and in Mode 2. A heavier piece is harder to move, so those two modes vibrate more slowly. In Mode 3, point B does not move. A mass that does not move has no effect on the frequency, so Mode 3 stays the same.",
+      "img": "assets/final-review/q07-string-modes.png",
+      "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle."
+     },
+     {
+      "number": 10,
+      "question": "Draw the harmonics of this string as a spectrum.",
+      "answer": "The spectrum has three evenly spaced spikes, one for each mode. Frequency goes along the horizontal axis, and amplitude (strength) goes up the vertical axis. The spikes are at 1, 2 and 3 times the frequency of Mode 1. This is because a string fixed at both ends has its modes at whole-number multiples of Mode 1. Mode 2 fits two half-waves into the string, so it vibrates twice as fast, and Mode 3 fits three, so it vibrates three times as fast.",
+      "img": "assets/final-review/q07-string-modes.png",
+      "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle."
+     },
+     {
+      "number": 11,
+      "question": "Imagine I raise the mass at point C. Draw a spectrogram of the evolving 3 frequencies.",
+      "answer": "The spectrogram has three lines. Time runs along the horizontal axis, and frequency runs up the vertical axis. The lowest line is Mode 1, the middle line is Mode 2, and the highest line is Mode 3.\n\nAs the mass at point C is raised, the line for Mode 1 goes down and the line for Mode 3 goes down. The line for Mode 2 stays flat. This is because point C moves in Mode 1 and in Mode 3, so the added mass makes those modes vibrate more slowly. Point C does not move in Mode 2, so the added mass has no effect on Mode 2.",
+      "img": "assets/final-review/q07-string-modes.png",
+      "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle."
+     },
+     {
+      "number": 12,
+      "question": "Describe the SGD algorithm in words.",
+      "answer": "SGD (stochastic gradient descent) estimates a quantity from data, such as the average of a list of numbers. We start with a random estimate. Then we pick a random data point and calculate the loss, which is the difference between the estimate and that data point. We subtract a small fraction of the loss from the estimate. That fraction is the learning rate. This gives a new estimate that is a little better. We repeat this with new random data points, over and over, and the estimate gets closer and closer to the real answer."
+     },
+     {
+      "number": 13,
+      "question": "The steps involved in SGD have been scrambled up. Write the steps into the proper order using numbers 1 to 7. The steps as listed are (1) calculate the loss from the first estimate and the first data point, (2) pick a new random number from the dataset, (3) pick an estimate of the average, (4) repeat, (5) subtract a percentage of the loss from the estimate to get a new estimate, (6) calculate the loss from the new estimate and the new data point, (7) pick a random number from the dataset.",
+      "answer": "The proper order of the listed steps is 3, 7, 1, 5, 2, 6, 4.\n\nFirst, pick an estimate of the average. Second, pick a random number from the dataset. Third, calculate the loss, which is the estimate minus that number. Fourth, subtract a percentage of the loss from the estimate to get a new estimate. That percentage is the learning rate. Fifth, pick a new random number from the dataset. Sixth, calculate the loss again, using the new estimate and the new number. Seventh, repeat.\n\nSo the numbers to write in the right-hand column, going down the table, are 3, 5, 1, 7, 4, 6, 2."
+     },
+     {
+      "number": 14,
+      "question": "Rewrite the code for this NN, where you add 2 more layers to the end of this NN. The first has 7 neurons, and the second has 10.",
+      "answer": "The new code is nn.Sequential with five lines, which are nn.Linear(3, 4), nn.Linear(4, 2), nn.Linear(2, 3), nn.Linear(3, 7) and nn.Linear(7, 10).\n\nThe first three lines stay the same. The first new line is nn.Linear(3, 7), because the old last layer gives out 3 numbers and the new layer has 7 neurons. The second new line is nn.Linear(7, 10), because that layer takes in the 7 numbers and has 10 neurons. This works because every layer takes in exactly as many numbers as the layer before it gives out.",
+      "img": "assets/final-review/q14-code.png",
+      "alt": "Code for a network. It reads net, nn.Sequential, with three lines inside, nn.Linear(3,4), nn.Linear(4,2) and nn.Linear(2,3)."
+     },
+     {
+      "number": 15,
+      "question": "What is an agentic system such as the one in the figure composed of?",
+      "answer": "An agentic system is composed of LLMs. It is a graph of LLMs that talk to each other, and each LLM has its own job. In this one, the first LLM writes an outline, the second writes a draft, the third is a critic, the fourth revises the draft, and a final LLM writes the answer.",
+      "img": "assets/final-review/q15-agentic.png",
+      "alt": "An agentic system drawn as a graph of LLMs. From top to bottom the boxes are Outline LLM, Write LLM, Critic LLM, Revise LLM and Final LLM, with a loop between the critic and the revise step."
+     },
+     {
+      "number": 16,
+      "question": "What does the loop do, and what does it prevent that was very common in the earlier LLMs?",
+      "answer": "The loop sends the draft back and forth between the critic LLM and the LLM that revises it. The critic looks for errors and flaws, the draft is revised, and the critic checks it again. This is repeated a few times, so the draft gets better each time.\n\nThe loop prevents hallucination, which was very common in the earlier LLMs. A hallucination is an answer that sounds right but is made up, such as a reference that does not exist. It is prevented because one LLM checks the work of another.",
+      "img": "assets/final-review/q15-agentic.png",
+      "alt": "An agentic system drawn as a graph of LLMs, with a loop between the Critic LLM and the Revise LLM."
+     },
+     {
+      "number": 17,
+      "question": "How are GPT systems for text trained?",
+      "answer": "GPT systems for text are trained by hiding a word and making the model guess it. The model reads the words before the gap and gives a probability to each word that could come next. Then the true word is revealed. The weights are changed a little, with backpropagation and SGD, so that the true word gets a higher probability the next time. The model starts with random weights, and this is repeated a very great number of times, until it predicts the next word as well as a speaker of the language does."
+     },
+     {
+      "number": 18,
+      "question": "How are multimodal systems trained?",
+      "answer": "Multimodal systems are trained with the same guessing game, on a sequence that holds more than one modality. First, speech is cut into frames and an image is cut into patches, and each piece becomes a vector, so everything sits in one sequence with the words.\n\nThen one piece is hidden, and the model predicts it from all the other vectors. The same data can be used in three ways. The hidden piece can be the next word, the next frame of speech, or the next image patch. The error is used to change the weights. So the weights come to hold how words, sounds and images relate to each other, and not only how each one works by itself."
+     },
+     {
+      "number": 19,
+      "question": "What is the point of LLMs, and why did we use a syllable structure example to illustrate the working of LLMs?",
+      "answer": "The point of LLMs is to learn the regularity of sequences. An LLM learns which pieces of a sequence go with which other pieces, and it learns this by predicting the next piece and changing its weights when it is wrong. The same design works for words, speech, images and proteins.\n\nThe syllable structure example was used because it is a sequence that is simple enough to train on. English has only about 26 letters, and which letters can follow which is well known. So a very small LLM can learn it within a few minutes. Training an LLM on language, speech or images takes weeks and a great deal of money, energy and water. The small LLM starts by producing letter strings that do not look like English, and it ends by producing strings that could be English words. So it learned English syllable structure only from guessing the next letter."
+     },
+     {
+      "number": 20,
+      "question": "Which of these 4 could be the probability distribution decision of a neural network? (a) [.7, .1, .1, .1], (b) [0, .5, 0, .6], (c) [0, 0, .5, -.5], (d) [.3, .3, .4, .5].",
+      "answer": "Only (a) could be the decision. This is because the numbers in a probability distribution have to be between 0 and 1, and they have to add up to 1. List (a) has numbers between 0 and 1 that add up to 1. List (b) adds up to 1.1. List (c) has a negative number. List (d) adds up to 1.5."
+     },
+     {
+      "number": 21,
+      "question": "Can you describe how dynamic programming works in terms of the size of problems, and problems containing other problems?",
+      "answer": "Dynamic programming breaks a big problem into smaller problems, and it keeps breaking those down until the problems are small enough to solve easily. The big problem contains the smaller problems. So the smallest problems are solved first. Their answers are then used to solve the larger problems that contain them, and this goes on until the largest problem, which is the original one, is solved. Each answer is worked out once and then reused."
+     },
+     {
+      "number": 22,
+      "question": "Why is Dynamic Programming useful for NN training?",
+      "answer": "Dynamic programming is useful for training a neural network because it makes backpropagation possible. Backpropagation has to work out how much each weight contributed to the error. This is a small problem for the weights in the last layer, because they affect the output directly. It is a big problem for the weights in the earlier layers, because they affect every layer after them.\n\nThe big problem contains the small problem. So backpropagation starts at the end, solves the small problem for the last layer, and reuses that answer to work backward through the earlier layers. Without this, the same calculations would have to be done again for every weight."
+     },
+     {
+      "number": 23,
+      "question": "Imagine a Stochastic Gradient Algorithm (SGD) with a very low learning rate and a springy system (with no mass) with a low stiffness. (a) Describe how the estimate of SGD and the equilibrium position for the spring system evolve with time. (b) How would the evolution in time differ, if the learning rate and stiffness increased? For SGD, ignore accuracy and oscillation for this question.",
+      "answer": "Part (a). Both move toward their goal slowly. With a low learning rate, the SGD estimate takes only a small correction toward the average each time, so it takes many steps to get there. With a low stiffness, the spring pulls only weakly, so it moves back to its equilibrium position slowly.\n\nPart (b). Both would get there faster. A higher learning rate makes bigger corrections toward the average, so the estimate arrives in fewer steps. A stiffer spring pulls harder, so it returns to equilibrium more quickly."
+     },
+     {
+      "number": 24,
+      "question": "Imagine that the decision made by a neural network is [.4, .1, .1, .3, .1], but the true category is the one in the last position. Using Python list notation, how do we express to the neural network in a probability distribution format what the true answer is?",
+      "answer": "The true answer is [0, 0, 0, 0, 1]. This is because the true category gets all of the probability, which is 1, and the other four categories get 0. The 1 goes in the last position because that is where the true category is."
+     },
+     {
+      "number": 25,
+      "question": "If Mode 1’s frequency is 200 Hz, draw the spectrum (not waveform, not spectrogram) for this string (just the first 3 modes), if we have not changed the mass or spring at any point.",
+      "answer": "The spectrum has three evenly spaced spikes at 200, 400 and 600 Hz. Frequency goes along the horizontal axis, and amplitude (strength) goes up the vertical axis. This is because a string fixed at both ends has its modes at whole-number multiples of Mode 1. So Mode 2 is 2 times 200 Hz, which is 400 Hz, and Mode 3 is 3 times 200 Hz, which is 600 Hz. It is a spectrum because it gives the frequencies at one moment, with no time axis.",
+      "img": "assets/final-review/q07-string-modes.png",
+      "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle."
+     },
+     {
+      "number": 26,
+      "question": "If I squeeze a tube with air vibrating in it at a particular location, does the stiffness increase or decrease? And does the effective mass increase or decrease?",
+      "answer": "Both increase. Squeezing the tube at one location makes a constriction (a narrowing) there, and a constriction adds both stiffness and effective mass at that location.\n\nWhich one matters depends on what the air is doing there in each mode. Where the air is mostly moving back and forth, the added mass matters, and the frequency of that mode goes down. Where the air is mostly being compressed and stretched, the added stiffness matters, and the frequency of that mode goes up."
+     },
+     {
+      "number": 27,
+      "question": "What is a Duplex Conversation System?",
+      "answer": "A duplex conversation system is a voice assistant in which both directions are open all the time, so it can hear and speak at the same time. This is called full-duplex, and a telephone works this way. In half-duplex, which is how a walkie-talkie works, one person speaks and the other person speaks later.\n\nPeople talk in full-duplex. A listener says \"mm-hm\" while the other person is still talking, and the next speaker starts before the first speaker has finished. Moshi is a duplex conversation system because the speech going in, the speech going out and the thinking in text all happen at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says, and silence is tokens too. So there is never a moment when it is not listening, and never a moment when it is not producing something."
+     },
+     {
+      "number": 28,
+      "question": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
+      "answer": "The first difficulty is overlap. In a real conversation the speech of two people happens at the same time, so the system has to hear and produce speech at the same time.\n\nThe second difficulty is speed. The gap between turns is only about one fifth of a second, so the system has to respond that fast, and an LLM has to do a very large number of inner products in that time. A relay of four systems, where each one waits for the one before it, ends up with a gap of a second or more.\n\nThe third difficulty is that sound does not come as tokens. Speech is 24,000 numbers every second, it is continuous, and it varies a great deal from person to person. So it has to be compressed into a small number of tokens, which is what Mimi does.\n\nThe fourth difficulty is keeping the words sensible. The system has to learn the correspondence between a few text tokens and about 100 sound tokens per second, which is what the inner monologue is for.\n\nThe fifth difficulty is timing. When to speak, when to stay silent and when to say \"mm-hm\" cannot be written as rules, so the system has to learn them from a very large amount of real conversation."
+     },
+     {
+      "number": 29,
+      "question": "Scalars are single numbers and vectors are a list of numbers. For each of (a) a single neuron, (b) a whole neural network with many layers and many neurons in input and output layers, and (c) a whole LLM, what are the inputs and outputs in terms of scalars, vectors, and multiple vectors?",
+      "answer": "(a) A single neuron takes in a vector and gives out a scalar. It multiplies each input by its weight and adds the results, which gives one number.\n\n(b) A whole neural network takes in a vector and gives out a vector. The input is one list of numbers, and the output is a list of numbers too, with one number for each possible decision.\n\n(c) A whole LLM takes in multiple vectors and gives out a vector. The input is a sequence of vectors, one for each word or other piece. The output is one vector, which is the prediction of the next piece, with a probability for each possibility."
+     },
+     {
+      "number": 30,
+      "question": "In a vowel like in the word zoom all formants drop. Why?",
+      "answer": "All formants drop because the lips are rounded for the vowel in \"zoom,\" and rounding makes a constriction at the lips. The lips are the open end of the vocal tract, which is the free end. At the free end the air is mostly moving back and forth in every mode.\n\nA constriction adds mass and stiffness. Where the air is moving, the added mass is what matters. The heavier air is harder to move, so it vibrates more slowly. The air at the lips moves in every mode, so every formant goes down.",
+      "img": "assets/final-review/q30-vocal-tract.png",
+      "alt": "Mode 1 and Mode 2 of the air in the vocal tract, which is closed at the glottis and open at the lips. Each part of the tract is marked as air mostly moving back and forth or air mostly squeezed and stretched."
+     },
+     {
+      "number": 31,
+      "question": "In a vowel like in the word free F1 goes down and F2 goes up. What would have to be true about air motion vs. stretching and compressing in the area where the vocal tract is constricted?",
+      "answer": "In the area of the constriction, the air must be mostly moving back and forth in Mode 1, and mostly being compressed and stretched in Mode 2.\n\nThis is because a constriction adds both mass and stiffness. F1 went down, so in Mode 1 the added mass is what mattered, and mass only matters where the air is moving. F2 went up, so in Mode 2 the added stiffness is what mattered, and stiffness only matters where the air is being compressed and stretched. For the vowel in \"free,\" the constriction is about two thirds of the way from the glottis to the lips, and the figure has exactly this pattern at that place.",
+      "img": "assets/final-review/q30-vocal-tract.png",
+      "alt": "Mode 1 and Mode 2 of the air in the vocal tract, which is closed at the glottis and open at the lips. Each part of the tract is marked as air mostly moving back and forth or air mostly squeezed and stretched."
+     },
+     {
+      "number": 32,
+      "question": "How many modes does a 7-mass system have? And which of the modes will have the lowest frequency?",
+      "answer": "A 7-mass system has seven modes. This is because a system with N masses has N modes.\n\nMode 1 has the lowest frequency. This is because in Mode 1 all the masses move in the same direction at the same time. So the springs between them are hardly stretched, the least stiffness is working, and the system vibrates most slowly."
+     },
+     {
+      "number": 33,
+      "question": "What is a string, in terms of masses and springs?",
+      "answer": "A string is an infinite number of masses and springs. This is because every small piece of a string has mass, and every small piece stretches the way a spring does. So a string vibrates in modes the same way a chain of masses does, only with infinitely many masses and springs."
+     }
+    ]
+   },
    {
     "id": "his",
     "title": "Lectures 17 and 18 · 6 of his questions",
@@ -362,24 +559,6 @@
       "number": 27,
       "question": "What stays the same when the signal holds words, sounds and images?",
       "answer": "The learning rule stays the same. The model still finds the dependencies in the signal by guessing a hidden piece and nudging its weights. The signal has only become wider."
-     }
-    ]
-   },
-   {
-    "id": "final",
-    "title": "Lecture 21 · 2 of his Final Review questions",
-    "about": "Questions 27 and 28 of his Final Review sheet, in his wording. He gives his own answers in class on December 3. The answers here are written from the Lecture 21 slides and from what he said in class on December 1.",
-    "prefix": "Final Review",
-    "items": [
-     {
-      "number": 27,
-      "question": "What is a Duplex Conversation System?",
-      "answer": "A duplex conversation system is a voice assistant in which both directions are open all the time, so it can hear and speak at the same time. This is called full-duplex, and a telephone works this way. In half-duplex, which is how a walkie-talkie works, one person speaks and the other person speaks later.\n\nPeople talk in full-duplex. A listener says \"mm-hm\" while the other person is still talking, and the next speaker starts before the first speaker has finished. Moshi is a duplex conversation system because the speech going in, the speech going out and the thinking in text all happen at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says, and silence is tokens too. So there is never a moment when it is not listening, and never a moment when it is not producing something."
-     },
-     {
-      "number": 28,
-      "question": "Name some of the difficulties involved in constructing an LLM for duplex conversation.",
-      "answer": "The first difficulty is overlap. In a real conversation the speech of two people happens at the same time, so the system has to hear and produce speech at the same time.\n\nThe second difficulty is speed. The gap between turns is only about one fifth of a second, so the system has to respond that fast, and an LLM has to do a very large number of inner products in that time. A relay of four systems, where each one waits for the one before it, ends up with a gap of a second or more.\n\nThe third difficulty is that sound does not come as tokens. Speech is 24,000 numbers every second, it is continuous, and it varies a great deal from person to person. So it has to be compressed into a small number of tokens, which is what Mimi does.\n\nThe fourth difficulty is keeping the words sensible. The system has to learn the correspondence between a few text tokens and about 100 sound tokens per second, which is what the inner monologue is for.\n\nThe fifth difficulty is timing. When to speak, when to stay silent and when to say \"mm-hm\" cannot be written as rules, so the system has to learn them from a very large amount of real conversation."
      }
     ]
    },
