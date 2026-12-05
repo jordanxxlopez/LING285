@@ -1,7 +1,8 @@
 /* His review questions, shown under the notes of the slide each one belongs to.
 
    Written by authoring/module3/review_on_slides.py. The questions are from his Final Review sheet
-   (December 2, 2026) and from the Final review lab of November 30 with its TA answer key. Each
+   (December 2, 2026), checked against its answer key, and from the Final review lab of November 30
+   with its TA answer key. Each
    question stays closed until it is opened, so the notes can be read first. Nothing is stored. */
 (() => {
   'use strict';
@@ -13,11 +14,12 @@
   "kind": "His Final Review sheet",
   "q": "Name a word that begins with an alveolar nasal.",
   "a": [
-   "A word that begins with an alveolar nasal is \"no.\" This is because the alveolar nasal is the sound n. It is alveolar because the tongue tip closes at the alveolar ridge, which is just behind the upper teeth. It is nasal because the velum is lowered, so the air goes out through the nose. Other words are \"neck\" and \"night.\""
+   "A word that begins with an alveolar nasal is \"nose.\" This is because the alveolar nasal is the sound n. It is alveolar because the tongue tip closes at the alveolar ridge, which is just behind the upper teeth. It is nasal because the velum is lowered, so the air goes out through the nose. Other words are \"no,\" \"neck\" and \"night.\""
   ],
   "places": [
    "lecture01-p010",
-   "lecture02-p005"
+   "lecture02-p005",
+   "final-review-p001"
   ]
  },
  {
@@ -26,11 +28,12 @@
   "kind": "His Final Review sheet",
   "q": "Name a word that begins with a voiced velar stop.",
   "a": [
-   "A word that begins with a voiced velar stop is \"go.\" This is because the voiced velar stop is the sound g. It is velar because the back of the tongue is raised to the velum. It is a stop because the air is blocked completely and then released. It is voiced because the vocal folds vibrate. Its voiceless partner is k."
+   "A word that begins with a voiced velar stop is \"goat.\" This is because the voiced velar stop is the sound g. It is velar because the back of the tongue is raised to the velum. It is a stop because the air is blocked completely and then released. It is voiced because the vocal folds vibrate. Its voiceless partner is k. Another word is \"go.\""
   ],
   "places": [
    "lecture01-p010",
-   "lecture02-p005"
+   "lecture02-p005",
+   "final-review-p001"
   ]
  },
  {
@@ -43,7 +46,8 @@
   ],
   "places": [
    "lecture01-p009",
-   "lecture02-p004"
+   "lecture02-p004",
+   "final-review-p001"
   ]
  },
  {
@@ -52,7 +56,7 @@
   "kind": "His Final Review sheet",
   "q": "Name a word with one vowel whose vowel is the one in the image.",
   "a": [
-   "A word with this vowel is \"moon.\" Other words are \"dune\" and \"zoom.\" This is because the image is the vowel in \"dune,\" which is a high back vowel. The tongue is high in the mouth and pulled toward the back, and there is open space in the front of the mouth.",
+   "A word with this vowel is \"dune.\" Other words are \"moon\" and \"zoom.\" This is because the image is the vowel in \"dune,\" which is a high back vowel. The tongue is high in the mouth and pulled toward the back, and there is open space in the front of the mouth.",
    "Vowels are distinguished by tongue height and by tongue frontness. If the tongue is high and at the front, the vowel is the one in \"dean.\" If the tongue is low and at the back, the vowel is the one in \"don.\" This image is the same one that the review lab labels as \"dune.\""
   ],
   "img": "assets/final-review/q04-mri.png",
@@ -60,7 +64,8 @@
   "places": [
    "lecture07-p010",
    "lecture05-06-p012",
-   "lecture12-p016"
+   "lecture12-p016",
+   "final-review-p001"
   ]
  },
  {
@@ -73,7 +78,8 @@
   ],
   "places": [
    "lecture11-p004",
-   "lecture11-p006"
+   "lecture11-p006",
+   "final-review-p001"
   ]
  },
  {
@@ -83,11 +89,13 @@
   "q": "Why do vibration modes have different frequencies, and which modes have higher frequencies?",
   "a": [
    "Vibration modes have different frequencies because the masses move differently in each mode, so the springs are stretched by different amounts.",
-   "The modes in which the masses move against each other have the higher frequencies. This is because, when neighboring masses move in opposite directions, the springs between them are stretched and compressed more. So more stiffness is working, and more stiffness makes the system vibrate faster. In the lowest mode the masses all move together, so the springs between them are hardly stretched, and the frequency is lowest."
+   "The modes in which the masses move against each other have the higher frequencies. This is because, when neighboring masses move in opposite directions, the springs between them are stretched and compressed more. So more stiffness is working, and more stiffness makes the system vibrate faster. In the lowest mode the masses all move together, so the springs between them are hardly stretched, and the frequency is lowest.",
+   "Another way to say this is that each mode has its own effective stiffness. A higher mode has a higher effective stiffness, so it has a higher frequency. In the figure for question 7, the higher modes have more places where the string is stretched a great deal, which are the places where it crosses its rest position."
   ],
   "places": [
    "lecture11-p006",
-   "lecture11-p007"
+   "lecture11-p007",
+   "final-review-p001"
   ]
  },
  {
@@ -103,7 +111,8 @@
   "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle.",
   "places": [
    "lecture12-p011",
-   "lecture12-p009"
+   "lecture12-p009",
+   "final-review-p001"
   ]
  },
  {
@@ -112,7 +121,7 @@
   "kind": "His Final Review sheet",
   "q": "Is there a point at which raising stiffness raises all mode frequencies?",
   "a": [
-   "Among the three marked points, no. This is because added stiffness matters most where the string does not move, which is where the string acts like a spring. Point C does not move in Mode 2 only, point B does not move in Mode 3 only, and point A moves in all three modes. So no marked point acts like a spring in all three modes.",
+   "No. None of the three marked points does this. This is because added stiffness matters most where the string does not move, which is where the string acts like a spring. Point C does not move in Mode 2 only, point B does not move in Mode 3 only, and point A moves in all three modes. So no marked point acts like a spring in all three modes.",
    "The only places that never move in any mode are the two fixed ends. Stiffness added there raises every mode.",
    "There is one more thing to know. Where the string is stretched a little, added stiffness raises the frequency a little. Point B is never at the top of a bump, so stiffness at point B raises Mode 3 the most and Modes 1 and 2 only a little."
   ],
@@ -120,7 +129,8 @@
   "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle.",
   "places": [
    "lecture12-p011",
-   "lecture12-p009"
+   "lecture12-p009",
+   "final-review-p001"
   ]
  },
  {
@@ -135,7 +145,8 @@
   "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle.",
   "places": [
    "lecture12-p011",
-   "lecture13-p002"
+   "lecture13-p002",
+   "final-review-p001"
   ]
  },
  {
@@ -144,13 +155,16 @@
   "kind": "His Final Review sheet",
   "q": "Draw the harmonics of this string as a spectrum.",
   "a": [
-   "The spectrum has three evenly spaced spikes, one for each mode. Frequency goes along the horizontal axis, and amplitude (strength) goes up the vertical axis. The spikes are at 1, 2 and 3 times the frequency of Mode 1. This is because a string fixed at both ends has its modes at whole-number multiples of Mode 1. Mode 2 fits two half-waves into the string, so it vibrates twice as fast, and Mode 3 fits three, so it vibrates three times as fast."
+   "The spectrum has three evenly spaced spikes, one for each mode. Frequency goes along the horizontal axis, and amplitude (strength) goes up the vertical axis. The spikes are at 1, 2 and 3 times the frequency of Mode 1. This is because a string fixed at both ends has its modes at whole-number multiples of Mode 1. Mode 2 fits two half-waves into the string, so it vibrates twice as fast, and Mode 3 fits three, so it vibrates three times as fast. If Mode 1 is at 150 Hz, the spikes are at 150, 300 and 450 Hz."
   ],
   "img": "assets/final-review/q07-string-modes.png",
   "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle.",
+  "aimg": "assets/final-review/key-q10-spectrum.png",
+  "aalt": "The spectrum from the answer key. Amplitude is on the vertical axis and frequency in Hz is on the horizontal axis. There are three spikes of the same height, for Mode 1 at 150, Mode 2 at 300 and Mode 3 at 450.",
   "places": [
    "lecture11-p008",
-   "lecture13-p005"
+   "lecture13-p005",
+   "final-review-p001"
   ]
  },
  {
@@ -164,9 +178,12 @@
   ],
   "img": "assets/final-review/q07-string-modes.png",
   "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle.",
+  "aimg": "assets/final-review/key-q11-spectrogram.png",
+  "aalt": "The spectrogram from the answer key. Frequency is on the vertical axis and time is on the horizontal axis. The lines for Mode 1 and Mode 3 are flat and then slope down. The line for Mode 2 stays flat.",
   "places": [
    "lecture12-p011",
-   "lecture13-p023"
+   "lecture13-p023",
+   "final-review-p001"
   ]
  },
  {
@@ -176,11 +193,14 @@
   "q": "Describe the SGD algorithm in words.",
   "a": [
    "SGD (stochastic gradient descent) starts with a random guess. It checks which direction makes the guess less wrong, and by how much. It takes a small step in that direction, and then it repeats.",
-   "For estimating the average of a list of numbers, the steps are these. We pick a random estimate. We pick a random data point and calculate the loss, which is the difference between the estimate and that data point. We subtract a small fraction of the loss from the estimate, and that fraction is the learning rate. This gives a new estimate that is a little better. We repeat this with new random data points, and the estimate gets closer and closer to the real answer."
+   "For estimating the average of a list of numbers, the steps are these. We pick a random estimate. We pick a random data point and calculate the loss, which is the difference between the estimate and that data point. We subtract a small fraction of the loss from the estimate, and that fraction is the learning rate. This gives a new estimate that is a little better. We repeat this with new random data points, and the estimate gets closer and closer to the real answer.",
+   "The name gives the three parts. Stochastic means that a data point is picked at random. Gradient is the difference between the current guess and that data point. Descent is the update, in which a portion of that difference is taken away from the guess, and that portion is the learning rate."
   ],
   "places": [
    "lecture02-p017",
-   "lecture03-p015"
+   "lecture03-p015",
+   "final-review-p001",
+   "final-review-lab-p008"
   ]
  },
  {
@@ -195,7 +215,9 @@
   ],
   "places": [
    "lecture03-p015",
-   "lecture02-p017"
+   "lecture02-p017",
+   "final-review-p002",
+   "final-review-lab-p008"
   ]
  },
  {
@@ -205,12 +227,14 @@
   "q": "Rewrite the code for this NN, where you add 2 more layers to the end of this NN. The first has 7 neurons, and the second has 10.",
   "a": [
    "The new code is nn.Sequential with five lines, which are nn.Linear(3, 4), nn.Linear(4, 2), nn.Linear(2, 3), nn.Linear(3, 7) and nn.Linear(7, 10).",
-   "The first three lines stay the same. The first new line is nn.Linear(3, 7), because the old last layer gives out 3 numbers and the new layer has 7 neurons. The second new line is nn.Linear(7, 10), because that layer takes in the 7 numbers and has 10 neurons. This works because every layer takes in exactly as many numbers as the layer before it gives out."
+   "The first three lines stay the same. The first new line is nn.Linear(3, 7), because the old last layer gives out 3 numbers and the new layer has 7 neurons. The second new line is nn.Linear(7, 10), because that layer takes in the 7 numbers and has 10 neurons. This works because every layer takes in exactly as many numbers as the layer before it gives out.",
+   "The last layer has 10 outputs. So a network with random weights that only guesses would be right about 1 time in 10."
   ],
   "img": "assets/final-review/q14-code.png",
   "alt": "Code for a network. It reads net, nn.Sequential, with three lines inside, nn.Linear(3,4), nn.Linear(4,2) and nn.Linear(2,3).",
   "places": [
-   "lecture14-p025"
+   "lecture14-p025",
+   "final-review-p002"
   ]
  },
  {
@@ -219,13 +243,15 @@
   "kind": "His Final Review sheet",
   "q": "What is an agentic system such as the one in the figure composed of?",
   "a": [
-   "An agentic system is composed of LLMs. It is a graph of LLMs, each with its own job, connected so that the output of one becomes the input of the next. In this one, the first LLM writes an outline, the second writes a draft, the third is a critic, the fourth revises the draft, and a final LLM produces the final version. There is a loop between the critic and the LLM that revises."
+   "An agentic system is composed of multiple LLMs organized in a pipeline. It is a graph of LLMs, each with its own job, connected so that the output of one becomes the input of the next. In this one, the first LLM writes an outline, the second writes a draft, the third is a critic, the fourth revises the draft, and a final LLM produces the final version. There is a loop between the critic and the LLM that revises."
   ],
   "img": "assets/final-review/q15-agentic.png",
   "alt": "An agentic system drawn as a graph of LLMs. From top to bottom the boxes are Outline LLM, Write LLM, Critic LLM, Revise LLM and Final LLM, with a loop between the critic and the revise step.",
   "places": [
    "lecture17-p004",
-   "lecture18-p002"
+   "lecture18-p002",
+   "final-review-p002",
+   "final-review-lab-p012"
   ]
  },
  {
@@ -241,7 +267,9 @@
   "alt": "An agentic system drawn as a graph of LLMs, with a loop between the Critic LLM and the Revise LLM.",
   "places": [
    "lecture17-p004",
-   "lecture18-p002"
+   "lecture18-p002",
+   "final-review-p002",
+   "final-review-lab-p012"
   ]
  },
  {
@@ -250,11 +278,13 @@
   "kind": "His Final Review sheet",
   "q": "How are GPT systems for text trained?",
   "a": [
-   "GPT systems for text are trained by hiding a word and making the model guess it. The model reads the words before the gap and gives a probability to each word that could come next. Then the true word is revealed. The weights are changed a little, with backpropagation and SGD, so that the true word gets a higher probability the next time. The model starts with random weights, and this is repeated a very great number of times, until it predicts the next word as well as a speaker of the language does."
+   "GPT systems for text are trained by hiding a word and making the model guess it. The model reads the words before the gap and gives a probability to each word that could come next. Then the true word is revealed. The weights are changed a little, with backpropagation and SGD, so that the true word gets a higher probability the next time. The model starts with random weights, and this is repeated a very great number of times, until it predicts the next word as well as a speaker of the language does.",
+   "This is called next-token prediction. It is the cloze task, in which a word is left out and has to be filled in, done for the next word."
   ],
   "places": [
    "lecture19-p009",
-   "lecture20-p009"
+   "lecture20-p009",
+   "final-review-p002"
   ]
  },
  {
@@ -264,13 +294,15 @@
   "q": "How are multimodal systems trained?",
   "a": [
    "Multimodal systems are trained with the same guessing game, on a sequence that holds more than one modality. First, speech is cut into frames and an image is cut into patches, and each piece becomes a vector, so everything sits in one sequence with the words.",
-   "Then one piece is hidden, and the model predicts it from all the other vectors. The same data can be used in three ways. The hidden piece can be the next word, the next frame of speech, or the next image patch. The error is used to change the weights. So the weights come to hold how words, sounds and images relate to each other, and not only how each one works by itself."
+   "Then one piece is hidden, and the model predicts it from all the other vectors. The same data can be used in three ways. The hidden piece can be the next word, the next frame of speech, or the next image patch. The error is used to change the weights. So the weights come to hold how words, sounds and images relate to each other, and not only how each one works by itself.",
+   "Speech is turned into vectors by a neural encoder. The three modalities are trained jointly, which means together in one model, and this is how the model learns to associate text, speech and images."
   ],
   "places": [
    "lecture19-p018",
    "lecture20-p018",
    "lecture19-p013",
-   "lecture20-p013"
+   "lecture20-p013",
+   "final-review-p002"
   ]
  },
  {
@@ -280,13 +312,15 @@
   "q": "What is the point of LLMs, and why did we use a syllable structure example to illustrate the working of LLMs?",
   "a": [
    "The point of LLMs is to learn the regularity of sequences. An LLM learns which pieces of a sequence go with which other pieces, and it learns this by predicting the next piece and changing its weights when it is wrong. The same design works for words, speech, images and proteins.",
-   "The syllable structure example was used because it is a sequence that is simple enough to train on. English has only about 26 letters, and which letters can follow which is well known. So a very small LLM can learn it within a few minutes. Training an LLM on language, speech or images takes weeks and a great deal of money, energy and water. The small LLM starts by producing letter strings that do not look like English, and it ends by producing strings that could be English words. So it learned English syllable structure only from guessing the next letter."
+   "The syllable structure example was used because it is a sequence that is simple enough to train on. English has only about 26 letters, and which letters can follow which is well known. So a very small LLM can learn it within a few minutes. Training an LLM on language, speech or images takes weeks and a great deal of money, energy and water. The small LLM starts by producing letter strings that do not look like English, and it ends by producing strings that could be English words. So it learned English syllable structure only from guessing the next letter.",
+   "Syllable structure is which sound patterns are allowed in a language and which are not. Its relationships are short-range, or local, which means that a sound depends mostly on the sounds right next to it. Multilingual models are sensitive to which sequences are allowed in each language."
   ],
   "places": [
    "lecture17-p007",
    "lecture18-p007",
    "lecture19-p008",
-   "lecture20-p008"
+   "lecture20-p008",
+   "final-review-p002"
   ]
  },
  {
@@ -299,7 +333,8 @@
   ],
   "places": [
    "lecture03-p009",
-   "lecture09-p010"
+   "lecture09-p010",
+   "final-review-p002"
   ]
  },
  {
@@ -312,7 +347,8 @@
   ],
   "places": [
    "lecture04-p007",
-   "lecture04-p012"
+   "lecture04-p012",
+   "final-review-p003"
   ]
  },
  {
@@ -325,7 +361,8 @@
    "The big problem contains the small problem. So backpropagation starts at the end, solves the small problem for the last layer, and reuses that answer to work backward through the earlier layers. Without this, the same calculations would have to be done again for every weight."
   ],
   "places": [
-   "lecture15-p008"
+   "lecture15-p008",
+   "final-review-p003"
   ]
  },
  {
@@ -335,11 +372,13 @@
   "q": "Imagine a Stochastic Gradient Algorithm (SGD) with a very low learning rate and a springy system (with no mass) with a low stiffness. (a) Describe how the estimate of SGD and the equilibrium position for the spring system evolve with time. (b) How would the evolution in time differ, if the learning rate and stiffness increased? For SGD, ignore accuracy and oscillation for this question.",
   "a": [
    "Part (a). Both move toward their goal slowly. With a low learning rate, the SGD estimate takes only a small correction toward the average each time, so it takes many steps to get there. With a low stiffness, the spring pulls only weakly, so it moves back to its equilibrium position slowly.",
-   "Part (b). Both would get there faster. A higher learning rate makes bigger corrections toward the average, so the estimate arrives in fewer steps. A stiffer spring pulls harder, so it returns to equilibrium more quickly."
+   "Part (b). Both would get there faster. A higher learning rate makes bigger corrections toward the average, so the estimate arrives in fewer steps. A stiffer spring pulls harder, so it returns to equilibrium more quickly.",
+   "The stiffness of the spring plays the same role as the learning rate in SGD. Both systems are drawn toward an equilibrium point, which is the rest position for the spring and the average for SGD."
   ],
   "places": [
    "lecture07-p015",
-   "lecture02-p018"
+   "lecture02-p018",
+   "final-review-p003"
   ]
  },
  {
@@ -352,7 +391,8 @@
   ],
   "places": [
    "lecture10-p012",
-   "lecture15-p006"
+   "lecture15-p006",
+   "final-review-p003"
   ]
  },
  {
@@ -365,9 +405,12 @@
   ],
   "img": "assets/final-review/q07-string-modes.png",
   "alt": "Modes 1, 2 and 3 of a string fixed at both ends, with three marked points. Point A is about one sixth of the way along, point B is one third of the way along, and point C is in the middle.",
+  "aimg": "assets/final-review/key-q25-spectrum.png",
+  "aalt": "The spectrum from the answer key for a fixed-fixed system. There are three spikes of the same height, for Mode 1 at 200 Hz, Mode 2 at 400 Hz and Mode 3 at 600 Hz.",
   "places": [
    "lecture11-p008",
-   "lecture13-p004"
+   "lecture13-p004",
+   "final-review-p003"
   ]
  },
  {
@@ -381,7 +424,8 @@
   ],
   "places": [
    "lecture14-p009",
-   "lecture13-p013"
+   "lecture13-p013",
+   "final-review-p004"
   ]
  },
  {
@@ -391,11 +435,12 @@
   "q": "What is a Duplex Conversation System?",
   "a": [
    "A duplex conversation system is a voice assistant in which both directions are open all the time, so it can hear and speak at the same time. This is called full-duplex, and a telephone works this way. In half-duplex, which is how a walkie-talkie works, one person speaks and the other person speaks later.",
-   "People talk in full-duplex. A listener says \"mm-hm\" while the other person is still talking, and the next speaker starts before the first speaker has finished. Moshi is a duplex conversation system because the speech going in, the speech going out and the thinking in text all happen at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says, and silence is tokens too. So there is never a moment when it is not listening, and never a moment when it is not producing something."
+   "People talk in full-duplex. A listener nods or says \"mm-hm\" while the other person is still talking, and the next speaker starts before the first speaker has finished. Moshi is a duplex conversation system because the speech going in, the speech going out and the thinking in text all happen at the same time. It keeps two streams running on one clock, one for what it hears and one for what it says, and silence is tokens too. So there is never a moment when it is not listening, and never a moment when it is not producing something."
   ],
   "places": [
    "lecture21-p004",
-   "lecture21-p012"
+   "lecture21-p012",
+   "final-review-p004"
   ]
  },
  {
@@ -408,11 +453,13 @@
    "The second difficulty is speed. The gap between turns is only about one fifth of a second, so the system has to respond that fast, and an LLM has to do a very large number of inner products in that time. A relay of four systems, where each one waits for the one before it, ends up with a gap of a second or more.",
    "The third difficulty is that sound does not come as tokens. Speech is 24,000 numbers every second, it is continuous, and it varies a great deal from person to person. So it has to be compressed into a small number of tokens, which is what Mimi does.",
    "The fourth difficulty is keeping the words sensible. The system has to learn the correspondence between a few text tokens and about 100 sound tokens per second, which is what the inner monologue is for.",
-   "The fifth difficulty is timing. When to speak, when to stay silent and when to say \"mm-hm\" cannot be written as rules, so the system has to learn them from a very large amount of real conversation."
+   "The fifth difficulty is timing. When to speak, when to stay silent and when to say \"mm-hm\" cannot be written as rules, so the system has to learn them from a very large amount of real conversation.",
+   "There are more difficulties. The system has to interpret what the person is saying, and how they are saying it, before it speaks. A word can last a different number of speech frames each time, so the words and the frames do not line up in a fixed way. The system also has to know when it can interrupt."
   ],
   "places": [
    "lecture21-p008",
-   "lecture21-p003"
+   "lecture21-p003",
+   "final-review-p004"
   ]
  },
  {
@@ -427,7 +474,8 @@
   ],
   "places": [
    "lecture17-p005",
-   "lecture18-p002"
+   "lecture18-p002",
+   "final-review-p004"
   ]
  },
  {
@@ -444,7 +492,8 @@
   "places": [
    "lecture14-p011",
    "lecture13-p016",
-   "lecture12-p019"
+   "lecture12-p019",
+   "final-review-p004"
   ]
  },
  {
@@ -462,7 +511,8 @@
   "places": [
    "lecture14-p012",
    "lecture13-p017",
-   "lecture12-p020"
+   "lecture12-p020",
+   "final-review-p004"
   ]
  },
  {
@@ -475,7 +525,8 @@
    "Mode 1 has the lowest frequency. This is because in Mode 1 all the masses move in the same direction at the same time. So the springs between them are hardly stretched, the least stiffness is working, and the system vibrates most slowly."
   ],
   "places": [
-   "lecture11-p007"
+   "lecture11-p007",
+   "final-review-p004"
   ]
  },
  {
@@ -488,7 +539,8 @@
   ],
   "places": [
    "lecture11-p008",
-   "lecture11-p007"
+   "lecture11-p007",
+   "final-review-p005"
   ]
  },
  {
@@ -501,7 +553,8 @@
   ],
   "places": [
    "lecture02-p006",
-   "lecture01-p010"
+   "lecture01-p010",
+   "final-review-lab-p001"
   ]
  },
  {
@@ -517,7 +570,8 @@
   "places": [
    "lecture02-p006",
    "lecture01-p009",
-   "lecture01-p010"
+   "lecture01-p010",
+   "final-review-lab-p001"
   ]
  },
  {
@@ -530,7 +584,8 @@
   ],
   "places": [
    "lecture05-06-p012",
-   "lecture07-p010"
+   "lecture07-p010",
+   "final-review-lab-p001"
   ]
  },
  {
@@ -544,7 +599,8 @@
   "places": [
    "lecture05-06-p012",
    "lecture07-p010",
-   "lecture12-p016"
+   "lecture12-p016",
+   "final-review-lab-p002"
   ]
  },
  {
@@ -560,7 +616,8 @@
   "places": [
    "lecture07-p010",
    "lecture12-p016",
-   "lecture05-06-p012"
+   "lecture05-06-p012",
+   "final-review-lab-p002"
   ]
  },
  {
@@ -576,7 +633,8 @@
   "places": [
    "lecture01-p002",
    "lecture02-p003",
-   "lecture01-p010"
+   "lecture01-p010",
+   "final-review-lab-p002"
   ]
  },
  {
@@ -593,7 +651,8 @@
   "alt": "Figure 1. Modes 1, 2 and 3 of a string fixed at both ends, with points A, B and C marked. A is about one sixth of the way along, B is one third of the way along, and C is in the middle.",
   "places": [
    "lecture12-p009",
-   "lecture13-p002"
+   "lecture13-p002",
+   "final-review-lab-p003"
   ]
  },
  {
@@ -608,7 +667,8 @@
   "alt": "Figure 1. Modes 1, 2 and 3 of a string fixed at both ends, with points A, B and C marked. A is about one sixth of the way along, B is one third of the way along, and C is in the middle.",
   "places": [
    "lecture12-p009",
-   "lecture12-p011"
+   "lecture12-p011",
+   "final-review-lab-p004"
   ]
  },
  {
@@ -623,7 +683,8 @@
   "alt": "Figure 1. Modes 1, 2 and 3 of a string fixed at both ends, with points A, B and C marked. A is about one sixth of the way along, B is one third of the way along, and C is in the middle.",
   "places": [
    "lecture12-p009",
-   "lecture12-p011"
+   "lecture12-p011",
+   "final-review-lab-p004"
   ]
  },
  {
@@ -638,7 +699,8 @@
   "alt": "Figure 1. Modes 1, 2 and 3 of a string fixed at both ends, with points A, B and C marked. A is about one sixth of the way along, B is one third of the way along, and C is in the middle.",
   "places": [
    "lecture12-p009",
-   "lecture12-p011"
+   "lecture12-p011",
+   "final-review-lab-p004"
   ]
  },
  {
@@ -653,7 +715,8 @@
   "alt": "Figure 1. Modes 1, 2 and 3 of a string fixed at both ends, with points A, B and C marked. A is about one sixth of the way along, B is one third of the way along, and C is in the middle.",
   "places": [
    "lecture12-p011",
-   "lecture13-p002"
+   "lecture13-p002",
+   "final-review-lab-p004"
   ]
  },
  {
@@ -668,7 +731,8 @@
   "alt": "Figure 1. Modes 1, 2 and 3 of a string fixed at both ends, with points A, B and C marked. A is about one sixth of the way along, B is one third of the way along, and C is in the middle.",
   "places": [
    "lecture12-p011",
-   "lecture13-p002"
+   "lecture13-p002",
+   "final-review-lab-p004"
   ]
  },
  {
@@ -683,7 +747,8 @@
   "alt": "Figure 1. Modes 1, 2 and 3 of a string fixed at both ends, with points A, B and C marked. A is about one sixth of the way along, B is one third of the way along, and C is in the middle.",
   "places": [
    "lecture12-p011",
-   "lecture13-p002"
+   "lecture13-p002",
+   "final-review-lab-p004"
   ]
  },
  {
@@ -696,7 +761,8 @@
   ],
   "places": [
    "lecture13-p004",
-   "lecture11-p008"
+   "lecture11-p008",
+   "final-review-lab-p004"
   ]
  },
  {
@@ -710,7 +776,8 @@
   ],
   "places": [
    "lecture13-p005",
-   "lecture14-p015"
+   "lecture14-p015",
+   "final-review-lab-p005"
   ]
  },
  {
@@ -726,7 +793,8 @@
   "places": [
    "lecture13-p007",
    "lecture12-p014",
-   "lecture11-p011"
+   "lecture11-p011",
+   "final-review-lab-p006"
   ]
  },
  {
@@ -741,7 +809,8 @@
   "alt": "Figure 2. Modes 1, 2 and 3 of a string with one end fixed and the other end free. In Mode 2, point R is at the fixed end, point Q is where the string crosses its resting line, and point P is at the free end.",
   "places": [
    "lecture13-p007",
-   "lecture12-p014"
+   "lecture12-p014",
+   "final-review-lab-p006"
   ]
  },
  {
@@ -754,7 +823,8 @@
   ],
   "places": [
    "lecture13-p008",
-   "lecture14-p003"
+   "lecture14-p003",
+   "final-review-lab-p006"
   ]
  },
  {
@@ -768,7 +838,8 @@
   "places": [
    "lecture13-p010",
    "lecture14-p005",
-   "lecture12-p015"
+   "lecture12-p015",
+   "final-review-lab-p006"
   ]
  },
  {
@@ -784,7 +855,8 @@
   "places": [
    "lecture14-p006",
    "lecture13-p011",
-   "lecture12-p023"
+   "lecture12-p023",
+   "final-review-lab-p007"
   ]
  },
  {
@@ -799,7 +871,8 @@
   "alt": "Figure 3. Mode 1 and Mode 2 of the air in the vocal tract, closed at the glottis and open at the lips. Blue areas are air mostly moving back and forth, and striped orange areas are air mostly squeezed and stretched. Point A is near the glottis, point B is at one third, point C is at two thirds and point D is at the lips.",
   "places": [
    "lecture14-p009",
-   "lecture13-p013"
+   "lecture13-p013",
+   "final-review-lab-p007"
   ]
  },
  {
@@ -814,7 +887,8 @@
   "alt": "Figure 3. Mode 1 and Mode 2 of the air in the vocal tract, closed at the glottis and open at the lips. Blue areas are air mostly moving back and forth, and striped orange areas are air mostly squeezed and stretched. Point A is near the glottis, point B is at one third, point C is at two thirds and point D is at the lips.",
   "places": [
    "lecture14-p010",
-   "lecture13-p013"
+   "lecture13-p013",
+   "final-review-lab-p007"
   ]
  },
  {
@@ -829,7 +903,8 @@
   "alt": "Figure 3. Mode 1 and Mode 2 of the air in the vocal tract, closed at the glottis and open at the lips. Blue areas are air mostly moving back and forth, and striped orange areas are air mostly squeezed and stretched. Point A is near the glottis, point B is at one third, point C is at two thirds and point D is at the lips.",
   "places": [
    "lecture14-p010",
-   "lecture13-p013"
+   "lecture13-p013",
+   "final-review-lab-p007"
   ]
  },
  {
@@ -853,7 +928,8 @@
    "lecture13-p018",
    "lecture12-p019",
    "lecture12-p020",
-   "lecture12-p021"
+   "lecture12-p021",
+   "final-review-lab-p007"
   ]
  },
  {
@@ -867,7 +943,8 @@
   "places": [
    "lecture02-p019",
    "lecture03-p031",
-   "lecture02-p018"
+   "lecture02-p018",
+   "final-review-lab-p008"
   ]
  },
  {
@@ -883,7 +960,8 @@
   "alt": "A staged path problem from A to H. The costs are A to B 3, A to C 5, B to D 6, B to E 3, C to D 2, C to E 1, D to F 3, D to G 1, E to F 4, E to G 7, F to H 2 and G to H 3.",
   "places": [
    "lecture04-p004",
-   "lecture04-p003"
+   "lecture04-p003",
+   "final-review-lab-p009"
   ]
  },
  {
@@ -897,7 +975,8 @@
   "img": "assets/final-review/lab-dp-graph.png",
   "alt": "A staged path problem from A to H. The costs are A to B 3, A to C 5, B to D 6, B to E 3, C to D 2, C to E 1, D to F 3, D to G 1, E to F 4, E to G 7, F to H 2 and G to H 3.",
   "places": [
-   "lecture04-p006"
+   "lecture04-p006",
+   "final-review-lab-p009"
   ]
  },
  {
@@ -911,7 +990,8 @@
   "places": [
    "lecture04-p006",
    "lecture04-p007",
-   "lecture04-p004"
+   "lecture04-p004",
+   "final-review-lab-p009"
   ]
  },
  {
@@ -931,7 +1011,8 @@
   "places": [
    "lecture04-p009",
    "lecture04-p010",
-   "lecture04-p016"
+   "lecture04-p016",
+   "final-review-lab-p009"
   ]
  },
  {
@@ -947,7 +1028,8 @@
   "places": [
    "lecture09-p015",
    "lecture10-p006",
-   "lecture15-p003"
+   "lecture15-p003",
+   "final-review-lab-p010"
   ]
  },
  {
@@ -965,7 +1047,8 @@
   "places": [
    "lecture15-p006",
    "lecture10-p012",
-   "lecture10-p009"
+   "lecture10-p009",
+   "final-review-lab-p010"
   ]
  },
  {
@@ -979,7 +1062,8 @@
   ],
   "places": [
    "lecture15-p008",
-   "lecture15-p006"
+   "lecture15-p006",
+   "final-review-lab-p011"
   ]
  },
  {
@@ -994,7 +1078,8 @@
   "alt": "The sigmoid function, which turns any number into a number between 0 and 1.",
   "places": [
    "lecture15-p011",
-   "lecture15-p012"
+   "lecture15-p012",
+   "final-review-lab-p011"
   ]
  },
  {
@@ -1012,7 +1097,8 @@
   "alt": "The sigmoid function, which turns any number into a number between 0 and 1.",
   "places": [
    "lecture15-p011",
-   "lecture15-p012"
+   "lecture15-p012",
+   "final-review-lab-p011"
   ]
  },
  {
@@ -1029,7 +1115,8 @@
   "places": [
    "lecture17-p005",
    "lecture18-p002",
-   "lecture17-p004"
+   "lecture17-p004",
+   "final-review-lab-p012"
   ]
  },
  {
@@ -1042,7 +1129,8 @@
   ],
   "places": [
    "lecture17-p007",
-   "lecture18-p007"
+   "lecture18-p007",
+   "final-review-lab-p013"
   ]
  },
  {
@@ -1056,7 +1144,8 @@
   "places": [
    "lecture17-p007",
    "lecture18-p007",
-   "lecture17-p006"
+   "lecture17-p006",
+   "final-review-lab-p013"
   ]
  },
  {
@@ -1071,7 +1160,8 @@
    "lecture18-p007",
    "lecture17-p007",
    "lecture19-p008",
-   "lecture20-p008"
+   "lecture20-p008",
+   "final-review-lab-p013"
   ]
  },
  {
@@ -1086,7 +1176,8 @@
   "alt": "The sentence The chef cracks the, with a gap for the next word.",
   "places": [
    "lecture19-p009",
-   "lecture20-p009"
+   "lecture20-p009",
+   "final-review-lab-p013"
   ]
  },
  {
@@ -1099,7 +1190,8 @@
   ],
   "places": [
    "lecture19-p009",
-   "lecture20-p009"
+   "lecture20-p009",
+   "final-review-lab-p013"
   ]
  },
  {
@@ -1118,7 +1210,8 @@
    "lecture19-p011",
    "lecture20-p011",
    "lecture19-p012",
-   "lecture20-p012"
+   "lecture20-p012",
+   "final-review-lab-p014"
   ]
  },
  {
@@ -1135,7 +1228,8 @@
    "lecture19-p013",
    "lecture20-p013",
    "lecture19-p010",
-   "lecture20-p010"
+   "lecture20-p010",
+   "final-review-lab-p014"
   ]
  },
  {
@@ -1150,7 +1244,8 @@
    "lecture19-p015",
    "lecture20-p015",
    "lecture19-p018",
-   "lecture20-p018"
+   "lecture20-p018",
+   "final-review-lab-p015"
   ]
  },
  {
@@ -1163,7 +1258,8 @@
   ],
   "places": [
    "lecture19-p018",
-   "lecture20-p018"
+   "lecture20-p018",
+   "final-review-lab-p015"
   ]
  },
  {
@@ -1179,7 +1275,8 @@
    "lecture19-p019",
    "lecture20-p019",
    "lecture19-p013",
-   "lecture20-p013"
+   "lecture20-p013",
+   "final-review-lab-p015"
   ]
  }
 ];
@@ -1211,7 +1308,7 @@
   document.head.appendChild(style);
   const card = item => `<details data-review-question="${esc(item.id)}"><summary><span class="review-src">${esc(item.source)}</span>${esc(item.q)}</summary>` +
     (item.img ? `<figure><img src="${esc(item.img)}" alt="${esc(item.alt || 'Figure for this question')}" loading="lazy"></figure>` : '') +
-    `<details class="review-reveal"><summary>Show the answer</summary><div class="review-answer">${item.a.map(p => `<p>${esc(p)}</p>`).join('')}<div class="review-kind">${esc(item.kind)}</div></div></details></details>`;
+    `<details class="review-reveal"><summary>Show the answer</summary><div class="review-answer">${item.a.map(p => `<p>${esc(p)}</p>`).join('')}${item.aimg ? `<figure><img src="${esc(item.aimg)}" alt="${esc(item.aalt)}" loading="lazy"><figcaption class="review-kind">The drawing from the answer key</figcaption></figure>` : ''}<div class="review-kind">${esc(item.kind)}</div></div></details></details>`;
   function place() {
     for (const section of document.querySelectorAll('details.source-section[data-section]')) {
       const list = bySlide.get(section.dataset.section);
@@ -1220,7 +1317,9 @@
       const pair = body.querySelector('.section-pair');
       const block = document.createElement('div');
       block.className = 'review-qs';
-      block.innerHTML = `<h4>His review questions on this slide · ${list.length}</h4><p>Read the notes first. Open a question, answer it yourself, then show the answer.</p>` + list.map(card).join('');
+      const sheet = section.dataset.section.startsWith('final-review');
+      block.innerHTML = (sheet ? `<h4>The questions on this page, with their answers · ${list.length}</h4><p>Open a question, answer it yourself, then show the answer.</p>`
+        : `<h4>His review questions on this slide · ${list.length}</h4><p>Read the notes first. Open a question, answer it yourself, then show the answer.</p>`) + list.map(card).join('');
       if (pair && pair.nextSibling) body.insertBefore(block, pair.nextSibling); else body.appendChild(block);
     }
   }

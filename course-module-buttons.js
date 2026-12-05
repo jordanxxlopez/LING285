@@ -24,7 +24,7 @@
   empty.id = 'pendingCourseModule'; empty.tabIndex = -1; empty.hidden = true;
   empty.innerHTML = `<div class="hero"><span class="tag">${course.toUpperCase()} · MODULE III</span><h1>Module III</h1><p>Module III materials have not been added yet.</p></div>`;
   document.querySelector('#content').after(empty);
-  const labels = ling ? ['Module I · Midterm 1','Module II · Midterm 2','Module III'] : course === 'bme423' ? ['Module I · Midterm','Module II · Second half','Module III'] : ['Module I · Midterm 1','Module II · Midterm 2','Module III'];
+  const labels = ling ? ['Module I · Midterm 1','Module II · Midterm 2','Module III','Module IV · Cumulative final'] : course === 'bme423' ? ['Module I · Midterm','Module II · Second half','Module III'] : ['Module I · Midterm 1','Module II · Midterm 2','Module III'];
   function activeModule() {
     if (course==='psyc301' && window.PsycCourseFocus) return window.PsycCourseFocus.active();
     if (pending) return 3;

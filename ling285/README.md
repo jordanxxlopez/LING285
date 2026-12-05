@@ -234,3 +234,11 @@ Lecture 20 (`Ling285_F26_L20.pptx`) is the Lecture 19 deck with a new last line 
 
 Lecture 21 (`Ling285_F26_L21.pptx`, 18 pages, all new) is in Module III. Pages 2 to 17 are taught in every teaching version in both workspaces. It has a 50-question quiz, readiness entries, core pages, and the modern study pages (Study this first, Notes by topic, the review guide and every workspace panel). His two Final Review questions on this lecture are included in his wording. It is built by the standard builders together with Lecture 19. See `authoring/module3/README.md` and the board report in `authoring/module3/board.md`.
 
+
+## Module IV · the cumulative final
+
+Module IV brings Modules I, II and III together for the final. It owns no lecture and no notes. It lists every lecture, adds his Final Review sheet and the Final review lab as two collections that can be worked through page by page, and builds Study this first · Final exam, Notes by topic and a review guide from the text the other modules already have, with his review questions first in each topic. Its practice test draws half of its questions from Lectures 17 to 21. It is published as a second layer in `ling285/module4/`, merged after the Module III layer. See `authoring/module4/README.md` for the files and the rebuild commands.
+
+```
+node --test ling285/tests/module4.test.cjs
+```

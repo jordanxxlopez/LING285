@@ -75,7 +75,8 @@ def expand_questions(topic, exam):
             out.append(dict(items[q]))
         else:
             out.append(dict(source=q.get("source", "Predicted"), q=q["q"], a=q["a"],
-                            **({"img": q["img"], "alt": q.get("alt", "")} if q.get("img") else {})))
+                            **({"img": q["img"], "alt": q.get("alt", "")} if q.get("img") else {}),
+                            **({"ansImg": q["ansImg"], "alt": q.get("alt", "")} if q.get("ansImg") else {})))
     return out
 
 

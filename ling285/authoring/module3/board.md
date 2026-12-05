@@ -300,3 +300,39 @@ studied changes, and the locked Lecture 01 to 18 files are not touched.
 **Sign-off (Margaret).** The Final Review answers agree with the key, the lab questions are in the guide, and each question
 is under the notes of its slide. Signed off.
 
+
+## Module IV · the cumulative final (2026-12-04)
+
+**Margaret (Chair).** Goal: one module for the cumulative final that brings Modules I, II and III together and puts his review sheets first, modeled on the LING406 Module IV. Rules in force: source-only, no existing text changes, locked Lecture 01 to 18 files untouched, plain wording rules for every new sentence, full workspace parity, tests against the known baseline.
+
+| Member | Where | Problem | Fix |
+| --- | --- | --- | --- |
+| Gideon | sheet collections | The first build wrote the same notes into 36 teaching version files that the apps never read for these pages. | Removed. The sheet pages are not versioned collections, so one copy in `module4/data.json` is enough. |
+| Gideon | sheet pages | Answers sat in the notes in plain view, so a question could not be tried first. | Notes list the questions only. Answers are behind "Show the answer", the same block used under the lecture slides. |
+| Vera | practice test | The first weighted test gave 32, 14 and 14, because a question was counted by the slides it cites and not by its own lecture. | Counted by its own lecture. Checked on screen as 30, 15 and 15. |
+| Vera | modern pack copies | Module II questions on Lectures 17 and 18 that cite a Lecture 16 slide were copied beside their Module III copies, so they appeared twice. | An entry is placed by its own lecture. The test fixes Lecture 17 at 50 questions. |
+| Sage | topic placement | Final Review 15 and 16 (agentic systems) landed in the LLM sequences topic, because two topics teach the same slide. | Ties go to the topic that shares the most words with the question. Review lab 6 is placed by hand with the consonants. |
+| Rook | topic marks | Heads and layers was marked Not on his review sheets, which reads as low priority although he called them exam questions. | Three topics he named in class carry their own mark, and the scope text says why. |
+| Flint | template | Drawn answers of the Exam 2 review (three spectra) were dropped by the template. | The template passes `ansImg` through. Modules I and III have none, so their files are unchanged. |
+| Ada | test and quiz wording | The Module IV practice page said first-half archive, and the two sheets showed as empty quizzes. | Module IV has its own wording, and collections without questions are left out of its quiz list. |
+| Cato | process | The test size of 60 and the split of one half, one quarter and one quarter are choices made here. Only "at least half new material" is his. | Reported to Jordan as a choice that can be changed in one line. No halt. |
+
+**Unresolved, reported to Jordan.** His own answers from December 3 are still not in the studio. The Final Review answers remain written from the course material and checked against the TA key. The studio still opens on the module last used, and on Module II for a new browser.
+
+**Sign-off.** Margaret. 93 tests, 73 pass, the same 20 known failures as before. Both workspaces checked on screen with no console errors.
+
+## Answer key for his Final Review sheet · December 4, 2026
+
+Jordan supplied `LING285_Fa26_Exam 3 Review_tensor.pdf` (kept as `sources/final-review-answer-key.pdf`), the answer key for the 33 questions.
+
+**Compared, question by question.** 32 of 33 answers already agreed. No answer in the studio was wrong.
+
+**Added from the key.** Its example words (nose, goat, dune), effective stiffness (6), the 150 Hz spectrum (10), the three parts of the name SGD (12), the 1 in 10 baseline (14), pipeline (15), next-token prediction and the cloze task (17), neural encoder and joint training (18), local relationships and multilingual models (19), stiffness as the learning rate (23), nods (27), and three more difficulties (28). Its drawings for questions 10, 11 and 25 are under those answers.
+
+**Vera, source against fact.**
+1. Question 9. The key says that raising the mass at point B "increases frequency for mode 1 and mode 2." This contradicts question 7 of the same key and the course, where added mass at a place that moves lowers the frequency. The studio keeps "go down." Flagged to Jordan.
+2. Question 23c. In the key's drawing the fast curve is labelled lower stiffness or learning rate and the slow curve is labelled high. Its own text says the opposite. The drawing is left out. Flagged to Jordan.
+3. Question 12. The key's descent equation has x[1] on both sides. The studio gives the step in words.
+4. Question 8. The key answers "No" and adds that the question is not carefully worded. The studio answers no for the three marked points.
+
+**Cato.** Nothing dropped. The two discrepancies are reported, not silently corrected.

@@ -265,12 +265,13 @@ test('his review questions sit under the notes of the slides they belong to, in 
  require('node:vm').runInNewContext(text('module3/review-questions.js'),{window:win,document:doc,requestAnimationFrame(){},MutationObserver:function(){}});
  const items=win.LING285_REVIEW_QUESTIONS;assert.equal(items.length,78);assert.equal(new Set(items.map(i=>i.id)).size,78);
  assert.equal(items.filter(i=>/^final-/.test(i.id)).length,33);assert.equal(items.filter(i=>/^lab-/.test(i.id)).length,45);
- // Every place is a real slide of a lecture collection, in the locked course or in the Module III layer.
- const slides=new Set([...locked.collections,...layer.collections].flatMap(col=>col.sections.map(s=>s.id)));
+ // Every place is a real slide of a lecture collection, in the locked course or in the Module III layer, or a page of his own review sheets (Module IV).
+ const slides=new Set([...locked.collections,...layer.collections,...read('module4/data.json').collections].flatMap(col=>col.sections.map(s=>s.id)));
  const lectures=new Set();
  for(const it of items){
   assert(it.q.length>15&&it.a.length>=1&&it.a.join(' ').length>40,it.id);assert(it.places.length>=1,it.id);
   for(const place of it.places){assert(slides.has(place),`${it.id} ${place}`);lectures.add(place.replace(/-p\d+$/,''));}
+  assert(it.places.some(place=>/^lecture/.test(place))&&it.places.some(place=>/^final-review/.test(place)),it.id+' is on a slide and on a sheet page');
   if(it.img)assert(fs.existsSync(path.join(root,it.img)),it.img);
   for(const line of [it.q,...it.a])assert(!/\b(?:the lecture|this lecture|the professor|he said|in class)\b|\bpictur|[;→=]/i.test(line),`${it.id}: ${line.slice(0,70)}`);
  }
