@@ -42,6 +42,15 @@ images, and their rendered pages are byte for byte the same. Lecture 20 is still
 - **Cumulative.** Most questions are on Module I and Module II material. Where he repeats a question from the Exam 1 key or the Exam 2 review, the answer agrees with the one already in the studio.
 - **Not his answers.** He answers in class on December 3. When Jordan has his answers, compare them and update `final_review.py`, starting with questions 4 and 8.
 
+## The Final review lab and his questions under each slide
+
+`sources/final-review-lab-answer.pdf` is the TA answer key of the Final review lab of November 30, 2026 (the student copy is beside it). Jordan supplied both on December 2 and asked for every final exam question to be reviewed and put on the individual lecture collections, so the notes can be read and then the question asked and answered.
+
+- **Lab questions.** `module3/lab_review.py` holds the lab's 45 questions in its four parts, with the answers from the key written as full sentences, and its figures (`assets/final-review/lab-*.png`). They are the second set in the review guide. Three lab questions are the same as Final Review questions 13, 15 and 16 and are not repeated.
+- **Final Review answers checked against the key.** Question 4 (the MRI is the key's "dune" image), question 8 (his rule for where stiffness matters), and questions 12, 15, 16, 30 and 31 were rewritten to agree with it.
+- **Under each slide.** `lab_review.py` also lists the slides each question belongs to (`FINAL_PLACES` and each lab item's `places`). `module3/review_on_slides.py` writes `module3/review-questions.js`, which both `index.html` files load. When a lecture collection is open, in either workspace and in any module, it adds "His review questions on this slide" under that slide's notes. A question opens to its figure, and the answer stays hidden until "Show the answer" is pressed. The 78 questions sit on 101 slides in 18 lectures. Nothing in the locked files is changed, and nothing is stored.
+- **To move a question or add one.** Edit the places in `lab_review.py`, or add an item, and run `make_module3.py`, `module_template.py` and `review_on_slides.py` (or `build_layer.py`).
+
 ## The classes of November 19 and December 1 (v2 versions of Lectures 20 and 21)
 
 Jordan supplied the class transcripts for Lecture 20 (Thursday, November 19, on Zoom) and Lecture 21 (Tuesday, December 1, on Zoom) on December 2, 2026. They are handled the same way as the November 17 class for Lecture 19.

@@ -61,6 +61,7 @@ def main():
     run(HERE/'add_pdf_notes.py')   # Version 7 · Your PDF notes for Lectures 19, 20 and 21
     source_manifest()
     run(HERE/'make_module3.py');run(A/'module_template.py',A/'module3')
+    run(HERE/'review_on_slides.py')   # his review questions, placed under the notes of the slide each belongs to
     left=subprocess.run(['git','ls-files','-m','ling285'],capture_output=True,text=True,cwd=REPO).stdout.split()
     print('Module III layer rebuilt. Locked JSON files still modified:',[f for f in left if f.endswith('.json') and f!='ling285/modern/build-manifest.json' and not f.startswith(('ling285/module3/','ling285/authoring/module3/'))] or 'none')
 

@@ -265,3 +265,38 @@ the material supports.
 **Sign-off (Margaret).** All 33 questions are in the guide in his order with his figures. Signed off with questions 4 and 8
 marked for checking.
 
+---
+
+# Board report · The Final review lab and questions under each slide (2026-12-04)
+
+**Goal (Margaret).** Jordan supplied the Final review lab with its TA answer key and asked for all the final exam
+questions to be reviewed, corrected from his sheets, and put on the individual lecture collections, so the notes can be
+read first and the question asked and answered after.
+**Rules in force.** His sheets are the authority for the answers. Answers keep the approved shape. Nothing already
+studied changes, and the locked Lecture 01 to 18 files are not touched.
+
+| Member | Where | Problem | Fix |
+|---|---|---|---|
+| Vera | Final Review 4 | I had read the small MRI image as a back vowel and could not confirm it | The image is identical to the image the answer key labels "dune". The answer now says so |
+| Vera | Final Review 8 | I had answered "yes, point B". The key's rule is that stiffness matters most where a point does not move, a little where there is some stretching, and not at all where there is none | Rewritten. Among A, B and C no point acts like a spring in all three modes. Only the fixed ends never move. Point B gets the largest rise in Mode 3 and a small rise in Modes 1 and 2 |
+| Vera | Final Review 30 and 31 | The sheet's caption names points A to D, and the sheet's figure does not | The key's figure names them. D is the lips (dune) and C is two thirds (dean). The answers now use those names |
+| Vera | Lab, dynamic programming | The key's numbers had to be checked against the graph | Every value was recomputed from the costs on the graph. They agree with the key |
+| Gideon | Lab, forward and backward pass | The key says "assign credit/blame", which is a borrowed idea Jordan rejected | Written as "works out which weights are good and which are bad", which is the key's own gloss |
+| Gideon | Lab, last question | The key says "picture description" | Written as "image description" |
+| Gideon | Lab answers | Equals signs and multiplication signs in the key's arithmetic | Written in words, such as "3 plus 3 plus 4 plus 2, which is 12" |
+| Sage | Where questions go | A question belongs beside the slide that teaches it, and several slides repeat across lectures | Each question is placed on one to three slides, the main one first. A question on a Lecture 19 slide is also on the same Lecture 20 slide |
+| Rook | Answers visible too early | Opening a question first showed the figure and the answer together | The answer is now behind its own "Show the answer" button |
+| Rook | Locked files | Module I and II collections are locked | The questions are added on the page by a separate script. No locked file changes, and a test confirms every place is a real slide |
+| Flint | Length on busy slides | One slide (Lecture 12, page 11) has ten questions | They are closed by default, so the slide stays short until a question is opened |
+| Ada | Study flow | Jordan asked to read, then ask, then get the answer | That is the order on the page: notes, then the closed questions, then each answer on request |
+| Cato | Process | One writer played every role. The lab answers restate the key and were checked against it line by line. The slide placement is my judgment | Flagged to Jordan here |
+
+## For Jordan (kept out of the guide)
+
+1. **The lab key is the TAs' key, not his.** He gave his own answers in class on December 3. If any of his differ, his win, and I will change them.
+2. **Final Review 8 is still the one to check.** The key gives the rule and I applied it, but the key does not ask this exact question.
+3. **The key's figure names the vocal tract points.** A is near the glottis, B is one third (don), C is two thirds (dean), D is the lips (dune). Constricting at A or B raises F1, and at C or D lowers it. Constricting at A or C raises F2, and at B or D lowers it.
+
+**Sign-off (Margaret).** The Final Review answers agree with the key, the lab questions are in the guide, and each question
+is under the notes of its slide. Signed off.
+

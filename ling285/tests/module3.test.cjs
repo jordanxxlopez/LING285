@@ -76,7 +76,7 @@ test('the modern workspace gets Module III study pages and loads the layer befor
  assert.equal(m.moduleId,'module3');const v=Object.values(m.versions)[0];
  assert.equal(v.topics.length,20);assert(v.topics.slice(0,7).every(t=>t.tier==='Kept for the final'));assert(v.topics.slice(7,13).every(t=>t.tier==='New on November 17'));assert(v.topics.slice(13).every(t=>t.tier==='New in Lecture 21'));assert(v.topics.every(t=>t.blocks.length&&t.questions.length));
  assert(v.topics.every(t=>t.blocks.every(b=>/Lecture (?:1[789]|21) · p\d+/.test(b.ref)&&b.media&&fs.existsSync(path.join(root,b.media.image||b.media.poster)))));
- assert.equal(m.review.sets.reduce((n,s)=>n+s.items.length,0),126);
+ assert.equal(m.review.sets.reduce((n,s)=>n+s.items.length,0),171);assert.equal(m.review.sets[1].id,'lab');assert.equal(m.review.sets[1].items.length,45);
  // His Final Review sheet: all 33 questions in his order, first in the guide, each with an answer, and his figures where he gives one.
  const fr=m.review.sets[0];assert.equal(fr.id,'final');assert.equal(fr.items.map(i=>i.number).join(),Array.from({length:33},(_,i)=>i+1).join());
  for(const it of fr.items){assert(it.question.length>15&&it.answer.length>60,'Final Review '+it.number);if(it.img)assert(fs.existsSync(path.join(root,it.img)),it.img);}
@@ -258,4 +258,28 @@ test('Version 7 · Your PDF notes holds the Lecture 20 and 21 notes PDFs word fo
  const l18=read('modern/transcripts-notes-v7.json').collections.lecture18.sections;
  for(const lecture of ['lecture19','lecture20'])for(let p=2;p<=8;p++){const t=e.collections[lecture].sections[p-1].teaching;assert.deepEqual(t.slice(0,l18[p-1].teaching.length),l18[p-1].teaching,`${lecture} page ${p}`);assert(t.length>l18[p-1].teaching.length,`${lecture} page ${p} has the class section`);}
  assert(e.collections.lecture21.sections[17].teaching.length>0,'the demonstration is on page 18');
+});
+
+test('his review questions sit under the notes of the slides they belong to, in every module',()=>{
+ const win={};const doc={createElement:()=>({}),head:{appendChild(){}},readyState:'loading',addEventListener(){}};
+ require('node:vm').runInNewContext(text('module3/review-questions.js'),{window:win,document:doc,requestAnimationFrame(){},MutationObserver:function(){}});
+ const items=win.LING285_REVIEW_QUESTIONS;assert.equal(items.length,78);assert.equal(new Set(items.map(i=>i.id)).size,78);
+ assert.equal(items.filter(i=>/^final-/.test(i.id)).length,33);assert.equal(items.filter(i=>/^lab-/.test(i.id)).length,45);
+ // Every place is a real slide of a lecture collection, in the locked course or in the Module III layer.
+ const slides=new Set([...locked.collections,...layer.collections].flatMap(col=>col.sections.map(s=>s.id)));
+ const lectures=new Set();
+ for(const it of items){
+  assert(it.q.length>15&&it.a.length>=1&&it.a.join(' ').length>40,it.id);assert(it.places.length>=1,it.id);
+  for(const place of it.places){assert(slides.has(place),`${it.id} ${place}`);lectures.add(place.replace(/-p\d+$/,''));}
+  if(it.img)assert(fs.existsSync(path.join(root,it.img)),it.img);
+  for(const line of [it.q,...it.a])assert(!/\b(?:the lecture|this lecture|the professor|he said|in class)\b|\bpictur|[;→=]/i.test(line),`${it.id}: ${line.slice(0,70)}`);
+ }
+ // The questions reach all three modules, and a Lecture 19 slide's questions are on the same Lecture 20 slide.
+ for(const id of ['lecture01','lecture04','lecture12','lecture14','lecture15','lecture19','lecture21'])assert(lectures.has(id),id);
+ for(const it of items)for(const place of it.places)if(place.startsWith('lecture19-'))assert(it.places.includes(place.replace('lecture19','lecture20')),it.id);
+ // The answers agree with the TA answer key on the points it settles.
+ const by=id=>items.find(i=>i.id===id).a.join(' ');
+ assert.match(by('final-4'),/dune/);assert.match(by('final-7'),/point A/);assert.match(by('final-13'),/3, 5, 1, 7, 4, 6, 2/);assert.match(by('final-20'),/Only \(a\)/);
+ assert.match(by('lab-14'),/200 Hz.*300 Hz/);assert.match(by('lab-18'),/300 Hz.*500 Hz/);assert.match(by('lab-19'),/450 Hz.*750 Hz/);assert.match(by('lab-27'),/costs 11/);assert.match(by('lab-30'),/is 47/);
+ for(const f of ['index.html','modern/index.html']){const html=text(f);assert(html.indexOf('module3/overlay.js')<html.indexOf('module3/review-questions.js')&&html.indexOf('module3/review-questions.js')>0,f);}
 });
