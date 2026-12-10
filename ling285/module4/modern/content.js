@@ -24,8 +24,14 @@
   return list.map((item, i) => { const n = lectureNumber(item); if (n !== null) last = n; return {item, i, n: last, r: rank[item.moduleId] ?? 3}; })
    .sort((a, b) => a.r - b.r || a.n - b.n || a.i - b.i).map(x => x.item);
  };
+ // Module I has no What you can be asked entries of its own. Its page shows each of its guide questions instead
+ // (modern/app.js askView), so Module IV builds the same entries from those guides, word for word, for Lectures 01 to 10.
+ const firstAsked = (pack.guides || []).filter(g => g.moduleId === 'module1' && (g.points || []).length && !(pack.asked || []).some(a => a.moduleId === 'module1'))
+  .map(g => ({title: g.title, concept: g.points[0].concept, collection: g.points[0].collection, pages: g.points[0].pages,
+   items: [{question: g.question, answer: g.answer}], moduleId: 'module1'}));
+ const source = key => key === 'asked' ? [...(pack.asked || []), ...firstAsked] : (pack[key] || []);
  for (const key of ['qa', 'guides', 'asked', 'cards', 'contrasts', 'hard', 'connections', 'figures', 'questions', 'writing']) {
-  const copies = arrange((pack[key] || []).filter(wanted)).map(item => ({
+  const copies = arrange(source(key).filter(wanted)).map(item => ({
    ...JSON.parse(JSON.stringify(item)), id: item.id ? item.id + '-m4' : undefined, moduleId: 'module4',
    ...(item.bankKey ? {bankKey: item.bankKey + '-m4'} : {})}));
   pack[key] = [...pack[key], ...copies];
