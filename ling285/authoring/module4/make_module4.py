@@ -56,10 +56,11 @@ def exam_sets():
     m3={s['id']:s for s in load(M3/'exam.json')['review']['sets']};m1={s['id']:s for s in load(M1/'exam.json')['review']['sets']}
     e2=[dict(number=x['number'],question=x['question'],answer=x['answer'],**({'img':x['image'],'alt':x.get('figure','')} if x.get('image') else {})) for x in load(ROOT/'exam2-review.json')['items']]
     final=dict(m3['final'],about='Every question on his Final Review sheet, in his wording and in his order, with his figures. The answers are written from the course material and checked against the TA answer key of the Final review lab. They were then checked against the answer key for his Final Review sheet, and his example words and drawings were added. On December 1 he said the exam questions will not be exactly these questions. They are related to them and depend on understanding them.')
-    return [final,m3['lab'],
-            dict(id='e2',title=f'Exam 2 review sheet · {len(e2)} questions',about='His review sheet for Exam 2, on Lectures 11 to 16, with the answers from the Exam 2 review guide.',prefix='Exam 2 review',items=e2),
+    e2set=dict(id='e2',title=f'Exam 2 review sheet · {len(e2)} questions',about='His review sheet for Exam 2, on Lectures 11 to 16, with the answers from the Exam 2 review guide.',prefix='Exam 2 review',items=e2)
+    # Course order: Exam 1, then Exam 2, then the final (Jordan, 2026-12-09).
+    return [dict(m1['review'],title='Exam 1 review sheet · 20 questions',prefix='Exam 1 review',about='His review sheet for Exam 1. About 15 of the 25 Exam 1 questions came from this sheet almost word for word.'),
             dict(m1['exam'],title='Exam 1 · the 25 questions and his key',about='The questions that were on Exam 1, on Lectures 01 to 10, with the answers from his own key.'),
-            dict(m1['review'],title='Exam 1 review sheet · 20 questions',prefix='Exam 1 review',about='His review sheet for Exam 1. About 15 of the 25 Exam 1 questions came from this sheet almost word for word.'),
+            e2set,final,m3['lab'],
             m3['his'],m3['kept'],m3['new'],m3['moshi']]
 
 def place_review(topics):
@@ -105,7 +106,7 @@ META={
   'evidence':'He has given two review sheets for the final. The first is his Final Review sheet of 33 questions, and the second is the Final review lab of November 30, which has 45 more questions and a TA answer key. A topic marked On his Final Review has a question from that sheet. A topic marked On the review lab has a question only from the lab. A topic marked Not on his review sheets has neither. Three topics have no review question but were named by him. He called heads and layers exam questions. On December 1 he said he can ask about the idea of compression in Mimi, and that the training of Moshi on language, on speech and then on both together needs to be remembered. On December 1 he said the exam questions will not be exactly the review questions. They are related to them and depend on understanding them. On Exam 1, about 15 of the 25 questions came almost word for word from the review sheet.'},
  'flags':[
   'Module IV adds no new notes. Every topic, note and answer on this page is the same text as on the study page of Module I, II or III. What is new is the order, and that his review questions for the final come first in each topic.',
-  'Study order. Start with the two review sheets, which are the first two collections of this module and the first two sets of the review guide. Then study the topics marked On his Final Review and the three topics he named in class, then the topics marked On the review lab, and then the others.',
+  'Course order. The topics, the lectures and the review guide all run from Lecture 01 to Lecture 21. His two review sheets for the final come after Lecture 21, as the last two collections of this module. The marks On his Final Review, On the review lab and the three topics he named in class show what to look at first.',
   'On November 17 he said the final is cumulative, with material from all three exams, and that at least half of it is the new LLM material. He called the basic structure of an LLM, which is heads and layers, exam questions.',
   'On December 1 he said the exam questions will not be exactly the review questions. He also said what he can ask about Moshi, which is the idea of compression and that speech is cut into many small pieces per second. He said the exact numbers and the name Helium do not need to be remembered.',
   'On November 19 he said the voiced and voiceless pairs from the first week, such as b and p, still have to be known for the final.',
@@ -123,12 +124,14 @@ META={
 }
 
 if __name__=='__main__':
-    topics=module3_topics()+module2_topics()+module1_topics()
+    # Course order (Jordan, 2026-12-09): Module I, then II, then III, each topic placed by the first lecture that teaches it.
+    first=lambda t:int(re.search(r'\d+',t['lectures']).group())
+    topics=sorted(module1_topics()+module2_topics()+module3_topics(),key=first)
     assert len({t['id'] for t in topics})==len(topics)
     unplaced=place_review(topics);sets=exam_sets()
     exam={'review':{'title':'Final exam review guide · the whole course',
-      'lead':'Every question he has given, with its answer, in one place. His two review sheets for the final come first, then his Exam 2 review, Exam 1 and his Exam 1 review, and then the predicted questions on Lectures 17 to 21.',
-      'note':'The first two sets are his review sheets for the final. Each of their questions is also first in its topic on the Study this first page, and under the notes of the slide it belongs to in every lecture collection. The same two sheets can be read page by page as the first two collections of this module.',
+      'lead':'Every question he has given, with its answer, in one place, in course order. His Exam 1 review and Exam 1 come first, then his Exam 2 review, then his two review sheets for the final, and then the predicted questions on Lectures 17 to 21.',
+      'note':'Sets 4 and 5 are his review sheets for the final. Each of their questions is also first in its topic on the Study this first page, and under the notes of the slide it belongs to in every lecture collection. The same two sheets can be read page by page as the last two collections of this module.',
       'sets':sets}}
     dump=lambda name,value:(HERE/name).write_text(json.dumps(value,ensure_ascii=False,indent=1)+'\n')
     for old in HERE.glob('topics*.json'):old.unlink()

@@ -22,9 +22,10 @@ HERE=Path(__file__).resolve().parent;A=HERE.parent;ROOT=A.parent;OUT=ROOT/'modul
 sys.path.insert(0,str(A/'module3'));sys.path.insert(0,str(A))
 from lab_review import LAB
 
-# Study order: his sheets, then the new material (at least half of the final), then Exam 2 and Exam 1 material.
-LECTURES=['lecture17','lecture18','lecture19','lecture20','lecture21','lecture11','lecture12','lecture13','lecture14','lecture15','lecture16',
-          'lecture01','lecture02','lecture03','lecture04','lecture05-06','lecture07','lecture08','lecture09','lecture10']
+# Course order, first lecture to last (Jordan, 2026-12-09). His two review sheets for the final come after Lecture 21.
+LECTURES=['lecture01','lecture02','lecture03','lecture04','lecture05-06','lecture07','lecture08','lecture09','lecture10',
+          'lecture11','lecture12','lecture13','lecture14','lecture15','lecture16','lecture17','lecture18','lecture19','lecture20','lecture21']
+EXAM1,EXAM2,LLM=LECTURES[:9],LECTURES[9:15],LECTURES[15:]
 SHEETS=[dict(id='final-review',number='R1',label='Review sheet 1',title='His Final Review sheet',pdf='sources/final-review.pdf',original='Ling 285 Final Review.pdf',
              pages={1:('Final Review · questions 1 to 12',[('final',n) for n in range(1,13)]),2:('Final Review · questions 13 to 20',[('final',n) for n in range(13,21)]),
                     3:('Final Review · questions 21 to 25',[('final',n) for n in range(21,26)]),4:('Final Review · questions 26 to 32',[('final',n) for n in range(26,33)]),5:('Final Review · question 33',[('final',33)])}),
@@ -78,12 +79,12 @@ def collections():
 
 def build():
     cols=collections()
-    module=dict(id='module4',title='Module IV',subtitle='Cumulative final',lectureIds=[c['id'] for c in cols]+LECTURES,carriedLectureIds=LECTURES,cumulative=True,
+    module=dict(id='module4',title='Module IV',subtitle='Cumulative final',lectureIds=LECTURES+[c['id'] for c in cols],carriedLectureIds=LECTURES,cumulative=True,
                 supplementIds=[],meadowsIds=[],lectureRange='Lectures 01–21 and his review sheets',
-                description='The cumulative final · Thursday, December 10, 11:00am to 1:00pm. His two review sheets come first, then Lectures 17 to 21, which are at least half of the final, then the Exam 2 and Exam 1 lectures.',
+                description='The cumulative final · Thursday, December 10, 11:00am to 1:00pm. Lectures 01 to 21 in course order, then his two review sheets. Lectures 17 to 21 are at least half of the final.',
                 futureNote='Every lecture keeps its own notes, read marks and saved notes. Practice in Module IV is saved separately from the other modules.',
                 assessmentPolicy=dict(currentTestSize=60,lectureQuizSize=20,mcqShare=.5,weights=[
-                    dict(lectures=LECTURES[:5],share=.5),dict(lectures=LECTURES[5:11],share=.25),dict(lectures=LECTURES[11:],share=.25)]),questionCount=0,mcqCount=0,writtenCount=0)
+                    dict(lectures=EXAM1,share=.25),dict(lectures=EXAM2,share=.25),dict(lectures=LLM,share=.5)]),questionCount=0,mcqCount=0,writtenCount=0)
     dump(OUT/'data.json',dict(modules=[module],collections=cols,questions=[],guide=[]))
     return len(cols),sum(len(c['sections']) for c in cols)
 
