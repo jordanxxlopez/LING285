@@ -41,7 +41,15 @@
       data.collections.forEach((item, index) => { if (item.role === 'lecture') lastLecture = index; });
       data.collections.splice(lastLecture + 1, 0, collection);
     }
-    data.modules.push({...module, questionCount: questions.length, mcqCount: questions.filter(q => q.type === 'mcq').length,
+    // Order switch (module4/order.js): "original" keeps the first study order, his sheets and then the newest lectures first.
+    let lectureIds = module.lectureIds;
+    try {
+      if (localStorage.getItem('ling285-module4-order') === 'original') {
+        const ids = module.carriedLectureIds || [], n = id => parseInt(id.replace(/\D/g, ''), 10);
+        lectureIds = [...lectureIds.filter(id => !ids.includes(id)), ...[[17, 21], [11, 16], [1, 10]].flatMap(([a, b]) => ids.filter(id => n(id) >= a && n(id) <= b))];
+      }
+    } catch { /* storage blocked: keep course order */ }
+    data.modules.push({...module, lectureIds, questionCount: questions.length, mcqCount: questions.filter(q => q.type === 'mcq').length,
       writtenCount: questions.filter(q => q.type !== 'mcq').length});
     return data;
   }

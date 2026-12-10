@@ -97,7 +97,7 @@ def place_review(topics):
 META={
  'moduleId':'module4','title':'Module IV','range':'Lectures 01 to 21',
  'study':{'title':'Study this first · Final exam',
-  'lead':'If you study only one page for the final, study this one. It holds the whole course in one place. The LLM part comes first, which is Lectures 17 to 21, because at least half of the final is on it. The Exam 2 material comes next, and the Exam 1 material comes last. In each topic, the questions from his Final Review sheet and from the Final review lab come first, and each one has its answer. The notes are the same notes as on the study pages of Modules I, II and III.',
+  'lead':'If you study only one page for the final, study this one. It holds the whole course in one place, in course order. The Exam 1 material comes first, then the Exam 2 material, then the LLM part, which is Lectures 17 to 21. At least half of the final is on the LLM part. In each topic, the questions from his Final Review sheet and from the Final review lab come first, and each one has its answer. The notes are the same notes as on the study pages of Modules I, II and III.',
   'askLead':'Every question he has given for the final, placed in the topic that teaches it. His Final Review and review lab questions come first in each topic. The questions from the Exam 2 review, the Exam 1 review and Exam 1 itself come next. The questions marked Predicted are written from the slides. They are predictions, not confirmed exam questions.',
   'focusLabel':'Final exam focus (his review questions first, with answers)'},
  'scope':{'label':'On the final',
