@@ -16,14 +16,14 @@ async function merged(){
  return {data:await (await ctx.window.fetch('data.json')).json(),fetch:ctx.window.fetch};
 }
 
-test('the layer lists the whole course in course order, with his two review sheets last',()=>{
+test('the layer lists the whole course and puts his two review sheets first',()=>{
  assert.deepEqual(layer.modules.map(m=>m.id),['module4']);assert.equal(module4.cumulative,true);assert.equal(layer.questions.length,0);
- assert.deepEqual(module4.lectureIds.slice(-2),['final-review','final-review-lab']);assert.deepEqual(module4.lectureIds.slice(0,2),['lecture01','lecture02'],'Lecture 01 comes first');
+ assert.deepEqual(module4.lectureIds.slice(0,2),['final-review','final-review-lab']);
  const every=[...locked.modules.flatMap(m=>m.lectureIds),...third.modules[0].lectureIds];
  assert.deepEqual([...module4.carriedLectureIds].sort(),[...new Set(every)].sort(),'every lecture of Modules I, II and III, once');
- assert.deepEqual(module4.lectureIds.slice(15,20),['lecture17','lecture18','lecture19','lecture20','lecture21'],'the LLM part comes last, before the sheets');
+ assert.deepEqual(module4.lectureIds.slice(2,7),['lecture17','lecture18','lecture19','lecture20','lecture21'],'the LLM part comes right after the sheets');
  assert(!locked.modules.some(m=>m.id==='module4')&&!locked.collections.some(c=>/^final-review/.test(c.id)),'the locked course data is untouched');
- const w=module4.assessmentPolicy.weights;assert.equal(w.reduce((a,g)=>a+g.share,0),1);assert(w.find(g=>g.lectures.includes('lecture21')).share>=.5,'at least half on Lectures 17 to 21');
+ const w=module4.assessmentPolicy.weights;assert.equal(w.reduce((a,g)=>a+g.share,0),1);assert(w[0].share>=.5&&w[0].lectures.includes('lecture21'),'at least half on Lectures 17 to 21');
  assert.deepEqual(w.flatMap(g=>g.lectures).sort(),[...module4.carriedLectureIds].sort());
 });
 
@@ -72,8 +72,8 @@ test('the study page reuses the text of Modules I, II and III and adds nothing o
  for(const t of topics){const s=source.get(t.id);assert(s,t.id+' comes from another module');assert.equal(t.title,s.title);assert.equal(main(t),main(s),t.id+' notes are unchanged');
   for(const q of s.questions)assert(t.questions.some(x=>x.q===q.q&&x.a===q.a),`${t.id} keeps "${q.q.slice(0,40)}"`);}
  assert.equal(topics.length,w3.LING285_MODULE3.versions['module3-v1'].topics.length+w1.LING285_MODULE1.versions['module1-v1'].topics.length+11);
- // Course order: the Exam 1 material, then Exam 2, then the LLM part.
- const part=t=>t.id.slice(0,2);assert.equal([...new Set(topics.map(part))].join(),'m1,m2,m3');
+ // The LLM part comes first, then the Exam 2 material, then the Exam 1 material.
+ const part=t=>t.id.slice(0,2);assert.equal([...new Set(topics.map(part))].join(),'m3,m2,m1');
  // The class version adds what he said in class to the Lecture 17 to 21 topics only.
  const v3=M.versions['module4-v3'].topics;assert(v3.find(t=>t.id==='m3-duplex').blocks.length>topics.find(t=>t.id==='m3-duplex').blocks.length);
  assert.equal(v3.find(t=>t.id==='m1-consonants').blocks.length,topics.find(t=>t.id==='m1-consonants').blocks.length);
@@ -91,8 +91,8 @@ test('his review questions for the final come first in their topic, each one onc
  }
  assert.equal(seen.length,78);assert.equal(new Set(seen).size,78,'33 Final Review and 45 review lab questions, each in one topic');
  assert(topics.some(t=>t.questions.some(q=>q.ansImg)),'the drawn answers from the Exam 2 review are kept');
- const sets=M.review.sets;assert.equal(sets.map(s=>s.id).join(),'review,exam,e2,final,lab,his,kept,new,moshi');
- assert.equal(sets.slice(0,5).map(s=>s.items.length).join(),'20,25,21,33,45');
+ const sets=M.review.sets;assert.equal(sets.map(s=>s.id).join(),'final,lab,e2,exam,review,his,kept,new,moshi');
+ assert.equal(sets.slice(0,5).map(s=>s.items.length).join(),'33,45,21,25,20');
  for(const s of sets)for(const it of s.items)if(it.img)assert(fs.existsSync(path.join(root,it.img)),it.img);
  for(const text of [M.study.lead,M.study.askLead,M.review.lead,M.review.note,M.bytopic.lead])assert(!/\bpictur|[;→=]/i.test(text));
 });
@@ -115,4 +115,22 @@ test('the modern workspace copies every panel entry for Module IV, and both page
  assert(modern.indexOf('modern/module4.js')>0&&modern.indexOf('module3/modern/content.js')<modern.indexOf('module4/modern/content.js')&&modern.indexOf('module4/modern/content.js')<modern.indexOf('modern/app.js'));
  assert.match(text('modern/app.js'),/module4:window\.LING285_MODULE4/);assert.match(fs.readFileSync(path.join(root,'..','course-module-buttons.js'),'utf8'),/Module IV · Cumulative final/);
  for(const f of ['app.js','modern/app.js'])assert.match(text(f),/function weightedModuleSample/);
+});
+
+// The order switch (module4/order.js). Original is the default and leaves Module IV as built. Organized puts the same
+// text in lecture order, Lecture 01 to Lecture 21, inside each topic too, with his review sheets last.
+test('the order switch keeps every note and question and only changes the order',()=>{
+ const run=mode=>{const w={};vm.runInNewContext(text('modern/module4.js'),{window:w});const before=JSON.stringify(w.LING285_MODULE4);
+  vm.runInNewContext(text('module4/order.js'),{window:w,localStorage:{getItem:()=>mode}});return [JSON.parse(before),w.LING285_MODULE4];};
+ const [o1,same]=run(null);assert.equal(JSON.stringify(same),JSON.stringify(o1));
+ const [o,N]=run('organized'),bag=ts=>ts.flatMap(t=>[t.id,...(t.blocks||[]).map(b=>JSON.stringify(b)),...(t.questions||[]).map(q=>JSON.stringify(q))]).sort();
+ const first=s=>+(String(s).match(/Lectures? (\d+)/)||[0,-1])[1];
+ for(const [a,b] of [...Object.keys(N.versions).map(k=>[o.versions[k].topics,N.versions[k].topics]),[o.bytopic.topics,N.bytopic.topics]]){
+  assert.equal(bag(b).join('\n'),bag(a).join('\n'));
+  const L=b.map(t=>first(t.lectures));assert.equal(L.join(),[...L].sort((x,y)=>x-y).join());
+ }
+ assert.deepEqual([...N.review.sets.map(s=>s.id)].slice(-2),['final','lab']);
+ const n=id=>+id.match(/\d+/)[0],ids=module4.lectureIds;assert.deepEqual(ids.slice(0,2),['final-review','final-review-lab']);
+ const organized=[...module4.carriedLectureIds.slice().sort((a,b)=>n(a)-n(b)),...ids.filter(id=>!module4.carriedLectureIds.includes(id))];
+ assert.deepEqual(organized.slice(0,2),['lecture01','lecture02']);assert.deepEqual(organized.slice(-2),['final-review','final-review-lab']);
 });

@@ -41,15 +41,16 @@
       data.collections.forEach((item, index) => { if (item.role === 'lecture') lastLecture = index; });
       data.collections.splice(lastLecture + 1, 0, collection);
     }
-    // Order switch (module4/order.js): "original" keeps the first study order, his sheets and then the newest lectures first.
-    let lectureIds = module.lectureIds;
+    // Order switch (module4/order.js): "organized" runs Lecture 01 to Lecture 21, then his two review sheets.
+    let lectureIds = module.lectureIds, description = module.description;
     try {
-      if (localStorage.getItem('ling285-module4-order') === 'original') {
-        const ids = module.carriedLectureIds || [], n = id => parseInt(id.replace(/\D/g, ''), 10);
-        lectureIds = [...lectureIds.filter(id => !ids.includes(id)), ...[[17, 21], [11, 16], [1, 10]].flatMap(([a, b]) => ids.filter(id => n(id) >= a && n(id) <= b))];
+      if (localStorage.getItem('ling285-module4-order') === 'organized') {
+        const ids = module.carriedLectureIds || [], n = id => parseInt((id.match(/\d+/) || ['0'])[0], 10);
+        lectureIds = [...ids.slice().sort((a, b) => n(a) - n(b)), ...lectureIds.filter(id => !ids.includes(id))];
+        description = 'The cumulative final · Thursday, December 10, 11:00am to 1:00pm. Lectures 01 to 21 in lecture order, then his two review sheets. Lectures 17 to 21 are at least half of the final.';
       }
-    } catch { /* storage blocked: keep course order */ }
-    data.modules.push({...module, lectureIds, questionCount: questions.length, mcqCount: questions.filter(q => q.type === 'mcq').length,
+    } catch { /* storage blocked: keep the original order */ }
+    data.modules.push({...module, lectureIds, description, questionCount: questions.length, mcqCount: questions.filter(q => q.type === 'mcq').length,
       writtenCount: questions.filter(q => q.type !== 'mcq').length});
     return data;
   }

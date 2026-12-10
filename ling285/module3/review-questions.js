@@ -1303,6 +1303,11 @@
     .review-qs details.review-reveal>summary{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(122,31,61,.35);font-size:.84rem;font-weight:700;list-style:none}
     .review-qs details.review-reveal>summary::-webkit-details-marker{display:none}
     .review-qs details.review-reveal[open]>summary{opacity:.6}
+    [data-theme=dark] .review-qs{background:#251b29;border-color:#5c3b50;color:inherit}
+    [data-theme=dark] .review-qs details{border-top-color:rgba(255,255,255,.12)}
+    [data-theme=dark] .review-qs details.review-reveal{border-top:0}
+    [data-theme=dark] .review-qs .review-src{background:rgba(255,255,255,.12)}
+    [data-theme=dark] .review-qs details.review-reveal>summary{border-color:rgba(255,255,255,.35)}
     @media print{.review-qs details:not([open]){display:none}}
   `;
   document.head.appendChild(style);

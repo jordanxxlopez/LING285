@@ -14,8 +14,18 @@
  const wanted = item => item.moduleId === 'module3' || item.moduleId === 'module1' ||
   (item.moduleId === 'module2' && !(lecturesOf(item).length && lecturesOf(item).every(id => kept.has(id))));
  const order = {module3: 0, module2: 1, module1: 2};   // the LLM part first, then the Exam 2 and Exam 1 material
+ // Order switch (module4/order.js): "organized" runs from Lecture 01 to Lecture 21 instead.
+ const organized = window.LING285_MODULE4_ORDER === 'organized';
+ const lectureNumber = item => { const id = lecturesOf(item)[0]; const m = id && String(id).match(/\d+/); return m ? +m[0] : null; };
+ const arrange = list => {
+  if (!organized) return list.sort((a, b) => order[a.moduleId] - order[b.moduleId]);
+  const rank = {module1: 0, module2: 1, module3: 2};
+  let last = 0;
+  return list.map((item, i) => { const n = lectureNumber(item); if (n !== null) last = n; return {item, i, n: last, r: rank[item.moduleId] ?? 3}; })
+   .sort((a, b) => a.r - b.r || a.n - b.n || a.i - b.i).map(x => x.item);
+ };
  for (const key of ['qa', 'guides', 'asked', 'cards', 'contrasts', 'hard', 'connections', 'figures', 'questions', 'writing']) {
-  const copies = (pack[key] || []).filter(wanted).sort((a, b) => order[a.moduleId] - order[b.moduleId]).map(item => ({
+  const copies = arrange((pack[key] || []).filter(wanted)).map(item => ({
    ...JSON.parse(JSON.stringify(item)), id: item.id ? item.id + '-m4' : undefined, moduleId: 'module4',
    ...(item.bankKey ? {bankKey: item.bankKey + '-m4'} : {})}));
   pack[key] = [...pack[key], ...copies];
