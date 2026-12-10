@@ -102,7 +102,8 @@ test('the modern workspace copies every panel entry for Module IV, and both page
  const before=JSON.parse(JSON.stringify(ctx.window.LING285_MODERN));vm.runInContext(text('module4/modern/content.js'),ctx);const pack=ctx.window.LING285_MODERN;
  const kept=new Set(['lecture17','lecture18']),lectures=x=>x.lectureId||x.collection?[x.lectureId||x.collection]:[...(x.points||[]),...(x.sources||[])].map(y=>y.collection).filter(Boolean);
  for(const key of ['qa','guides','asked','cards','contrasts','hard','connections','figures','questions','writing']){
-  const want=before[key].filter(x=>x.moduleId==='module1'||x.moduleId==='module3'||(x.moduleId==='module2'&&!(lectures(x).length&&lectures(x).every(id=>kept.has(id))))).length;
+  const want=before[key].filter(x=>x.moduleId==='module1'||x.moduleId==='module3'||(x.moduleId==='module2'&&!(lectures(x).length&&lectures(x).every(id=>kept.has(id))))).length+
+   (key==='asked'?before.guides.filter(g=>g.moduleId==='module1').length:0);   // Module I's ask page is its guide questions
   assert.equal(pack[key].filter(x=>x.moduleId==='module4').length,want,key);
   assert.equal(pack[key].filter(x=>x.moduleId!=='module4').length,before[key].length,key+' keeps the other modules as they were');
   const ids=pack[key].map(x=>x.id).filter(Boolean);assert.equal(new Set(ids).size,ids.length,key+' ids are unique');
